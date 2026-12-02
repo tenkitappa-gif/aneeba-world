@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aneeba — a personal archive</title>
+<meta name="description" content="A personal archive of photographs, songs and sentences for Aneeba. Built slowly, kept carefully.">
+<meta name="theme-color" content="#fdf8ee">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<div id="chrome"></div>
+<script src="js/chrome.js"></script>
+
+<main id="main" class="page">
+  <div class="shell">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__grid">
+        <div>
+          <p class="hero__kicker">a personal archive · vol. 01</p>
+          <h1><span>Aneeba</span><em>in frames &amp; sound</em></h1>
+          <p class="hero__lede">A small, permanent corner of the internet for the photographs, songs and sentences that belong to one person. No occasion, no ending — just everything worth keeping in one place.</p>
+          <div class="btn-row">
+            <a class="btn btn--sage" href="gallery.html">Open the gallery <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn" href="music.html">Play the playlist</a>
+          </div>
+          <div class="hero__meta">
+            <span><i data-total="photos" data-pad="2">10</i> photographs</span>
+            <span><i data-total="songs" data-pad="2">09</i> songs</span>
+            <span><i data-total="notes" data-pad="2">08</i> letters</span>
+            <span><i>01</i> person</span>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="hero__frame">
+            <img src="assets/photos/new-2.jpg" alt="Aneeba" fetchpriority="high" decoding="async">
+            <span class="hero__tag">portrait 01</span>
+            <div class="hero__nameplate"><b>Aneeba</b><span>the reason this exists</span></div>
+          </div>
+          <svg class="hero__stamp" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="stampPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text><textPath href="#stampPath">Aneeba · a personal archive · vol. 01 · </textPath></text>
+          </svg>
+          <div class="hero__float"><span>currently archived</span><b>frames &amp; frequencies</b></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>photographs</span><span>songs</span><span>letters</span><span>her laugh</span><span>long routes home</span><span>chai at two</span>
+      <span>photographs</span><span>songs</span><span>letters</span><span>her laugh</span><span>long routes home</span><span>chai at two</span>
+    </div>
+  </div>
+
+  <div class="shell">
+    <section class="section">
+      <div class="statement">
+        <p class="statement__quote" data-reveal>“Some people are not a <em>chapter</em>. They are the whole <em>book</em>, and you keep reading anyway.”</p>
+        <p class="statement__side" data-reveal data-delay=".08s"><b>why this exists</b>Because photos get lost in phones and songs get lost in playlists. This is one place that does not scroll away. Made by hand, kept deliberately.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="The archive in numbers">
+      <div class="stats">
+        <div class="stat"><span class="stat__num" data-count="photos" data-pad="2">00</span><span class="stat__label">photographs</span></div>
+        <div class="stat"><span class="stat__num" data-count="songs" data-pad="2">00</span><span class="stat__label">songs</span></div>
+        <div class="stat"><span class="stat__num" data-count="alphabet" data-pad="2">00</span><span class="stat__label">letters rewritten</span></div>
+        <div class="stat"><span class="stat__num" data-count="wishes" data-pad="2">00</span><span class="stat__label">tomorrows planned</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">the walls</p>
+          <h2 class="h2">A few frames <em>from the archive.</em></h2>
+        </div>
+        <p class="section-head__note">Small moments, kept on purpose. The rest of the collection lives one page away.</p>
+      </div>
+      <div class="strip" id="homeStrip" data-reveal></div>
+      <div class="btn-row"><a class="btn" href="gallery.html">All <span data-total="photos">10</span> photographs <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">index</p>
+          <h2 class="h2">Everything <em>inside.</em></h2>
+        </div>
+        <p class="section-head__note">Eight rooms, one person. Take your time — nothing here is going anywhere.</p>
+      </div>
+      <div class="index-list">
+        <a class="index-row" href="about.html">
+          <span class="index-row__num">01</span>
+          <span class="index-row__title">About <em>Aneeba</em></span>
+          <span class="index-row__desc">the short version, the small truths, the favourites</span>
+          <span class="index-row__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="index-row" href="gallery.html">
+          <span class="index-row__num">02</span>
+          <span class="index-row__title">The <em>gallery</em></span>
+          <span class="index-row__desc">ten frames, filterable, with a slideshow</span>
+          <span class="index-row__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="index-row" href="music.html">
+          <span class="index-row__num">03</span>
+          <span class="index-row__title">The <em>playlist</em></span>
+          <span class="index-row__desc">nine songs that sound like a specific feeling</span>
+          <span class="index-row__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="index-row" href="story.html">
+          <span class="index-row__num">04</span>
+          <span class="index-row__title">The <em>story</em></span>
+          <span class="index-row__desc">the timeline so far, told honestly</span>
+          <span class="index-row__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="index-row" href="alphabet.html">
+          <span class="index-row__num">05</span>
+          <span class="index-row__title">A — <em>Z</em></span>
+          <span class="index-row__desc">twenty-six words, rewritten for her</span>
+          <span class="index-row__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="index-row" href="wishlist.html">
+          <span class="index-row__num">06</span>
+          <span class="index-row__title">To<em>morrow</em></span>
+          <span class="index-row__desc">twelve things worth doing, tick them off</span>
+          <span class="index-row__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="index-row" href="notes.html">
+          <span class="index-row__num">07</span>
+          <span class="index-row__title">The <em>letters</em></span>
+          <span class="index-row__desc">open when… plus a wall for your own notes</span>
+          <span class="index-row__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="index-row" href="surprise.html">
+          <span class="index-row__num">08</span>
+          <span class="index-row__title">One last <em>thing</em></span>
+          <span class="index-row__desc">a scratch card. that is all we are saying.</span>
+          <span class="index-row__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="quote" data-reveal>
+        <p class="quote__text">“If I had to keep only one thing from this year, it would be the <em>ordinary afternoons</em> that did not feel ordinary at all.”</p>
+        <p class="quote__by">— the archive, on purpose</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="random-note" data-reveal>
+        <p>Start with a letter. You do not have to be sad to open one.</p>
+        <a class="btn btn--sage" href="notes.html">Open when… <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/player.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

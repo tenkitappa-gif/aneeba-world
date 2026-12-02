@@ -1,0 +1,92 @@
+# Handoff notes — continue this project anywhere
+
+This file exists so a new chat / new machine can pick this project up without losing context.
+Read this first, then open `README.md`.
+
+## What this is
+
+A premium, editorial-style personal website for **Aneeba** — photographs, songs, letters, an A–Z,
+a wishlist, a guestbook and a scratch card. Plain HTML, CSS and JavaScript. **No framework, no
+build step, no npm install.** Only Node.js is needed to run the local server.
+
+Deliberately **not** a breakup / "come back" site. The tone celebrates her.
+
+## Run it (any OS)
+
+```bash
+cd aneeba-world
+node serve.js          # http://127.0.0.1:8080
+node serve.js 3000     # different port
+```
+
+`serve.js` is a zero-dependency static server with Range support (so audio seeking works).
+Opening `index.html` directly also works, but a local server is recommended.
+
+## Pages
+
+| File | Page |
+| --- | --- |
+| `index.html` | Home — hero, live stats, photo strip, full index |
+| `about.html` | Aneeba in short — facts, favourites, small truths |
+| `gallery.html` | Photos, filters, lightbox, slideshow |
+| `music.html` | Nine-song playlist, full controls |
+| `story.html` | Timeline, six chapters |
+| `alphabet.html` | A–Z, 26 cards |
+| `wishlist.html` | 12 wishes, saved in localStorage |
+| `notes.html` | Letters to open when… + guestbook |
+| `surprise.html` | Scratch card |
+| `404.html` | Fallback |
+
+## File map
+
+- `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`, `alphabet`, `story`.
+- `js/chrome.js` — injected shell on every page: loader, aurora canvas, header, menu, player markup,
+  custom cursor, page transitions, footer, toast.
+- `js/player.js` — persistent audio player: playlist, seek, volume, shuffle/repeat, MediaSession,
+  remembers track/time/volume in `localStorage`.
+- `js/pages.js` — page behaviors: reveals, count-up, totals, home strip, hero tilt, gallery +
+  lightbox + slideshow, alphabet, story, wishlist + confetti, notes modal, guestbook, scratch card.
+- `css/style.css` — the entire design system, responsive breakpoints (≤900px, ≤620px) and
+  reduced-motion support.
+- `assets/photos/` — 11 Aneeba photos (gallery uses 10; `hero.jpg` and `photo-1.jpg` are identical).
+- `assets/songs/` — 9 MP3 tracks.
+- `assets/favicon.svg`, `README.md`, `serve.js`, `HANDOFF.md` (this file).
+
+## Data-driven bits (important if editing)
+
+- Gallery, filter buttons, group counts and the home photo strip all render from `A.photos`.
+- The home strip shows the **first five** photos and fills `#homeStrip`.
+- `data-count` accepts a token: `photos`, `songs`, `notes`, `alphabet`, `wishes` (resolved by
+  `initCounters`); `data-total="photos"` prints a total as plain text.
+- Adding a photo = drop file in `assets/photos/` + one object in `data.js`.
+- Adding a song = drop MP3 in `assets/songs/` + one object in `data.js`.
+
+## Current status (verified in a real Chromium browser)
+
+- All 10 pages load with **0 console errors**; loader completes; no horizontal overflow at 390px
+  and 1366px widths.
+- Gallery: 10 items, filters work, lightbox opens, slideshow works, keyboard + swipe work.
+- Music: 9 tracks, playlist renders, durations fill in, track switches and plays, player persists
+  across pages (hidden on the music page by design).
+- Wishlist: ticks persist in `localStorage`, ring fills, confetti fires, reset works.
+- Letters: 8 envelopes open in a modal; random letter works.
+- Guestbook: notes save, persist and sort newest-first; sample notes seeded on first visit.
+- Scratch card: canvas paints, dragging reveals, actions appear.
+- Story images were switched from lazy to eager (lazy loading was unreliable there).
+- Mobile: grids collapse 2-col at ≤900px, 1-col at ≤620px; menu opens full-screen; player shows
+  compact mobile controls.
+
+## Possible next steps (not done, ideas only)
+
+- Swap in more photos/songs — just extend `js/data.js`.
+- Add a `photos`/`songs` count badge in the menu.
+- Add a light/dark toggle (currently dark only, by design).
+- Add a "share" OG image (`assets/og.jpg`) and `og:` meta tags.
+- Deploy: the folder is fully static — any static host works (Netlify, Vercel, GitHub Pages, nginx).
+
+## Notes
+
+- Nothing is sent to a server. Wishlist, guestbook, last track and volume live in the browser's
+  `localStorage` (`archive.*` keys). Clearing site data clears them.
+- Fonts load from Google Fonts; offline it falls back to Georgia / system sans / monospace.
+- Working copies may contain test localStorage data in a dev browser — clear site data to reset.

@@ -1,0 +1,88 @@
+# Aneeba — a personal archive
+
+A premium, editorial-style personal website for Aneeba. Photographs, songs, letters, an A–Z,
+a wishlist, a guestbook and a scratch card — all in one place.
+
+No frameworks, no build step. Plain HTML, CSS and JavaScript.
+
+## Run it
+
+Requires Node.js (any recent version). From inside this folder:
+
+```bash
+node serve.js
+```
+
+Then open `http://127.0.0.1:8080` (or `node serve.js 3000` for a different port).
+
+You can also open `index.html` directly in a browser. A local server is recommended so the songs
+seek correctly and the browser remembers your place.
+
+## Pages
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Home — hero, live numbers, photo strip, full index |
+| `about.html` | Aneeba in short — facts, favourites, small truths |
+| `gallery.html` | All photographs, filters, lightbox and slideshow |
+| `music.html` | Full music page with a nine-song playlist |
+| `story.html` | The timeline, six chapters |
+| `alphabet.html` | A–Z, redefined |
+| `wishlist.html` | Twelve tomorrows, saved in the browser |
+| `notes.html` | Letters to open when… plus the guestbook |
+| `surprise.html` | Scratch card |
+| `404.html` | Fallback page |
+
+## Add a photograph
+
+1. Drop the image into `assets/photos/`.
+2. Add one line to the `photos` array in `js/data.js`:
+
+```js
+{ src: 'assets/photos/new-photo.jpg', title: 'Its title', tag: 'Portraits', caption: 'a small caption' }
+```
+
+The gallery, filters, counters and home strip all update automatically (the strip shows the first five
+photographs). Tags become filter buttons.
+
+## Add a song
+
+1. Drop the MP3 into `assets/songs/`.
+2. Add one line to the `tracks` array in `js/data.js`:
+
+```js
+{ title: 'Song name', artist: 'Artist', src: 'assets/songs/song.mp3' }
+```
+
+Optional: add `album: 'Side A'` to show a label in the playlist.
+
+## Edit everything else
+
+All copy lives in `js/data.js`:
+
+- `notes` — the letters (opened on the Letters page)
+- `wishes` — the tomorrow list
+- `alphabet` — the 26 cards
+- `story` — the timeline chapters
+
+Page-specific static copy lives directly in each `.html` file.
+
+## How it works
+
+- `js/chrome.js` injects the shared shell on every page: cinematic loader, live aurora canvas,
+  header, menu, persistent player, cursor, page transitions, footer and toasts.
+- `js/player.js` runs the audio element, playlist, seek, volume, shuffle/repeat and remembers the
+  last track, time and volume in `localStorage`.
+- `js/pages.js` renders the gallery, alphabet, story, wishlist, letters, guestbook and scratch card.
+- `css/style.css` holds the whole design system, including responsive breakpoints and reduced-motion
+  support.
+
+## Notes on storage
+
+The wishlist ticks, guestbook notes, last played track and volume are stored in this browser only
+(`localStorage`). Nothing is sent to a server. Clearing site data clears them.
+
+## Fonts
+
+Fraunces, Manrope and IBM Plex Mono are loaded from Google Fonts. Offline, the site falls back to
+Georgia / system sans / monospace and still works.
