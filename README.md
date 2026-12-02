@@ -3,7 +3,20 @@
 A premium, editorial-style personal website for Aneeba. Photographs, songs, letters, an A–Z,
 a wishlist, a guestbook and a scratch card — all in one place.
 
+The palette is soft and warm — light yellow, white and blush pink on a paper background — and the
+layout is designed mobile-first, so it feels just as good on a phone as on a laptop.
+
 No frameworks, no build step. Plain HTML, CSS and JavaScript.
+
+## Live link
+
+**https://tenkitappa-gif.github.io/aneeba-world/**
+
+Hosted on GitHub Pages from the `main` branch of
+[`tenkitappa-gif/aneeba-world`](https://github.com/tenkitappa-gif/aneeba-world). Pushing to `main`
+updates the live site automatically (usually within a minute).
+
+The link preview uses `assets/og.jpg` plus Open Graph tags in `index.html`.
 
 ## Run it
 

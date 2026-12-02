@@ -11,6 +11,18 @@ build step, no npm install.** Only Node.js is needed to run the local server.
 
 Deliberately **not** a breakup / "come back" site. The tone celebrates her.
 
+The current theme is **light and soft**: warm paper, light yellow, white, blush pink, deep ink text
+and rose accents. It is mobile-first and intentionally pretty on a phone.
+
+## Live link
+
+**https://tenkitappa-gif.github.io/aneeba-world/**
+
+- GitHub repo: `tenkitappa-gif/aneeba-world` (public)
+- Hosting: GitHub Pages, legacy build from `main` / root
+- Pushing to `main` rebuilds the live site automatically.
+- Share preview: `assets/og.jpg` + Open Graph tags in `index.html`.
+
 ## Run it (any OS)
 
 ```bash
@@ -48,7 +60,9 @@ Opening `index.html` directly also works, but a local server is recommended.
   lightbox + slideshow, alphabet, story, wishlist + confetti, notes modal, guestbook, scratch card.
 - `css/style.css` — the entire design system, responsive breakpoints (≤900px, ≤620px) and
   reduced-motion support.
-- `assets/photos/` — 11 Aneeba photos (gallery uses 10; `hero.jpg` and `photo-1.jpg` are identical).
+- `assets/photos/` — 14 photos on disk; the gallery uses 10. `new-1.jpg`, `new-2.jpg` and `new-3.jpg`
+  are the newest additions (hero uses `new-2`, About uses `new-3`). `hero.jpg` and `photo-1.jpg` are
+  identical; `pic1/pic3/pic5` are older flower images no longer used by any page.
 - `assets/songs/` — 9 MP3 tracks.
 - `assets/favicon.svg`, `README.md`, `serve.js`, `HANDOFF.md` (this file).
 
@@ -63,8 +77,10 @@ Opening `index.html` directly also works, but a local server is recommended.
 
 ## Current status (verified in a real Chromium browser)
 
-- All 10 pages load with **0 console errors**; loader completes; no horizontal overflow at 390px
-  and 1366px widths.
+- The **light redesign** (yellow / white / blush) is live and verified: all 10 pages load with
+  **0 console errors**, loader completes, and there is **no horizontal overflow at 390px or 1366px**.
+- Live GitHub Pages build checked: index 200, images 200, MP3 Range requests return `206 Partial
+  Content`, so seeking works.
 - Gallery: 10 items, filters work, lightbox opens, slideshow works, keyboard + swipe work.
 - Music: 9 tracks, playlist renders, durations fill in, track switches and plays, player persists
   across pages (hidden on the music page by design).
@@ -80,9 +96,10 @@ Opening `index.html` directly also works, but a local server is recommended.
 
 - Swap in more photos/songs — just extend `js/data.js`.
 - Add a `photos`/`songs` count badge in the menu.
-- Add a light/dark toggle (currently dark only, by design).
-- Add a "share" OG image (`assets/og.jpg`) and `og:` meta tags.
-- Deploy: the folder is fully static — any static host works (Netlify, Vercel, GitHub Pages, nginx).
+- Add a dark-mode variant (the current theme is light, by design).
+- Add more share cards / per-page preview images.
+- Deployment is already live on GitHub Pages; just push to `main` to update it. The folder also works
+  on any other static host (Netlify, Vercel, nginx).
 
 ## Notes
 
