@@ -1,8 +1,8 @@
 /* ============================================================
    ANEEBA — page locks
    A soft, front-end lock on every page. Each page has its own
-   word. Unlock state is kept in sessionStorage, per page, for
-   the current tab only (closing the tab locks everything again).
+   word. Nothing is remembered: every refresh, every navigation
+   and every new tab starts locked again.
 
    NOTE: this is a soft lock for privacy, not real security —
    the page source is still public. Real auth needs a server.
@@ -38,11 +38,6 @@
   var page = (document.body && document.body.getAttribute('data-page')) || 'home';
   var expected = PASSWORDS[page];
   if (!expected) return;
-
-  var key = 'archive.unlock.' + page;
-  try {
-    if (sessionStorage.getItem(key) === 'yes') return;
-  } catch (e) { /* storage blocked — still lock */ }
 
   var css = ''
     + '.lock{position:fixed;inset:0;z-index:4000;display:grid;place-items:center;padding:22px;'
@@ -142,7 +137,6 @@
       return;
     }
 
-    try { sessionStorage.setItem(key, 'yes'); } catch (e) {}
     err.textContent = '';
     overlay.classList.add('is-gone');
     document.documentElement.style.overflow = '';

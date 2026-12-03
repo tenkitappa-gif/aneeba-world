@@ -52,8 +52,8 @@ Opening `index.html` directly also works, but a local server is recommended.
 ## File map
 
 - `js/lock.js` — per-page password gate. `PASSWORDS` maps each `body[data-page]` to its word
-  (home is `AnEeBa` and is case-sensitive; all others are different). Unlocks are kept in
-  `sessionStorage` per page/tab.
+  (home is `AnEeBa` and is case-sensitive; all others are different). Nothing is stored — every
+  reload, navigation or new tab locks again.
   Loaded before `chrome.js` so the gate covers the page immediately. It is a **soft front-end lock**,
   not real security — anyone reading the public source can find the words.
 - `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`, `alphabet`, `story`.
@@ -107,8 +107,8 @@ Opening `index.html` directly also works, but a local server is recommended.
 - A–Z copy was rewritten for the long-distance relationship (call, fasla, intezaar, online, extra
   miles); the `Dua` card is intentionally unchanged.
 - **Page locks:** all 10 pages show a paper-styled gate. Wrong codes shake and show an error;
-  correct codes fade the gate and store `archive.unlock.<page>` in `sessionStorage`. Verified on
-  home (`AnEeBa`, exact case) and gallery (`tasveer`), plus reload persistence within the same tab.
+  correct codes fade the gate. Verified on home (`AnEeBa`, exact case) and gallery (`tasveer`);
+  refreshing the page shows the gate again (unlock state is intentionally not saved).
 
 ## Possible next steps (not done, ideas only)
 
