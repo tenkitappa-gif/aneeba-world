@@ -43,7 +43,7 @@ Opening `index.html` directly also works, but a local server is recommended.
 | `gallery.html` | Photos, filters, lightbox, slideshow |
 | `music.html` | Nine-song playlist, full controls |
 | `story.html` | Timeline, six chapters |
-| `alphabet.html` | A–Z, 26 cards |
+| `alphabet.html` | A–Z, 26 cards — written around long distance; `Dua` is kept on purpose |
 | `wishlist.html` | 12 wishes, saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
 | `surprise.html` | Scratch card |
@@ -58,8 +58,12 @@ Opening `index.html` directly also works, but a local server is recommended.
   remembers track/time/volume in `localStorage`.
 - `js/pages.js` — page behaviors: reveals, count-up, totals, home strip, hero tilt, gallery +
   lightbox + slideshow, alphabet, story, wishlist + confetti, notes modal, guestbook, scratch card.
-- `css/style.css` — the entire design system, responsive breakpoints (≤900px, ≤620px) and
-  reduced-motion support.
+- `css/style.css` — base design system, responsive breakpoints (≤900px, ≤620px) and reduced-motion
+  support.
+- `css/keepsake.css` — the **current skin** (loaded after `style.css` on every page): scrapbook desk
+  background, washi tape, polaroid frames, ruled writing paper, pressed-flower corner doodles,
+  sticker buttons and Caveat handwriting. All visual overrides live here, so the base layout and JS
+  stay untouched. Delete its `<link>` to revert to the plain light theme.
 - `assets/photos/` — 14 photos on disk; the gallery uses 10. `new-1.jpg`, `new-2.jpg` and `new-3.jpg`
   are the newest additions (hero uses `new-2`, About uses `new-3`). `hero.jpg` and `photo-1.jpg` are
   identical; `pic1/pic3/pic5` are older flower images no longer used by any page.
@@ -91,6 +95,12 @@ Opening `index.html` directly also works, but a local server is recommended.
 - Story images were switched from lazy to eager (lazy loading was unreliable there).
 - Mobile: grids collapse 2-col at ≤900px, 1-col at ≤620px; menu opens full-screen; player shows
   compact mobile controls.
+- **Keepsake skin (current):** verified at 390px and 1366px with `scrollWidth === clientWidth` on all
+  10 pages, 0 console errors. Hero has a second tucked polaroid that does not overlap the nameplate,
+  stamp, tag or floating note at either width. Gallery lightbox next/close, letters modal, wishlist
+  ticks and scratch canvas were re-tested after the reskin.
+- A–Z copy was rewritten for the long-distance relationship (call, fasla, intezaar, online, extra
+  miles); the `Dua` card is intentionally unchanged.
 
 ## Possible next steps (not done, ideas only)
 

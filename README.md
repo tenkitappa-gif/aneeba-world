@@ -40,7 +40,7 @@ seek correctly and the browser remembers your place.
 | `gallery.html` | All photographs, filters, lightbox and slideshow |
 | `music.html` | Full music page with a nine-song playlist |
 | `story.html` | The timeline, six chapters |
-| `alphabet.html` | A–Z, redefined |
+| `alphabet.html` | A–Z, redefined — written for long distance (keeps `Dua`) |
 | `wishlist.html` | Twelve tomorrows, saved in the browser |
 | `notes.html` | Letters to open when… plus the guestbook |
 | `surprise.html` | Scratch card |
@@ -87,8 +87,10 @@ Page-specific static copy lives directly in each `.html` file.
 - `js/player.js` runs the audio element, playlist, seek, volume, shuffle/repeat and remembers the
   last track, time and volume in `localStorage`.
 - `js/pages.js` renders the gallery, alphabet, story, wishlist, letters, guestbook and scratch card.
-- `css/style.css` holds the whole design system, including responsive breakpoints and reduced-motion
-  support.
+- `css/style.css` holds the base design system (paper, blush, type scale) and responsive breakpoints.
+- `css/keepsake.css` is the current skin, loaded after `style.css`: scrapbook paper, washi tape,
+  polaroid frames, ruled letters, pressed-flower corners and handwritten accents. Remove this one
+  `<link>` from a page to fall back to the plain light theme.
 
 ## Notes on storage
 
@@ -97,5 +99,5 @@ The wishlist ticks, guestbook notes, last played track and volume are stored in 
 
 ## Fonts
 
-Fraunces, Manrope and IBM Plex Mono are loaded from Google Fonts. Offline, the site falls back to
-Georgia / system sans / monospace and still works.
+Fraunces, Manrope, IBM Plex Mono and Caveat (the handwriting) are loaded from Google Fonts. Offline,
+the site falls back to Georgia / system sans / monospace / a system script font and still works.
