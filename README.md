@@ -31,6 +31,17 @@ Then open `http://127.0.0.1:8080` (or `node serve.js 3000` for a different port)
 You can also open `index.html` directly in a browser. A local server is recommended so the songs
 seek correctly and the browser remembers your place.
 
+## Page locks
+
+Every page opens behind its own little lock screen (`js/lock.js`). The **home page** password is
+`aneeba`; every other page has a different word. The full map is the `PASSWORDS` object at the top
+of `js/lock.js`, so changing a code is a one-line edit.
+
+An unlocked page stays open for the rest of that browser tab (`sessionStorage`); closing the tab
+locks everything again. This is a soft, front-end gate for privacy — it is **not** real security,
+because the page source is still public. Use server-side or host-level auth if you ever need the
+real thing.
+
 ## Pages
 
 | File | What it is |
