@@ -53,7 +53,10 @@ Opening `index.html` directly also works, but a local server is recommended.
 
 - `js/lock.js` — per-page password gate. `PASSWORDS` maps each `body[data-page]` to its word
   (home is `AnEeBa` and is case-sensitive; all others are different). Nothing is stored — every
-  reload, navigation or new tab locks again.
+  reload, navigation or new tab locks again. The real page is hidden (`.is-page-locked`) until the
+  gate opens, and a `pageshow` + `persisted` check reloads bfcache restores. The script is loaded as
+  `js/lock.js?v=3` in every page — bump that query string after editing `lock.js` so browsers fetch
+  the new file.
   Loaded before `chrome.js` so the gate covers the page immediately. It is a **soft front-end lock**,
   not real security — anyone reading the public source can find the words.
 - `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`, `alphabet`, `story`.

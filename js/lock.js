@@ -39,7 +39,19 @@
   var expected = PASSWORDS[page];
   if (!expected) return;
 
+  /* Hide the real page before it is parsed, so it can never flash
+     (or stay open) behind the gate. */
+  document.documentElement.classList.add('is-page-locked');
+
+  /* Back/forward can restore a page from bfcache without running
+     scripts again. Reload it so the lock always returns. */
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) location.reload();
+  });
+
   var css = ''
+    + 'html.is-page-locked{overflow:hidden}'
+    + 'html.is-page-locked body>*:not(.lock){visibility:hidden!important}'
     + '.lock{position:fixed;inset:0;z-index:4000;display:grid;place-items:center;padding:22px;'
     + 'background:radial-gradient(760px 580px at 84% 4%,rgba(247,215,226,.94),transparent 64%),'
     + 'radial-gradient(660px 540px at 4% 92%,rgba(250,235,185,.92),transparent 62%),'
@@ -139,6 +151,7 @@
 
     err.textContent = '';
     overlay.classList.add('is-gone');
+    document.documentElement.classList.remove('is-page-locked');
     document.documentElement.style.overflow = '';
     setTimeout(function () {
       overlay.remove();

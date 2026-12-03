@@ -38,7 +38,9 @@ Every page opens behind its own little lock screen (`js/lock.js`). The **home pa
 object at the top of `js/lock.js`, so changing a code is a one-line edit.
 
 Nothing is remembered: every refresh, every link click and every new tab asks for that page's word
-again. This is a soft, front-end gate for privacy — it is **not** real security,
+again. The page stays hidden (`visibility: hidden`) until the lock is opened, and returning with the
+browser's back button forces a fresh load so the gate cannot be skipped from the bfcache. This is a
+soft, front-end gate for privacy — it is **not** real security,
 because the page source is still public. Use server-side or host-level auth if you ever need the
 real thing.
 
