@@ -10,7 +10,7 @@
 
 (function () {
   var PASSWORDS = {
-    home:     'aneeba',
+    home:     'AnEeBa',
     about:    'hum',
     gallery:  'tasveer',
     music:    'sur',
@@ -105,7 +105,7 @@
     + '<form class="lock__card" novalidate>'
     +   '<p class="lock__eyebrow">private page ✿ ' + page + '</p>'
     +   '<h1 class="lock__title" id="lockTitle">' + title + '</h1>'
-    +   '<p class="lock__note">This page is kept under lock. Type its word to come in — each page has its own.</p>'
+    +   '<p class="lock__note">This page is kept under lock. Type its word to come in — each page has its own. Capitals matter.</p>'
     +   '<label class="lock__field"><span>password</span>'
     +     '<input type="password" name="password" autocomplete="current-password" '
     +     'autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Page password">'
@@ -126,7 +126,7 @@
 
   card.addEventListener('submit', function (event) {
     event.preventDefault();
-    var value = String(input.value || '').trim().toLowerCase();
+    var value = String(input.value || '').trim();
     if (!value) {
       err.textContent = 'the page is waiting for its word.';
       input.focus();
