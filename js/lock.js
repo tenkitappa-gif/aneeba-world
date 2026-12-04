@@ -1,38 +1,22 @@
 /* ============================================================
-   ANEEBA — page locks
-   A soft, front-end lock on every page. Each page has its own
-   word. Nothing is remembered: every refresh, every navigation
-   and every new tab starts locked again.
+   ANEEBA — page lock
+   Only the home page has a lock now; every other page is open.
+   Nothing is remembered: every refresh, every navigation and
+   every new tab starts locked again.
 
    NOTE: this is a soft lock for privacy, not real security —
    the page source is still public. Real auth needs a server.
    ============================================================ */
 
 (function () {
+  /* Only the home page is gated. Every other page has no entry in
+     this map, so the script returns early and stays out of the way. */
   var PASSWORDS = {
-    home:     'AnEeBa',
-    about:    'hum',
-    gallery:  'tasveer',
-    music:    'sur',
-    story:    'safar',
-    alphabet: 'fasla',
-    wishlist: 'kal',
-    notes:    'khat',
-    surprise: 'khushiyan',
-    lost:     'gum'
+    home: 'AnEeBa'
   };
 
   var TITLES = {
-    home:     'Hi, Aneeba.',
-    about:    'About you.',
-    gallery:  'The photos.',
-    music:    'Our song.',
-    story:    'Our story.',
-    alphabet: 'Our alphabet.',
-    wishlist: 'Our tomorrows.',
-    notes:    'The letters.',
-    surprise: 'One more thing.',
-    lost:     'Wrong turn.'
+    home: 'Hi, Aneeba.'
   };
 
   var page = (document.body && document.body.getAttribute('data-page')) || 'home';

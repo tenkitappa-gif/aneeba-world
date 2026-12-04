@@ -34,17 +34,18 @@ embed and page paths behave exactly like the live site.
 
 ## Page locks
 
-Every page opens behind its own little lock screen (`js/lock.js`). The **home page** password is
-`AnEeBa` (capitals matter); every other page has a different word. The full map is the `PASSWORDS`
-object at the top of `js/lock.js`, so changing a code is a one-line edit.
+Only the **home page** has a lock (`js/lock.js`). Its password is `AnEeBa` (capitals matter). Every
+other page opens directly — no passwords anywhere else. The full map is the `PASSWORDS` object at the
+top of `js/lock.js`, so changing the word is a one-line edit. To lock another page later, add its
+`data-page` name and a word to that object (and load `js/lock.js` on that page).
 
-Nothing is remembered: every refresh, every link click and every new tab asks for that page's word
-again. The page stays hidden (`visibility: hidden`) until the lock is opened, and returning with the
-browser's back button forces a fresh load so the gate cannot be skipped from the bfcache. This is a
-soft, front-end gate for privacy — it is **not** real security, because the page source is still
-public. Use server-side or host-level auth if you ever need the real thing.
+Nothing is remembered: every refresh and every new tab asks for the home word again. The page stays
+hidden (`visibility: hidden`) until the lock is opened, and returning with the browser's back button
+forces a fresh load so the gate cannot be skipped from the bfcache. This is a soft, front-end gate
+for privacy — it is **not** real security, because the page source is still public. Use server-side
+or host-level auth if you ever need the real thing.
 
-When you edit `js/lock.js`, bump the version in every page (`js/lock.js?v=4` → `v=5`, etc.) so
+When you edit `js/lock.js`, bump the version on the home page (`js/lock.js?v=5` → `v=6`, etc.) so
 browsers fetch the new file.
 
 ## Pages

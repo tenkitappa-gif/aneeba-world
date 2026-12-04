@@ -56,13 +56,14 @@ server is recommended.
 
 ## File map
 
-- `js/lock.js` — per-page password gate. `PASSWORDS` maps each `body[data-page]` to its word
-  (home is `AnEeBa` and is case-sensitive; all others are different). Nothing is stored — every
-  reload, navigation or new tab locks again. The real page is hidden (`.is-page-locked`) until the
-  gate opens, and a `pageshow` + `persisted` check reloads bfcache restores. The script is loaded as
-  `js/lock.js?v=4` in every page — bump that query string after editing `lock.js` so browsers fetch
-  the new file. Loaded before `chrome.js` so the gate covers the page immediately. It is a **soft
-  front-end lock**, not real security — anyone reading the public source can find the words.
+- `js/lock.js` — the **home page** password gate. `PASSWORDS` only maps `home` to `AnEeBa`
+  (case-sensitive). Every other page has no entry, so the script returns early and those pages are
+  open. Nothing is stored — every reload or new tab locks the home page again. The real page is
+  hidden (`.is-page-locked`) until the gate opens, and a `pageshow` + `persisted` check reloads
+  bfcache restores. The script is loaded only on `index.html` as `js/lock.js?v=5` — bump that query
+  string after editing `lock.js` so browsers fetch the new file. Loaded before `chrome.js` so the gate
+  covers the page immediately. It is a **soft front-end lock**, not real security — anyone reading
+  the public source can find the word.
 - `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`, `alphabet`,
   `story`. `tracks` now uses `youtube` (link or 11-char id), not MP3 paths.
 - `js/chrome.js` — injected shell on every page: loader, aurora canvas, header, menu, cursor, page
@@ -103,8 +104,9 @@ server is recommended.
   scratch card.
 - Music page is YouTube-only: responsive 16:9 embed, tracklist, now-playing info, "more songs coming
   soon" card. Old persistent player and all MP3s removed.
-- All pages load `js/lock.js?v=4`. Locks still hide content before paint, re-lock on refresh/back,
-  and never persist an unlocked state.
+- Only the home page is locked (`js/lock.js?v=5`, word `AnEeBa`). Every other page opens directly
+  with no password. The home gate still hides content before paint, re-locks on refresh/back, and
+  never persists an unlocked state.
 - Wishlist, guestbook, gallery lightbox, story, letters and scratch card JS are unchanged and still
   driven by `js/data.js`.
 - Local check URL: `http://127.0.0.1:8093` (start with `node serve.js 8093`). On Windows prefer
