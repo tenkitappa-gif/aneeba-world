@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gallery — Aneeba</title>
-<meta name="description" content="The photographs: ten frames of Aneeba, kept in one place.">
+<title>Photos — Aneeba</title>
+<meta name="description" content="The photos: ten frames of Aneeba, all in one place.">
 <meta name="theme-color" content="#fdf8ee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,18 +15,18 @@
 </head>
 <body data-page="gallery">
 <div id="chrome"></div>
-<script src="js/lock.js?v=3"></script>
+<script src="js/lock.js?v=4"></script>
 <script src="js/chrome.js"></script>
 
 <main id="main" class="page">
   <div class="shell">
     <header class="page-head">
       <div>
-        <p class="eyebrow">02 — gallery</p>
-        <h1 class="display">The <em>photographs.</em></h1>
+        <p class="eyebrow">02 — photos</p>
+        <h1 class="display">The <em>photos.</em></h1>
       </div>
       <div class="page-head__aside">
-        <p><strong>collection</strong> the good light<br><strong>format</strong> still frames<br><strong>access</strong> tap any photograph<br><strong>tip</strong> the slideshow is bottom-right</p>
+        <p><strong>what</strong> the ones I love<br><strong>how</strong> tap any photo to open it<br><strong>extra</strong> slideshow is bottom-right<br><strong>note</strong> I look at these too</p>
       </div>
     </header>
 
@@ -34,16 +34,16 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">kept on purpose</p>
-          <h2 class="h2">Frames worth <em>keeping.</em></h2>
+          <h2 class="h2">Photos worth <em>keeping.</em></h2>
         </div>
-        <p class="section-head__note" id="galleryCount">10 / 10 frames</p>
+        <p class="section-head__note" id="galleryCount">10 / 10 photos</p>
       </div>
 
-      <div class="filters" id="galleryFilters" aria-label="Filter photographs"></div>
+      <div class="filters" id="galleryFilters" aria-label="Filter photos"></div>
       <div class="masonry" id="galleryGrid"></div>
 
       <div class="random-note" style="margin-top:36px;margin-bottom:0">
-        <p>Hover a frame for its caption. Open it, then let the slideshow do the rest.</p>
+        <p>Hover a photo for the little caption. Open it, then let the slideshow do the rest.</p>
         <button class="btn btn--sage" type="button" data-copy>Copy this page link</button>
       </div>
     </section>
@@ -56,19 +56,18 @@
         </div>
       </div>
       <div class="grid grid--3">
-        <article class="card" data-reveal><span class="card__num">01 — open</span><p class="card__text">Tap or click a photograph to open it full size. Use the arrows, or your keyboard, to move between frames.</p></article>
-        <article class="card" data-reveal data-delay=".05s"><span class="card__num">02 — sit back</span><p class="card__text">Press play inside the viewer and the photographs move on their own. Good with the music page open in another tab.</p></article>
-        <article class="card" data-reveal data-delay=".1s"><span class="card__num">03 — filter</span><p class="card__text">Portraits, moments, details. Same person, different light. The count updates so you always know where you are.</p></article>
+        <article class="card" data-reveal><span class="card__num">01 — open</span><p class="card__text">Tap a photo to see it full size. Use the arrows or your keyboard to move between them.</p></article>
+        <article class="card" data-reveal data-delay=".05s"><span class="card__num">02 — sit back</span><p class="card__text">Press play inside the viewer and the photos move on their own. Best with our song open in another tab.</p></article>
+        <article class="card" data-reveal data-delay=".1s"><span class="card__num">03 — filter</span><p class="card__text">You, us, or just the days. Same person, different light. The count updates so you know where you are.</p></article>
       </div>
       <div class="btn-row">
-        <a class="btn" href="music.html">Now play the songs <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="music.html">Now play our song <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
   </div>
 </main>
 
 <script src="js/data.js"></script>
-<script src="js/player.js"></script>
 <script src="js/pages.js"></script>
 </body>
 </html>

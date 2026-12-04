@@ -1,10 +1,11 @@
-# Aneeba — a personal archive
+# Aneeba — made for you
 
-A premium, editorial-style personal website for Aneeba. Photographs, songs, letters, an A–Z,
-a wishlist, a guestbook and a scratch card — all in one place.
+A clean, soft personal website for Aneeba. Photos, one song, letters, an A–Z, a wishlist, a
+guestbook and a scratch card — all in one place.
 
-The palette is soft and warm — light yellow, white and blush pink on a paper background — and the
-layout is designed mobile-first, so it feels just as good on a phone as on a laptop.
+The look is calm and editorial: white and cream cards, light yellow and blush pink accents, soft
+shadows, rounded corners, no clutter. It is mobile-first, so it feels just as good on a phone as on a
+laptop.
 
 No frameworks, no build step. Plain HTML, CSS and JavaScript.
 
@@ -28,8 +29,8 @@ node serve.js
 
 Then open `http://127.0.0.1:8080` (or `node serve.js 3000` for a different port).
 
-You can also open `index.html` directly in a browser. A local server is recommended so the songs
-seek correctly and the browser remembers your place.
+You can also open `index.html` directly in a browser. A local server is recommended so the YouTube
+embed and page paths behave exactly like the live site.
 
 ## Page locks
 
@@ -40,21 +41,23 @@ object at the top of `js/lock.js`, so changing a code is a one-line edit.
 Nothing is remembered: every refresh, every link click and every new tab asks for that page's word
 again. The page stays hidden (`visibility: hidden`) until the lock is opened, and returning with the
 browser's back button forces a fresh load so the gate cannot be skipped from the bfcache. This is a
-soft, front-end gate for privacy — it is **not** real security,
-because the page source is still public. Use server-side or host-level auth if you ever need the
-real thing.
+soft, front-end gate for privacy — it is **not** real security, because the page source is still
+public. Use server-side or host-level auth if you ever need the real thing.
+
+When you edit `js/lock.js`, bump the version in every page (`js/lock.js?v=4` → `v=5`, etc.) so
+browsers fetch the new file.
 
 ## Pages
 
 | File | What it is |
 | --- | --- |
 | `index.html` | Home — hero, live numbers, photo strip, full index |
-| `about.html` | Aneeba in short — facts, favourites, small truths |
-| `gallery.html` | All photographs, filters, lightbox and slideshow |
-| `music.html` | Full music page with a nine-song playlist |
+| `about.html` | Aneeba in short — facts, favourites, little truths |
+| `gallery.html` | All photos, filters, lightbox and slideshow |
+| `music.html` | The YouTube player + tracklist (one song for now) |
 | `story.html` | The timeline, six chapters |
-| `alphabet.html` | A–Z, redefined — written for long distance (keeps `Dua`) |
-| `wishlist.html` | Twelve tomorrows, saved in the browser |
+| `alphabet.html` | A–Z, rewritten for long distance (keeps `Dua`) |
+| `wishlist.html` | Twelve things to do, saved in the browser |
 | `notes.html` | Letters to open when… plus the guestbook |
 | `surprise.html` | Scratch card |
 | `404.html` | Fallback page |
@@ -65,22 +68,31 @@ real thing.
 2. Add one line to the `photos` array in `js/data.js`:
 
 ```js
-{ src: 'assets/photos/new-photo.jpg', title: 'Its title', tag: 'Portraits', caption: 'a small caption' }
+{ src: 'assets/photos/new-photo.jpg', title: 'Its title', tag: 'you', caption: 'a small caption' }
 ```
 
-The gallery, filters, counters and home strip all update automatically (the strip shows the first five
-photographs). Tags become filter buttons.
+The gallery, filters, counters and home strip all update automatically (the strip shows the first
+five photos). Tags become filter buttons.
 
-## Add a song
+## Add a song (YouTube)
 
-1. Drop the MP3 into `assets/songs/`.
-2. Add one line to the `tracks` array in `js/data.js`:
+The music page plays YouTube directly — no MP3 files needed.
+
+1. Copy the YouTube link, or just the 11-character video id.
+2. Add one object to the `tracks` array in `js/data.js`:
 
 ```js
-{ title: 'Song name', artist: 'Artist', src: 'assets/songs/song.mp3' }
+{
+  title: 'Song name',
+  artist: 'Artist',
+  youtube: 'https://www.youtube.com/watch?v=XXXXXXXXXXX',
+  note: 'One line about why this song is here.'
+}
 ```
 
-Optional: add `album: 'Side A'` to show a label in the playlist.
+`youtube` can be a full link (`youtu.be/...`, `youtube.com/watch?v=...`, `/shorts/...`) or just the
+video id. The first song in the list loads when the page opens; clicking any track swaps the player.
+Add as many as you like — the tracklist and count update on their own.
 
 ## Edit everything else
 
@@ -95,22 +107,23 @@ Page-specific static copy lives directly in each `.html` file.
 
 ## How it works
 
-- `js/chrome.js` injects the shared shell on every page: cinematic loader, live aurora canvas,
-  header, menu, persistent player, cursor, page transitions, footer and toasts.
-- `js/player.js` runs the audio element, playlist, seek, volume, shuffle/repeat and remembers the
-  last track, time and volume in `localStorage`.
-- `js/pages.js` renders the gallery, alphabet, story, wishlist, letters, guestbook and scratch card.
+- `js/chrome.js` injects the shared shell on every page: loader, live aurora background, header,
+  menu, custom cursor, page transitions, footer and toasts.
+- `js/pages.js` renders the gallery, alphabet, story, wishlist, letters, guestbook, scratch card and
+  the YouTube music player (`initMusic`).
+- `js/lock.js` is the per-page password gate.
 - `css/style.css` holds the base design system (paper, blush, type scale) and responsive breakpoints.
-- `css/keepsake.css` is the current skin, loaded after `style.css`: scrapbook paper, washi tape,
-  polaroid frames, ruled letters, pressed-flower corners and handwritten accents. Remove this one
-  `<link>` from a page to fall back to the plain light theme.
+- `css/keepsake.css` is the soft-editorial skin loaded after `style.css`: clean cards, rounded
+  corners, white/cream backgrounds, pink and butter accents, and the YouTube video/tracklist styles.
+  Remove its `<link>` to fall back to the plain light theme.
 
 ## Notes on storage
 
-The wishlist ticks, guestbook notes, last played track and volume are stored in this browser only
-(`localStorage`). Nothing is sent to a server. Clearing site data clears them.
+The wishlist ticks and guestbook notes are stored in this browser only (`localStorage`). Nothing is
+sent to a server. Clearing site data clears them.
 
 ## Fonts
 
-Fraunces, Manrope, IBM Plex Mono and Caveat (the handwriting) are loaded from Google Fonts. Offline,
-the site falls back to Georgia / system sans / monospace / a system script font and still works.
+Fraunces, Manrope, IBM Plex Mono and Caveat are loaded from Google Fonts. Caveat is used only for
+small handwritten accents. Offline, the site falls back to Georgia / system sans / monospace and
+still works.

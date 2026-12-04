@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Letters — Aneeba</title>
-<meta name="description" content="Letters to open when you need them, and a wall for your own notes.">
+<meta name="description" content="Letters to open when you need one, plus a wall for your own notes.">
 <meta name="theme-color" content="#fdf8ee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 </head>
 <body data-page="notes">
 <div id="chrome"></div>
-<script src="js/lock.js?v=3"></script>
+<script src="js/lock.js?v=4"></script>
 <script src="js/chrome.js"></script>
 
 <main id="main" class="page">
@@ -23,16 +23,16 @@
     <header class="page-head">
       <div>
         <p class="eyebrow">07 — letters</p>
-        <h1 class="display">Letters to<br><em>open when…</em></h1>
+        <h1 class="display">Open when<br><em>you need one.</em></h1>
       </div>
       <div class="page-head__aside">
-        <p><strong>letters</strong> eight, sealed<br><strong>timing</strong> whenever you need one<br><strong>rule</strong> you do not have to be sad<br><strong>guestbook</strong> open below</p>
+        <p><strong>letters</strong> eight, waiting<br><strong>timing</strong> whenever you want<br><strong>rule</strong> you do not have to be sad<br><strong>extra</strong> leave a note at the bottom</p>
       </div>
     </header>
 
     <section class="section">
       <div class="random-note" data-reveal>
-        <p>Not sure which one tonight? Let the archive choose.</p>
+        <p>Not sure which one today? Let me pick for you.</p>
         <button class="btn btn--sage" type="button" data-random-note>
           Open a random letter <svg aria-hidden="true"><use href="#i-spark"/></svg>
         </button>
@@ -44,7 +44,7 @@
     <section class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">the guestbook</p>
+          <p class="eyebrow">the wall</p>
           <h2 class="h2">Leave something <em>behind.</em></h2>
         </div>
         <p class="section-head__note" id="guestCount">00 notes</p>
@@ -61,7 +61,7 @@
             <textarea id="guestMessage" name="message" maxlength="240" placeholder="Something kind, something true, something small." required></textarea>
           </div>
           <button class="btn btn--sage" type="submit">Pin it to the wall</button>
-          <p class="mono" style="line-height:1.9;margin-top:6px">Notes are stored in this browser only. Nothing is uploaded anywhere.</p>
+          <p class="mono" style="line-height:1.9;margin-top:6px">Notes stay in this browser only. Nothing gets uploaded anywhere.</p>
         </form>
 
         <div class="guest-wall" id="guestWall" aria-live="polite"></div>
@@ -70,19 +70,18 @@
 
     <section class="section">
       <div class="quote" data-reveal>
-        <p class="quote__text">“You are allowed to keep the good parts. Nobody is going to come and take them off you.”</p>
-        <p class="quote__by">— letter 05, paraphrased</p>
+        <p class="quote__text">“You are allowed to keep the good parts. No one is going to come and take them off you.”</p>
+        <p class="quote__by">— letter 05, roughly</p>
       </div>
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn--sage" href="surprise.html">There is one more thing <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn" href="music.html">Put a song on</a>
+        <a class="btn" href="music.html">Put our song on</a>
       </div>
     </section>
   </div>
 </main>
 
 <script src="js/data.js"></script>
-<script src="js/player.js"></script>
 <script src="js/pages.js"></script>
 </body>
 </html>

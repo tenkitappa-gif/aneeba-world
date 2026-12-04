@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tomorrow — Aneeba</title>
-<meta name="description" content="A wishlist of twelve tomorrows, ticked off slowly in this browser.">
+<title>Our tomorrows — Aneeba</title>
+<meta name="description" content="Things I want to do with you. Twelve for now, ticked off slowly in this browser.">
 <meta name="theme-color" content="#fdf8ee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,18 +15,18 @@
 </head>
 <body data-page="wishlist">
 <div id="chrome"></div>
-<script src="js/lock.js?v=3"></script>
+<script src="js/lock.js?v=4"></script>
 <script src="js/chrome.js"></script>
 
 <main id="main" class="page">
   <div class="shell">
     <header class="page-head">
       <div>
-        <p class="eyebrow">06 — tomorrow</p>
-        <h1 class="display">A list of<br><em>tomorrows.</em></h1>
+        <p class="eyebrow">06 — our tomorrows</p>
+        <h1 class="display">Things I want<br><em>to do with you.</em></h1>
       </div>
       <div class="page-head__aside">
-        <p><strong>items</strong> twelve, deliberately small<br><strong>saved</strong> in this browser<br><strong>rule</strong> no obligation, only ideas<br><strong>reward</strong> confetti, obviously</p>
+        <p><strong>items</strong> twelve, kept small<br><strong>saved</strong> in this browser<br><strong>rule</strong> no pressure, just ideas<br><strong>reward</strong> confetti, obviously</p>
       </div>
     </header>
 
@@ -50,10 +50,10 @@
             </svg>
             <div class="ring__num" id="wishPercent">0<small>%</small></div>
           </div>
-          <p id="wishSub">0 of 12 tomorrows planned</p>
+          <p id="wishSub">0 of 12 done</p>
           <span class="mono" id="wishTotal">12</span>
-          <p class="mono" style="margin-top:16px">ticked items stay ticked on this device</p>
-          <button class="btn" type="button" data-wishes-reset style="margin-top:18px">Start again</button>
+          <p class="mono" style="margin-top:16px">ticked things stay ticked on this device</p>
+          <button class="btn" type="button" data-wishes-reset style="margin-top:18px">Start over</button>
         </aside>
       </div>
     </section>
@@ -66,12 +66,12 @@
         </div>
       </div>
       <div class="grid grid--3">
-        <article class="card" data-reveal><span class="card__num">01 — tick</span><p class="card__text">Tap any wish when it happens, or when you decide it will. The ring fills up and confetti happens. That is the whole system.</p></article>
-        <article class="card" data-reveal data-delay=".05s"><span class="card__num">02 — keep</span><p class="card__text">Your ticks are saved in this browser only. They will still be here tomorrow, and the day after, and the day after that.</p></article>
-        <article class="card" data-reveal data-delay=".1s"><span class="card__num">03 — add</span><p class="card__text">The list is editable in <span class="serif-i">js/data.js</span>. Add a wish, change a note, make it yours. No build step, no fuss.</p></article>
+        <article class="card" data-reveal><span class="card__num">01 — tick</span><p class="card__text">Tap a wish when it happens, or when you decide it will. The ring fills up and confetti happens. That is the whole system.</p></article>
+        <article class="card" data-reveal data-delay=".05s"><span class="card__num">02 — keep</span><p class="card__text">Your ticks are saved in this browser only. They will still be here tomorrow. And the day after. And the one after that.</p></article>
+        <article class="card" data-reveal data-delay=".1s"><span class="card__num">03 — add</span><p class="card__text">The list lives in <span class="serif-i">js/data.js</span>. Add a wish, change a note, make it yours. No build step, no fuss.</p></article>
       </div>
       <div class="btn-row">
-        <a class="btn btn--sage" href="surprise.html">One last thing <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--sage" href="surprise.html">One more thing <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn" href="notes.html">Open a letter instead</a>
       </div>
     </section>
@@ -79,7 +79,6 @@
 </main>
 
 <script src="js/data.js"></script>
-<script src="js/player.js"></script>
 <script src="js/pages.js"></script>
 </body>
 </html>

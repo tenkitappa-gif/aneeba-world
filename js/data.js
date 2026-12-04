@@ -2,92 +2,200 @@
 
 window.ARCHIVE = {
 
-  photos: [
-    { src: 'assets/photos/new-2.jpg',   title: 'In bloom',            tag: 'Portraits', caption: 'the flower was never the point' },
-    { src: 'assets/photos/new-1.jpg',   title: 'That light again',    tag: 'Portraits', caption: 'some days just arrive looking like this' },
-    { src: 'assets/photos/new-3.jpg',   title: 'A quiet kind of lovely', tag: 'Moments', caption: 'nothing loud, nothing missing' },
-    { src: 'assets/photos/hero.jpg',    title: 'The first frame',      tag: 'Portraits', caption: 'the one that started this page' },
-    { src: 'assets/photos/pic2.jpg',    title: 'That laugh',           tag: 'Portraits', caption: 'the sound of an ordinary day getting better' },
-    { src: 'assets/photos/photo-2.jpg', title: 'A day worth keeping',  tag: 'Moments',   caption: 'nothing planned, everything remembered' },
-    { src: 'assets/photos/photo-4.jpg', title: 'Somewhere with you',   tag: 'Moments',   caption: 'the long way round was the right way' },
-    { src: 'assets/photos/photo-3.jpg', title: 'Late night',           tag: 'Details',   caption: 'when the conversation forgot the time' },
-    { src: 'assets/photos/pic4.jpg',    title: 'Golden hour',          tag: 'Moments',   caption: 'the sky was showing off' },
-    { src: 'assets/photos/pic6.jpg',    title: 'Always the last one',  tag: 'Portraits', caption: 'saved for the end, like a good line' }
+  /* Music: paste a YouTube link (or just the video id) into `youtube`.
+     The music page plays it directly. Add another { ... } for a new song. */
+  tracks: [
+    {
+      title: 'Barbad',
+      artist: 'Jubin Nautiyal',
+      album: 'Saiyaara',
+      youtube: '0v5eHPfy5Lk',
+      note: 'This one is ours now. Headphones on, lights low.'
+    }
   ],
 
-  tracks: [
-    { title: 'Favour',               artist: 'AveNoir',                    src: 'assets/songs/favour-avenoir.mp3' },
-    { title: 'Her',                  artist: 'JVKE',                       src: 'assets/songs/her-jvke.mp3' },
-    { title: 'Just Us',              artist: 'Coraliwave',                 src: 'assets/songs/just-us-coraliwave.mp3' },
-    { title: 'Reflections',          artist: 'The Neighbourhood',          src: 'assets/songs/reflections-the-neighbourhood.mp3' },
-    { title: 'Señorita',             artist: 'Shawn Mendes & Camila Cabello', src: 'assets/songs/senorita-shawn-camila.mp3' },
-    { title: 'Something About You',  artist: 'Eyedress',                   src: 'assets/songs/something-about-you-eyedress.mp3' },
-    { title: 'Stranger',             artist: 'Pryme',                      src: 'assets/songs/stranger-pryme.mp3' },
-    { title: 'Time Lapse',           artist: 'Junny',                      src: 'assets/songs/time-lapse-junny.mp3' },
-    { title: 'You',                  artist: 'Pryme',                      src: 'assets/songs/you-pryme.mp3' }
+  photos: [
+    { src: 'assets/photos/new-2.jpg',   title: 'That smile',        tag: 'you',  caption: 'this is my favourite one, honestly' },
+    { src: 'assets/photos/new-1.jpg',   title: 'Golden hour',       tag: 'you',  caption: 'you, just being you' },
+    { src: 'assets/photos/new-3.jpg',   title: 'Soft light',        tag: 'you',  caption: 'I could look at this all day' },
+    { src: 'assets/photos/hero.jpg',    title: 'The first one',     tag: 'us',   caption: 'this is where the whole thing started' },
+    { src: 'assets/photos/pic2.jpg',    title: 'Your laugh',        tag: 'you',  caption: 'the best sound in the world' },
+    { src: 'assets/photos/photo-2.jpg', title: 'A good day',        tag: 'days', caption: 'nothing special, still perfect' },
+    { src: 'assets/photos/photo-4.jpg', title: 'Somewhere with you', tag: 'us',  caption: 'anywhere is fine if you are there' },
+    { src: 'assets/photos/photo-3.jpg', title: 'Late night',        tag: 'days', caption: 'we talked until it got light' },
+    { src: 'assets/photos/pic4.jpg',    title: 'The sky',           tag: 'days', caption: 'even the sky was showing off' },
+    { src: 'assets/photos/pic6.jpg',    title: 'One more',          tag: 'you',  caption: 'saved the best for last' }
   ],
 
   notes: [
-    { when: 'when you miss me',      title: 'Look at the photographs.',       body: ['Start with the one where you are laughing. You always pick that one when you scroll too fast.', 'Then remember this: missing someone is not a weakness. It is proof that something was worth keeping.', 'I am keeping it too.'], sign: 'still here' },
-    { when: 'when you cannot sleep', title: 'Put the phone down for a minute.', body: ['Not everything has to be solved tonight. Some things are for tomorrow, and tomorrow is already on its way.', 'If the room feels too quiet, play track four. If it feels too loud, close your eyes and count the good days instead of the sheep.', 'You will be okay. You usually are.'], sign: 'goodnight' },
-    { when: 'when you are angry',    title: 'You are allowed to be.',         body: ['I am not going to tell you to calm down. Anger usually means something mattered.', 'Take your time. Say what you need to say. I would rather hear the honest version than the polite one.', 'When you are done, the door is still here.'], sign: 'no rush' },
-    { when: 'when you are happy',    title: 'Stay in it a little longer.',    body: ['Do not rush off to the next thing. Take a photograph. Tell someone. Let the day be good without asking for a reason.', 'I hope there are more of these than you know what to do with.'], sign: 'genuinely' },
-    { when: 'when you need a reminder', title: 'You are not hard to love.',    body: ['You are not too much, and you are not too little. You are not a phase, and you are not a problem to be fixed.', 'You are a whole person with a very specific way of making the room better.', 'That is not a compliment. That is just the truth.'], sign: 'always' },
-    { when: 'when it rains',         title: 'Good. Stay inside.',             body: ['Make something warm. Open the window just enough to hear it. Let the weather do the talking.', 'Rain is a good excuse for a slow day, and you have never needed an excuse for one of those.'], sign: 'listen' },
-    { when: 'when you want to run away', title: 'Take the long road.',        body: ['Not away from anything. Just out for a while. Different street, different chai, different song.', 'You do not have to decide your whole life today. You only have to decide where to turn next.', 'And if you want company, you know where to find me.'], sign: 'passenger seat' },
-    { when: 'when you forget how much you matter', title: 'Read this twice.',  body: ['There are people whose day changes when you walk in. There are people who quote you when you are not there. There are people who keep the small things you gave them.', 'You are one of those people. You have always been one of those people.'], sign: 'twice' }
+    {
+      when: 'when you miss me',
+      title: 'I miss you too.',
+      body: [
+        'Look at our photos for a minute. Not the perfect ones — the silly ones.',
+        'Missing someone is okay. It just means they matter. You matter to me too, a lot.',
+        'And I am not going anywhere. You know that, right?'
+      ],
+      sign: 'always here'
+    },
+    {
+      when: 'when you cannot sleep',
+      title: 'Put the phone down for a bit.',
+      body: [
+        'Not everything has to be sorted tonight. Tomorrow is already on its way.',
+        'Drink some water. Get comfortable. If the room is too quiet, put Barbad on.',
+        'We will talk in the morning. Goodnight, my favourite person.'
+      ],
+      sign: 'goodnight'
+    },
+    {
+      when: 'when you are angry',
+      title: 'You are allowed to be.',
+      body: [
+        'I am not going to tell you to calm down. If something mattered, be angry about it.',
+        'Say what you need to say. I would rather hear the real thing than the polite thing.',
+        'When you are done, I will still be here. That is the deal.'
+      ],
+      sign: 'no rush'
+    },
+    {
+      when: 'when you are happy',
+      title: 'Stay in it a little longer.',
+      body: [
+        'Do not rush to the next thing. Take a photo. Tell me everything.',
+        'I want the whole story, even the boring parts. Especially the boring parts.',
+        'I hope there are lots more days like this one.'
+      ],
+      sign: 'genuinely'
+    },
+    {
+      when: 'when you need a reminder',
+      title: 'You are not hard to love.',
+      body: [
+        'You are not too much, and you are not too little. You are not a problem to fix.',
+        'You are the best person I know. That is not me being nice — it is just true.',
+        'No matter what happens, I will always love you. I will always stay.'
+      ],
+      sign: 'always'
+    },
+    {
+      when: 'when it rains',
+      title: 'Good. Stay inside.',
+      body: [
+        'Make something warm. Open the window just enough to hear it.',
+        'Rain is a good excuse for a slow day. You never needed an excuse anyway.',
+        'Put a song on and do nothing for a while. You have earned it.'
+      ],
+      sign: 'listen'
+    },
+    {
+      when: 'when you want to run away',
+      title: 'Take the long road.',
+      body: [
+        'Not away from anything. Just out for a while. Different street, different chai, different song.',
+        'You do not have to figure out your whole life today. Just the next step.',
+        'And if you want company, call me. I will come.'
+      ],
+      sign: 'passenger seat'
+    },
+    {
+      when: 'when you forget how much you matter',
+      title: 'Read this twice.',
+      body: [
+        'There are people whose day gets better when you walk in. I am one of them.',
+        'You are not a background character in anyone\'s life. You are the main thing in mine.',
+        'So read it again. And then go do something nice for yourself.'
+      ],
+      sign: 'again'
+    }
   ],
 
   wishes: [
-    { title: 'Chai at two in the morning',        note: 'the kind that is too sweet and takes too long', tag: 'small' },
-    { title: 'A road trip with no plan',          note: 'one turn at a time, one playlist for the whole way', tag: 'big' },
-    { title: 'Watch a sunset without our phones', note: 'both of us, fully there, no notifications', tag: 'small' },
-    { title: 'Cook something we have never made', note: 'and pretend we knew what we were doing', tag: 'small' },
-    { title: 'See the sea together',              note: 'even if it is cold and we forget a jacket', tag: 'big' },
-    { title: 'A whole day of doing nothing',      note: 'no errands, no plans, no guilt', tag: 'small' },
-    { title: 'Take a proper photograph of us',    note: 'one where neither of us is hiding', tag: 'small' },
-    { title: 'Go to a concert of a song we love', note: 'and lose our voices on the way home', tag: 'big' },
-    { title: 'Read the same book',                note: 'and argue about the ending nicely', tag: 'small' },
-    { title: 'A picnic that we over-pack',        note: 'more food than two people could ever need', tag: 'small' },
-    { title: 'Watch the stars somewhere dark',    note: 'and pretend we know the constellations', tag: 'big' },
-    { title: 'Grow something together',           note: 'a plant counts. so does a habit.', tag: 'small' }
+    { title: 'Meet soon',                         note: 'proper hug, no screen in the way', tag: 'big' },
+    { title: 'A call with no time limit',          note: 'until one of us falls asleep', tag: 'small' },
+    { title: 'Chai together',                      note: 'extra sugar, like you like it', tag: 'small' },
+    { title: 'Watch a movie in the same room',     note: 'you pick, I will pretend to agree', tag: 'big' },
+    { title: 'See the sea',                        note: 'even if it is cold and we forget jackets', tag: 'big' },
+    { title: 'A road trip with no plan',           note: 'one playlist, one wrong turn at a time', tag: 'big' },
+    { title: 'Cook something together',            note: 'and pretend we knew what we were doing', tag: 'small' },
+    { title: 'A concert of a song we love',        note: 'and lose our voices on the way home', tag: 'big' },
+    { title: 'Watch the stars',                    note: 'and make up our own constellations', tag: 'small' },
+    { title: 'Take a proper photo of us',          note: 'one where neither of us is hiding', tag: 'small' },
+    { title: 'A whole day of doing nothing',       note: 'no plans, no guilt, just us', tag: 'small' },
+    { title: 'Grow old together',                  note: 'still choosing each other, every day', tag: 'big' }
   ],
 
   alphabet: [
-    { letter: 'A', word: 'Aneeba',     line: 'the name that turns a screen into a window' },
-    { letter: 'B', word: 'Baithe',     line: 'sitting on call doing nothing, and calling it a good night' },
-    { letter: 'C', word: 'Call',       line: 'the sound that fixes an ordinary day' },
-    { letter: 'D', word: 'Dua',        line: 'the quiet kind, without asking for anything' },
-    { letter: 'E', word: 'Eyes',       line: 'the first thing I miss after every call' },
-    { letter: 'F', word: 'Fasla',      line: 'measured in hours, never in feeling' },
-    { letter: 'G', word: 'Ghar',       line: 'the feeling waiting at the other end of the line' },
-    { letter: 'H', word: 'Hansi',      line: 'the sound that travels better than any signal' },
-    { letter: 'I', word: 'Intezaar',   line: 'the waiting we are slowly getting good at' },
-    { letter: 'J', word: 'Just us',    line: 'smallest group, largest distance, complete anyway' },
-    { letter: 'K', word: 'Khushi',     line: 'small, specific, and usually arriving as a notification' },
-    { letter: 'L', word: 'Light',      line: 'you leave it on so I know you are still awake' },
-    { letter: 'M', word: 'Muskurahat', line: 'the one I can hear through a phone' },
-    { letter: 'N', word: 'Noor',       line: 'a little of it follows you around' },
-    { letter: 'O', word: 'Online',     line: 'the green dot that makes a whole night better' },
-    { letter: 'P', word: 'Pyaar',      line: 'the simple word for a complicated thing' },
-    { letter: 'Q', word: 'Quiet',      line: 'the silence on call that never feels empty' },
-    { letter: 'R', word: 'Raat',       line: 'when the real conversations happen' },
-    { letter: 'S', word: 'Sukoon',     line: 'the thing everyone is looking for' },
-    { letter: 'T', word: 'Tum',        line: 'the shortest word with the most weight' },
-    { letter: 'U', word: 'Us',         line: 'two letters, two cities, one thing worth protecting' },
-    { letter: 'V', word: 'Voice',      line: 'the part of you that reaches me first' },
-    { letter: 'W', word: 'Waqt',       line: 'the only thing worth spending properly' },
-    { letter: 'X', word: 'Extra',      line: 'as in extra miles, extra minutes, extra everything' },
-    { letter: 'Y', word: 'Yaadein',    line: 'the ones that arrive without warning' },
-    { letter: 'Z', word: 'Zindagi',    line: 'better with you in the same one' }
+    { letter: 'A', word: 'Aneeba', line: 'my person, no matter how far' },
+    { letter: 'B', word: 'Belong', line: 'wherever you are is where I want to be' },
+    { letter: 'C', word: 'Call', line: 'the best part of my day' },
+    { letter: 'D', word: 'Dua', line: 'the quiet kind, without asking for anything' },
+    { letter: 'E', word: 'Eyes', line: 'the first thing I miss after every call' },
+    { letter: 'F', word: 'Far', line: 'the distance, never the feeling' },
+    { letter: 'G', word: 'Home', line: 'not a place. it is you.' },
+    { letter: 'H', word: 'Hug', line: 'saved up for the day I see you' },
+    { letter: 'I', word: 'Intezaar', line: 'the waiting, because you are worth it' },
+    { letter: 'J', word: 'Just us', line: 'two cities, one thing that works' },
+    { letter: 'K', word: 'Kiss', line: 'first thing on the list when we meet' },
+    { letter: 'L', word: 'Light', line: 'you leave it on so I know you are awake' },
+    { letter: 'M', word: 'Miss', line: 'the word I use too much' },
+    { letter: 'N', word: 'Night', line: 'when our real talks happen' },
+    { letter: 'O', word: 'Online', line: 'the little green dot that fixes my day' },
+    { letter: 'P', word: 'Promise', line: 'I will always stay' },
+    { letter: 'Q', word: 'Quiet', line: 'the silence on call that still feels like home' },
+    { letter: 'R', word: 'Rain', line: 'makes me think of you every time' },
+    { letter: 'S', word: 'Smile', line: 'the one I can hear through the phone' },
+    { letter: 'T', word: 'Time', line: 'the only thing I want more of with you' },
+    { letter: 'U', word: 'Us', line: 'my favourite word' },
+    { letter: 'V', word: 'Voice', line: 'the first thing that reaches me' },
+    { letter: 'W', word: 'Wishes', line: 'all of mine have you in them' },
+    { letter: 'X', word: 'Xtra', line: 'every extra mile is worth it' },
+    { letter: 'Y', word: 'You', line: 'always you' },
+    { letter: 'Z', word: 'Zero', line: 'chances I would ever give up on us' }
   ],
 
   story: [
-    { index: '01', label: 'before the beginning', title: 'An ordinary day, doing ordinary things.', text: 'Somewhere between a normal conversation and a normal afternoon, you stopped being a person I knew and became the person I looked for first. Nothing announced it. It just happened, the way good things usually do.', img: '' },
-    { index: '02', label: 'the first inside joke', title: 'The sentence only we understood.', text: 'Every good story has one — a line that makes no sense to anyone else and makes the whole room make sense to us. I still cannot hear that word without thinking of you.', img: 'assets/photos/photo-2.jpg' },
-    { index: '03', label: 'the long way home', title: 'The routes that took longer on purpose.', text: 'There were ways to get there faster. We never took them. The extra ten minutes were the best part of the day, and we both knew it.', img: '' },
-    { index: '04', label: 'the quiet part', title: 'Nothing dramatic. Just comfortable.', text: 'The best part was never the big plans. It was the silence in between them — the kind you do not have to fill, with a person you do not have to perform for.', img: 'assets/photos/new-1.jpg' },
-    { index: '05', label: 'the photographs', title: 'Proof that it happened.', text: 'Some days deserve to be kept. These photographs are not here to make anyone jealous or nostalgic. They are here because the light was good and you were in the frame.', img: 'assets/photos/photo-4.jpg' },
-    { index: '06', label: 'right now', title: 'This page, and you reading it.', text: 'The story does not have an ending yet, so I built it somewhere to live. Whatever happens next, this part is true: you were here, and it was good.', img: '' }
+    {
+      index: '01',
+      label: 'the beginning',
+      title: 'The day we started talking.',
+      text: 'I did not know it then, but that random conversation was the best thing to happen to me. Nothing dramatic. It just felt easy, like we had already known each other for years.',
+      img: ''
+    },
+    {
+      index: '02',
+      label: 'the first late night',
+      title: 'We said we would hang up in ten minutes.',
+      text: 'We did not. Somewhere between the jokes and the serious stuff, the time disappeared. That is still my favourite kind of night.',
+      img: 'assets/photos/photo-2.jpg'
+    },
+    {
+      index: '03',
+      label: 'the distance',
+      title: 'It is not always easy.',
+      text: 'There are days when I just want to be in the same room as you and I cannot be. I will not pretend that part is fun. But you are worth every mile and every wait.',
+      img: ''
+    },
+    {
+      index: '04',
+      label: 'the ordinary calls',
+      title: 'Doing nothing with you is still better.',
+      text: 'We do not need plans. Sometimes we just sit on call, both doing our own thing, and it still feels like the best part of the day. That is how I knew.',
+      img: 'assets/photos/new-1.jpg'
+    },
+    {
+      index: '05',
+      label: 'the hard days',
+      title: 'We have had them. We will have more.',
+      text: 'We argue. We get tired. Sometimes the distance gets loud. But every time, we come back to each other. That is the part I am proud of.',
+      img: 'assets/photos/photo-4.jpg'
+    },
+    {
+      index: '06',
+      label: 'right now',
+      title: 'I still choose you.',
+      text: 'I do not know exactly what is next for us. But I know it is you. No matter what happens, I will always love you, and I will always stay. That is not a maybe.',
+      img: ''
+    }
   ]
 };

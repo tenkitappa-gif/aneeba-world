@@ -8,15 +8,15 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const PAGES = [
-    { file: 'index.html',    label: 'Home',       note: 'the beginning',        num: '00' },
-    { file: 'about.html',    label: 'About',      note: 'aneeba, in short',     num: '01' },
-    { file: 'gallery.html',  label: 'Gallery',    note: 'ten frames',           num: '02' },
-    { file: 'music.html',    label: 'Music',      note: 'songs that sound like you', num: '03' },
-    { file: 'story.html',    label: 'Story',      note: 'the timeline so far',  num: '04' },
-    { file: 'alphabet.html', label: 'A — Z',      note: 'the alphabet, rewritten', num: '05' },
-    { file: 'wishlist.html', label: 'Tomorrow',   note: 'a list of tomorrows',  num: '06' },
+    { file: 'index.html',    label: 'Home',       note: 'made for you',         num: '00' },
+    { file: 'about.html',    label: 'About you',  note: 'the short version',    num: '01' },
+    { file: 'gallery.html',  label: 'Photos',     note: 'the ones I love',      num: '02' },
+    { file: 'music.html',    label: 'Music',      note: 'our song',             num: '03' },
+    { file: 'story.html',    label: 'Our story',  note: 'us, so far',           num: '04' },
+    { file: 'alphabet.html', label: 'A — Z',      note: 'all the words',        num: '05' },
+    { file: 'wishlist.html', label: 'Wishes',     note: 'things we will do',    num: '06' },
     { file: 'notes.html',    label: 'Letters',    note: 'open when…',           num: '07' },
-    { file: 'surprise.html', label: 'Surprise',   note: 'one last thing',       num: '08' }
+    { file: 'surprise.html', label: 'Surprise',   note: 'one more thing',       num: '08' }
   ];
 
   const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -62,15 +62,15 @@
 
 <div class="veil" id="veil" role="status" aria-live="polite">
   <div class="veil__top">
-    <span class="veil__label">Aneeba — a personal archive</span>
-    <span class="veil__label">vol. 01</span>
+    <span class="veil__label">For Aneeba</span>
+    <span class="veil__label">always</span>
   </div>
   <div class="veil__mid">
     <h1 class="veil__name" id="veilName" aria-label="Aneeba"></h1>
-    <p class="veil__sub">photographs · songs · letters</p>
+    <p class="veil__sub">photos · songs · us</p>
   </div>
   <div class="veil__bottom">
-    <span class="veil__label">loading the archive</span>
+    <span class="veil__label">one second</span>
     <span class="veil__count"><b id="veilPct">00</b> / 100</span>
   </div>
   <div class="veil__track"><span id="veilBar"></span></div>
@@ -86,7 +86,7 @@
   <a class="brand" href="index.html" aria-label="Aneeba — home">
     <span class="brand__mark">A</span>
     <span class="brand__name">Aneeba</span>
-    <span class="brand__sub">archive</span>
+    <span class="brand__sub">for you</span>
   </a>
   <nav class="site-nav" aria-label="Primary">${navLinks}</nav>
   <div class="head-side">
@@ -104,53 +104,17 @@
     <aside class="menu__aside">
       <div>
         <p class="eyebrow eyebrow--plain">index</p>
-        <p class="menu__title">A small<br><em>universe.</em></p>
+        <p class="menu__title">Hi,<br><em>Aneeba.</em></p>
       </div>
-      <p class="menu__note">A personal archive of photographs, songs and sentences. Made slowly, by hand, for one person.</p>
+      <p class="menu__note">A little website I made for you. Photos, a song, some letters. Nothing fancy — just things I never want to lose.</p>
     </aside>
     <nav class="menu__links" aria-label="All pages">${menuLinks}</nav>
-  </div>
-</div>
-
-<div class="player" id="player" aria-label="Music player">
-  <span class="player__progress" id="miniProgress" aria-hidden="true"></span>
-  <div class="player__meta">
-    <a class="player__art" id="playerArt" href="music.html" aria-label="Open music page">${icon('i-music')}</a>
-    <div class="player__text">
-      <span class="player__eyebrow">now playing</span>
-      <a class="player__title" id="playerTitle" href="music.html">Favour</a>
-      <span class="player__artist" id="playerArtist">AveNoir</span>
-    </div>
-  </div>
-  <div class="player__center">
-    <div class="player__controls">
-      <button class="pbtn" data-p="prev" type="button" aria-label="Previous track">${icon('i-prev')}</button>
-      <button class="pbtn pbtn--main" data-p="toggle" type="button" aria-label="Play or pause">${icon('i-play', 'i-play')}${icon('i-pause', 'i-pause')}</button>
-      <button class="pbtn" data-p="next" type="button" aria-label="Next track">${icon('i-next')}</button>
-    </div>
-    <div class="player__timeline">
-      <span class="time" data-cur>0:00</span>
-      <input type="range" data-seek id="seek" min="0" max="1000" value="0" aria-label="Seek">
-      <span class="time time--right" data-dur>0:00</span>
-    </div>
-  </div>
-  <div class="player__right">
-    <span class="viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-    <button class="pbtn" data-p="shuffle" type="button" aria-label="Shuffle">${icon('i-shuffle')}</button>
-    <button class="pbtn" data-p="repeat" type="button" aria-label="Repeat">${icon('i-repeat')}</button>
-    <input class="volume" type="range" data-volume id="volume" min="0" max="100" value="80" aria-label="Volume">
-    <a class="player__open" href="music.html">playlist</a>
-  </div>
-  <div class="player__mobile">
-    <button class="pbtn pbtn--main" data-p="toggle" type="button" aria-label="Play or pause">${icon('i-play', 'i-play')}${icon('i-pause', 'i-pause')}</button>
-    <button class="pbtn" data-p="next" type="button" aria-label="Next track">${icon('i-next')}</button>
   </div>
 </div>
 
 <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
 <div class="wipe" id="wipe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<audio id="audio" preload="none"></audio>
 `;
 
   const host = document.getElementById('chrome');
@@ -364,14 +328,14 @@
     foot.innerHTML = `
       <div class="site-foot__inner">
         <div>
-          <div class="site-foot__brand">Aneeba <span>— archive</span></div>
-          <p>A personal collection of photographs, songs and sentences. Built slowly, kept carefully.</p>
+          <div class="site-foot__brand">Aneeba <span>— for you</span></div>
+          <p>Photos, a song, and a few things I wanted to say properly. Made by me, for you.</p>
         </div>
         <div class="site-foot__links">${links}</div>
         <div class="site-foot__note">
-          <b>vol. 01</b><br>
-          made by hand · 2026<br>
-          all photographs belong to their people
+          <b>always</b><br>
+          made with love · 2026<br>
+          no matter what, I am staying
         </div>
       </div>`;
     document.body.appendChild(foot);

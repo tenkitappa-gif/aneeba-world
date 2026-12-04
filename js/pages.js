@@ -671,6 +671,74 @@
     });
   }
 
+  /* ---------- music (YouTube) ---------- */
+
+  function youtubeId(value) {
+    const str = String(value || '').trim();
+    if (!str) return '';
+    if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+    const m = str.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+
+  function initMusic() {
+    const frame = document.getElementById('ytFrame');
+    const list = document.getElementById('musicList');
+    if (!frame || !list) return;
+
+    const tracks = A.tracks || [];
+    const title = document.getElementById('musicTitle');
+    const artist = document.getElementById('musicArtist');
+    const note = document.getElementById('musicNote');
+    const count = document.getElementById('musicCount');
+
+    if (count) count.textContent = String(tracks.length).padStart(2, '0');
+
+    if (!tracks.length) {
+      list.innerHTML = '<p class="music-empty">No songs added yet. Add one in js/data.js.</p>';
+      return;
+    }
+
+    tracks.forEach(t => { t._id = youtubeId(t.youtube || t.src); });
+
+    function play(i, autoplay) {
+      const t = tracks[i];
+      if (!t) return;
+      if (t._id) {
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + t._id +
+          '?rel=0&modestbranding=1' + (autoplay ? '&autoplay=1' : '');
+      } else {
+        frame.removeAttribute('src');
+      }
+      if (title) title.textContent = t.title;
+      if (artist) artist.textContent = t.artist || 'Aneeba';
+      if (note) note.textContent = t.note || 'A song that feels like us.';
+      $$('.music-row', list).forEach((row, idx) => {
+        row.classList.toggle('is-active', idx === i);
+        row.setAttribute('aria-pressed', String(idx === i));
+      });
+    }
+
+    list.innerHTML = tracks.map((t, i) => {
+      const id = t._id;
+      const thumb = id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+      return `
+        <button class="music-row${i === 0 ? ' is-active' : ''}" type="button" data-song="${i}" aria-pressed="${i === 0}">
+          <span class="music-row__thumb">${thumb ? `<img src="${thumb}" alt="" loading="lazy" decoding="async">` : '<span class="music-row__note">♪</span>'}</span>
+          <span class="music-row__text"><b>${t.title}</b><span>${t.artist || ''}${t.album ? ' · ' + t.album : ''}</span></span>
+          <span class="music-row__action"><svg aria-hidden="true"><use href="#i-play"/></svg> play</span>
+        </button>`;
+    }).join('');
+
+    list.addEventListener('click', e => {
+      const row = e.target.closest('[data-song]');
+      if (!row) return;
+      play(parseInt(row.getAttribute('data-song'), 10), true);
+    });
+
+    play(0, false);
+  }
+
   /* ---------- scratch card ---------- */
 
   function initScratch() {
@@ -866,6 +934,7 @@
     initStory();
     initWishlist();
     initNotes();
+    initMusic();
     initGuestbook();
     initScratch();
     initTotals();

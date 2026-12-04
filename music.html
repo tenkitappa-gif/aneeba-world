@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Music — Aneeba</title>
-<meta name="description" content="The playlist: nine songs that sound like a specific feeling.">
+<title>Our song — Aneeba</title>
+<meta name="description" content="Our song, playing right here. More songs coming soon.">
 <meta name="theme-color" content="#fdf8ee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 </head>
 <body data-page="music">
 <div id="chrome"></div>
-<script src="js/lock.js?v=3"></script>
+<script src="js/lock.js?v=4"></script>
 <script src="js/chrome.js"></script>
 
 <main id="main" class="page">
@@ -23,95 +23,76 @@
     <header class="page-head">
       <div>
         <p class="eyebrow">03 — music</p>
-        <h1 class="display">Songs that<br><em>sound like you.</em></h1>
+        <h1 class="display">Our song,<br><em>on repeat.</em></h1>
       </div>
       <div class="page-head__aside">
-        <p><strong>tracks</strong> nine, hand-picked<br><strong>format</strong> one continuous mood<br><strong>advice</strong> headphones, lights low<br><strong>note</strong> the playlist remembers your place</p>
+        <p><strong>song</strong> one, for now<br><strong>source</strong> YouTube<br><strong>best with</strong> headphones, lights low<br><strong>more</strong> coming soon</p>
       </div>
     </header>
 
-    <section class="music-hero">
-      <div class="music-cover" data-reveal>
-        <div class="music-cover__disc"></div>
-        <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none">
-          <span data-now-initial style="font-family:var(--serif);font-size:clamp(4rem,13vw,8.5rem);line-height:1;color:rgba(75,57,65,.62)">F</span>
+    <section class="section music-hero">
+      <div class="video-card" data-reveal>
+        <div class="video-frame">
+          <div class="video-frame__ratio">
+            <iframe id="ytFrame" title="Our song" loading="lazy"
+              src="https://www.youtube-nocookie.com/embed/0v5eHPfy5Lk?rel=0&amp;modestbranding=1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
         </div>
-        <div class="music-cover__label"><span>aneeba · archive</span><span>side A</span></div>
+        <div class="video-card__bar">
+          <span>press play, it stays right here</span>
+          <span class="mono">YouTube</span>
+        </div>
       </div>
 
       <div class="music-info" data-reveal data-delay=".06s">
         <p class="eyebrow">now playing</p>
-        <p class="mono" data-now-index style="margin:0 0 8px">01 / 09</p>
-        <h2 class="music-info__title" data-now-title>Favour</h2>
-        <p class="music-info__artist" data-now-artist>AveNoir</p>
+        <h2 class="music-info__title" id="musicTitle">Barbad</h2>
+        <p class="music-info__artist" id="musicArtist">Jubin Nautiyal</p>
+        <p class="lede lede--sm" id="musicNote">This one is ours now. Headphones on, lights low.</p>
 
-        <div class="music-progress">
-          <span class="time" data-cur>0:00</span>
-          <input type="range" data-seek min="0" max="1000" value="0" aria-label="Seek through the track">
-          <span class="time time--right" data-dur>0:00</span>
+        <div class="music-callout">
+          <b>Why this one?</b>
+          <p>Because it sounds like the way I feel when we have to say goodnight and neither of us wants to.</p>
         </div>
 
-        <div class="music-controls">
-          <button class="pbtn" type="button" data-p="shuffle" aria-label="Shuffle">
-            <svg aria-hidden="true"><use href="#i-shuffle"/></svg>
-          </button>
-          <button class="pbtn" type="button" data-p="prev" aria-label="Previous track">
-            <svg aria-hidden="true"><use href="#i-prev"/></svg>
-          </button>
-          <button class="pbtn pbtn--main" type="button" data-p="toggle" aria-label="Play or pause">
-            <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
-            <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
-          </button>
-          <button class="pbtn" type="button" data-p="next" aria-label="Next track">
-            <svg aria-hidden="true"><use href="#i-next"/></svg>
-          </button>
-          <button class="pbtn" type="button" data-p="repeat" aria-label="Repeat">
-            <svg aria-hidden="true"><use href="#i-repeat"/></svg>
-          </button>
+        <div class="music-quote">
+          <p>“Some songs are just songs. This one is a time, a place, and a person.”</p>
         </div>
-
-        <div class="music-controls" style="margin-top:24px;gap:14px">
-          <span class="mono">volume</span>
-          <input type="range" class="volume" data-volume min="0" max="100" value="80" aria-label="Volume" style="width:150px">
-        </div>
-
-        <p class="lede lede--sm">Nine songs that all point at the same feeling. Start at the top, or skip to whichever one you already know. Your place is saved between pages.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">the tracklist</p>
-          <h2 class="h2">Side <em>A.</em></h2>
+          <p class="eyebrow">the playlist</p>
+          <h2 class="h2">Songs we <em>share.</em></h2>
         </div>
-        <p class="section-head__note">Tap a row to play. The little equaliser shows what is currently on.</p>
+        <p class="section-head__note"><span id="musicCount">01</span> song for now. New ones get added whenever you send them.</p>
       </div>
-      <div class="playlist" id="playlist"></div>
+
+      <div class="music-list" id="musicList"></div>
+
+      <div class="music-soon" data-reveal>
+        <span class="music-soon__icon" aria-hidden="true">♪</span>
+        <div>
+          <b>More songs coming soon.</b>
+          <p>Send me a link and I will add it here. This page will grow with us.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="section">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">on repeat</p>
-          <h2 class="h2">Why these <em>nine.</em></h2>
-        </div>
-      </div>
-      <div class="grid grid--3">
-        <article class="card" data-reveal><span class="card__num">01 — the openers</span><p class="card__text">The first three are for walking somewhere with no urgency, one earphone in, the city doing its thing around you.</p></article>
-        <article class="card" data-reveal data-delay=".05s"><span class="card__num">02 — the middle</span><p class="card__text">Track four is the one that gets replayed. The rest of the middle is for the long way home, windows down, no talking.</p></article>
-        <article class="card" data-reveal data-delay=".1s"><span class="card__num">03 — the last ones</span><p class="card__text">End on something soft. Then sit with it for a minute before you open another tab and go back to your day.</p></article>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn--sage" href="story.html">Read the story behind it <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn" href="gallery.html">Look at the photographs</a>
+    <section class="section section--tight">
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn--sage" href="story.html">Read our story <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="notes.html">Open a letter instead</a>
       </div>
     </section>
   </div>
 </main>
 
 <script src="js/data.js"></script>
-<script src="js/player.js"></script>
 <script src="js/pages.js"></script>
 </body>
 </html>
