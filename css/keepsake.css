@@ -1424,3 +1424,168 @@ body {
   .music-soon { padding: 16px; }
   .video-card { padding: 8px; border-radius: 20px; }
 }
+
+/* ---------- one question (do you love me?) ---------- */
+
+.love-stage {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(34px, 6vw, 64px) clamp(20px, 5vw, 56px);
+  text-align: center;
+  background:
+    radial-gradient(620px 320px at 50% -12%, rgba(244, 182, 198, .38), transparent 70%),
+    linear-gradient(165deg, #ffffff, var(--card-pink) 58%, var(--card-butter));
+  border: 1px solid var(--hair);
+  border-radius: 30px;
+  box-shadow: var(--soft);
+  overflow: hidden;
+}
+
+.love-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px 260px at 50% 118%, rgba(247, 226, 168, .42), transparent 70%);
+  pointer-events: none;
+}
+
+.love-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+.love-stage__kicker {
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.love-stage__question {
+  max-width: 16ch;
+  margin: 0 auto;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 5.4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+
+.love-stage__question em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.love-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  min-height: 64px;
+  margin: clamp(26px, 4vw, 38px) auto 0;
+}
+
+.love-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    font-size .2s ease,
+    padding .2s ease,
+    background .2s ease,
+    color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+.love-btn:active {
+  transform: scale(.97);
+}
+
+.love-btn--yes {
+  padding: .95rem 1.6rem;
+  font-size: 1rem;
+  color: #4a3039;
+  background: linear-gradient(135deg, #f6cfd9, #eaa8ba);
+  border-color: transparent;
+  box-shadow: 0 14px 30px rgba(214, 127, 150, .28);
+}
+
+.love-btn--yes:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #eda4b8, #d67f96);
+  box-shadow: 0 18px 38px rgba(214, 127, 150, .36);
+}
+
+.love-btn--no {
+  padding: .9rem 1.5rem;
+  font-size: 1rem;
+  color: var(--ink-mute);
+  background: rgba(255, 255, 255, .85);
+}
+
+.love-btn--no:hover {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: var(--soft-sm);
+}
+
+.love-status {
+  min-height: 1.5em;
+  margin: 22px auto 0;
+  font-size: .86rem;
+  color: var(--ink-mute);
+  transition: color .2s ease;
+}
+
+.love-status.is-warn {
+  color: var(--rose);
+}
+
+.love-win {
+  margin-top: clamp(24px, 4vw, 34px);
+  animation: lovePop .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.love-win[hidden] {
+  display: none;
+}
+
+.love-win__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--rose);
+}
+
+.love-win__text {
+  max-width: 40ch;
+  margin: 12px auto 22px;
+  color: var(--muted);
+}
+
+@keyframes lovePop {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .love-btn { transition: none; }
+  .love-win { animation: none; }
+}
+

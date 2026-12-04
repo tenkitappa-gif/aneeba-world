@@ -5,8 +5,9 @@ Read this first, then open `README.md`.
 
 ## What this is
 
-A clean, soft personal website for **Aneeba** — photos, songs (YouTube), letters, an A–Z, a
-wishlist, a guestbook and a scratch card. Plain HTML, CSS and JavaScript. **No framework, no build
+A clean, soft personal website for **Aneeba** — photos, songs (YouTube), letters, a
+wishlist, a guestbook, a scratch card and one very important question. Plain HTML, CSS and
+JavaScript. **No framework, no build
 step, no npm install.** Only Node.js is needed to run the local server.
 
 Deliberately **not** a breakup / "come back" site. The tone celebrates her: she is genuinely good,
@@ -47,8 +48,7 @@ server is recommended.
 | `about.html` | About you — facts, favourites, little truths |
 | `gallery.html` | Photos, filters, lightbox, slideshow |
 | `music.html` | YouTube player + tracklist (eight songs so far) |
-| `story.html` | Timeline, six chapters |
-| `alphabet.html` | A–Z, 26 cards — written around long distance; `Dua` is kept on purpose |
+| `love.html` | "Do you love me?" — Yes grows and No shrinks on every No click |
 | `wishlist.html` | 12 things to do, saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
 | `surprise.html` | Scratch card |
@@ -64,13 +64,14 @@ server is recommended.
   string after editing `lock.js` so browsers fetch the new file. Loaded before `chrome.js` so the gate
   covers the page immediately. It is a **soft front-end lock**, not real security — anyone reading
   the public source can find the word.
-- `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`, `alphabet`,
-  `story`. `tracks` now uses `youtube` (link or 11-char id), not MP3 paths.
+- `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`. `tracks` uses
+  `youtube` (link or 11-char id), not MP3 paths. (`alphabet` and `story` data may remain but their
+  pages were removed.)
 - `js/chrome.js` — injected shell on every page: loader, aurora canvas, header, menu, cursor, page
   transitions, footer, toast. **No audio player.**
 - `js/pages.js` — page behaviors: reveals, count-up, totals, home strip, hero tilt, gallery +
-  lightbox + slideshow, alphabet, story, wishlist + confetti, notes modal, guestbook, scratch card,
-  and `initMusic()` / `youtubeId()` for the YouTube player + tracklist.
+  lightbox + slideshow, `initLove()` for the yes/no page, wishlist + confetti, notes modal, guestbook,
+  scratch card, and `initMusic()` / `youtubeId()` for the YouTube player + tracklist.
 - `css/style.css` — base design system, responsive breakpoints (≤900px, ≤620px) and reduced-motion
   support.
 - `css/keepsake.css` — the **soft-editorial skin** (loaded after `style.css` on every page): clean
@@ -87,8 +88,8 @@ server is recommended.
 
 - Gallery, filter buttons, group counts and the home photo strip all render from `A.photos`.
 - The home strip shows the **first five** photos and fills `#homeStrip`.
-- `data-count` accepts a token: `photos`, `songs`, `notes`, `alphabet`, `wishes` (resolved by
-  `initCounters`); `data-total="photos"` prints a total as plain text.
+- `data-count` accepts a token: `photos`, `songs`, `notes`, `wishes` (resolved by `initCounters`);
+  `data-total="photos"` prints a total as plain text.
 - Adding a photo = drop file in `assets/photos/` + one object in `data.js`.
 - Adding a song = one object with `youtube` in `data.js`. The page reads a full YouTube URL or a
   video id. The first track autoloads in the iframe; the list swaps it on click.
@@ -103,15 +104,16 @@ server is recommended.
 - New soft-editorial skin applied across all pages. No scrapbook tape, rotations, flowers or
   handwritten-everywhere clutter.
 - All copy rewritten in casual, direct English, addressing Aneeba as "you". The always-love /
-  always-stay promise appears naturally on Home, About, Story (chapter 6), the letters and the
-  scratch card.
+  always-stay promise appears naturally on Home, About, the letters and the scratch card.
+- "Our story" and the A–Z pages were removed. In their place is `love.html`: one question with Yes
+  and No buttons — every No click makes Yes bigger and No smaller (capped so it never overflows).
 - Music page is YouTube-only: responsive 16:9 embed, tracklist, now-playing info, "more songs coming
   soon" card. Old persistent player and all MP3s removed.
 - Only the home page is locked (`js/lock.js?v=5`, word `AnEeBa`). Every other page opens directly
   with no password. The home gate still hides content before paint, re-locks on refresh/back, and
   never persists an unlocked state.
-- Wishlist, guestbook, gallery lightbox, story, letters and scratch card JS are unchanged and still
-  driven by `js/data.js`.
+- Wishlist, guestbook, gallery lightbox, letters and scratch card JS are unchanged and still driven
+  by `js/data.js`.
 - Local check URL: `http://127.0.0.1:8093` (start with `node serve.js 8093`). On Windows prefer
   `127.0.0.1` over `localhost`.
 

@@ -1,7 +1,7 @@
 # Aneeba — made for you
 
-A clean, soft personal website for Aneeba. Photos, songs, letters, an A–Z, a wishlist, a
-guestbook and a scratch card — all in one place.
+A clean, soft personal website for Aneeba. Photos, songs, letters, a wishlist, a
+guestbook, a scratch card and one very important question — all in one place.
 
 The look is calm and editorial: white and cream cards, light yellow and blush pink accents, soft
 shadows, rounded corners, no clutter. It is mobile-first, so it feels just as good on a phone as on a
@@ -56,8 +56,7 @@ browsers fetch the new file.
 | `about.html` | Aneeba in short — facts, favourites, little truths |
 | `gallery.html` | All photos, filters, lightbox and slideshow |
 | `music.html` | The YouTube player + tracklist (eight songs so far) |
-| `story.html` | The timeline, six chapters |
-| `alphabet.html` | A–Z, rewritten for long distance (keeps `Dua`) |
+| `love.html` | "Do you love me?" — the no button shrinks every time |
 | `wishlist.html` | Twelve things to do, saved in the browser |
 | `notes.html` | Letters to open when… plus the guestbook |
 | `surprise.html` | Scratch card |
@@ -101,8 +100,6 @@ All copy lives in `js/data.js`:
 
 - `notes` — the letters (opened on the Letters page)
 - `wishes` — the tomorrow list
-- `alphabet` — the 26 cards
-- `story` — the timeline chapters
 
 Page-specific static copy lives directly in each `.html` file.
 
@@ -110,8 +107,8 @@ Page-specific static copy lives directly in each `.html` file.
 
 - `js/chrome.js` injects the shared shell on every page: loader, live aurora background, header,
   menu, custom cursor, page transitions, footer and toasts.
-- `js/pages.js` renders the gallery, alphabet, story, wishlist, letters, guestbook, scratch card and
-  the YouTube music player (`initMusic`).
+- `js/pages.js` renders the gallery, the yes/no question (`initLove`), wishlist, letters, guestbook,
+  scratch card and the YouTube music player (`initMusic`).
 - `js/lock.js` is the per-page password gate.
 - `css/style.css` holds the base design system (paper, blush, type scale) and responsive breakpoints.
 - `css/keepsake.css` is the soft-editorial skin loaded after `style.css`: clean cards, rounded

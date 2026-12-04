@@ -12,18 +12,17 @@
     { file: 'about.html',    label: 'About you',  note: 'the short version',    num: '01' },
     { file: 'gallery.html',  label: 'Photos',     note: 'the ones I love',      num: '02' },
     { file: 'music.html',    label: 'Music',      note: 'our song',             num: '03' },
-    { file: 'story.html',    label: 'Our story',  note: 'us, so far',           num: '04' },
-    { file: 'alphabet.html', label: 'A — Z',      note: 'all the words',        num: '05' },
-    { file: 'wishlist.html', label: 'Wishes',     note: 'things we will do',    num: '06' },
-    { file: 'notes.html',    label: 'Letters',    note: 'open when…',           num: '07' },
-    { file: 'surprise.html', label: 'Surprise',   note: 'one more thing',       num: '08' }
+    { file: 'love.html',     label: 'One question', note: 'do you love me?',    num: '04' },
+    { file: 'wishlist.html', label: 'Wishes',     note: 'things we will do',    num: '05' },
+    { file: 'notes.html',    label: 'Letters',    note: 'open when…',           num: '06' },
+    { file: 'surprise.html', label: 'Surprise',   note: 'one more thing',       num: '07' }
   ];
 
   const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const here = PAGES.find(p => p.file === current) || PAGES[0];
   const icon = (id, cls) => `<svg class="ico ${cls || ''}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
-  const navLinks = ['about.html', 'gallery.html', 'music.html', 'story.html']
+  const navLinks = ['about.html', 'gallery.html', 'music.html', 'love.html']
     .map(f => {
       const p = PAGES.find(x => x.file === f);
       return `<a href="${f}" ${f === current ? 'aria-current="page"' : ''}>${p.label}</a>`;
@@ -323,13 +322,13 @@
   function footer() {
     const foot = document.createElement('footer');
     foot.className = 'site-foot';
-    const links = ['about.html', 'gallery.html', 'music.html', 'story.html', 'notes.html', 'surprise.html']
+    const links = ['about.html', 'gallery.html', 'music.html', 'love.html', 'notes.html', 'surprise.html']
       .map(f => `<a href="${f}">${PAGES.find(p => p.file === f).label}</a>`).join('');
     foot.innerHTML = `
       <div class="site-foot__inner">
         <div>
           <div class="site-foot__brand">Aneeba <span>— for you</span></div>
-          <p>Photos, a song, and a few things I wanted to say properly. Made by me, for you.</p>
+          <p>Photos, songs, letters, and one very important question. Made by me, for you.</p>
         </div>
         <div class="site-foot__links">${links}</div>
         <div class="site-foot__note">

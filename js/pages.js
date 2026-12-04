@@ -925,6 +925,80 @@
     });
   }
 
+  /* ---------- one question ---------- */
+
+  function initLove() {
+    const row = document.getElementById('loveButtons');
+    const yes = document.getElementById('loveYes');
+    const no = document.getElementById('loveNo');
+    if (!row || !yes || !no) return;
+
+    const status = document.getElementById('loveStatus');
+    const win = document.getElementById('loveWin');
+    const reset = document.getElementById('loveReset');
+
+    const lines = [
+      'take your time. not too much time.',
+      'hmm. that is not the button I would pick.',
+      'the yes button is growing. suspicious.',
+      'you know it gets bigger every time, right?',
+      'this is a very stubborn no.',
+      'the no button is getting smaller. just saying.',
+      'okay, now it is personal.',
+      'the universe is watching. and so am I.',
+      'you are running out of no.',
+      'still no? bold.',
+      'the no button is basically a dot now.',
+      'one more and it disappears. probably.'
+    ];
+    const MAX = 12;
+    let count = 0;
+
+    function paint() {
+      const g = Math.min(count, MAX);
+      const yesSize = 1 + g * 0.18;
+      const yesPadY = 0.95 + g * 0.11;
+      const yesPadX = 1.6 + g * 0.26;
+      const noSize = Math.max(0.5, 1 - g * 0.07);
+      const noPadY = Math.max(0.25, 0.9 - g * 0.06);
+      const noPadX = Math.max(0.35, 1.5 - g * 0.1);
+
+      yes.style.fontSize = yesSize.toFixed(2) + 'rem';
+      yes.style.padding = yesPadY.toFixed(2) + 'rem ' + yesPadX.toFixed(2) + 'rem';
+      no.style.fontSize = noSize.toFixed(2) + 'rem';
+      no.style.padding = noPadY.toFixed(2) + 'rem ' + noPadX.toFixed(2) + 'rem';
+
+      if (status) {
+        status.textContent = lines[Math.min(count, lines.length - 1)];
+        status.classList.toggle('is-warn', count > 0);
+      }
+    }
+
+    no.addEventListener('click', () => {
+      if (count < MAX) count += 1;
+      paint();
+    });
+
+    yes.addEventListener('click', () => {
+      if (win) win.hidden = false;
+      row.hidden = true;
+      if (status) status.hidden = true;
+    });
+
+    if (reset) {
+      reset.addEventListener('click', () => {
+        count = 0;
+        paint();
+        if (win) win.hidden = true;
+        row.hidden = false;
+        if (status) status.hidden = false;
+        yes.focus();
+      });
+    }
+
+    paint();
+  }
+
   /* ---------- boot ---------- */
 
   const boot = () => {
@@ -932,6 +1006,7 @@
     initGallery();
     initAlphabet();
     initStory();
+    initLove();
     initWishlist();
     initNotes();
     initMusic();
