@@ -11,6 +11,51 @@ window.ARCHIVE = {
       album: 'Saiyaara',
       youtube: '0v5eHPfy5Lk',
       note: 'This one is ours now. Headphones on, lights low.'
+    },
+    {
+      title: 'Zeher',
+      artist: 'Praagya',
+      youtube: 'aH0FWovgQog',
+      note: 'A little poisonous, a little pretty. Like missing you.'
+    },
+    {
+      title: 'Zulfe',
+      artist: 'Saahel, Trosk',
+      youtube: 'emEbv18hm7A',
+      note: 'About hair, and the way you tuck it behind your ear.'
+    },
+    {
+      title: 'Heer',
+      artist: 'Ali & Shjr',
+      youtube: 'ajyrNS5Hq8c',
+      note: 'The Heer I think of the second I hear your name.'
+    },
+    {
+      title: 'Tera Yu Jaana',
+      artist: 'badkrazy',
+      youtube: 'gSpcln4RVwc',
+      note: 'For the nights you leave and the room goes quiet.'
+    },
+    {
+      title: 'Humsafar',
+      artist: 'Sachet Tandon, Parampara Tandon',
+      album: 'Saiyaara',
+      youtube: 'a7m_cLTszAQ',
+      note: 'You are the one walking next to me. Obviously.'
+    },
+    {
+      title: 'Enna Sona',
+      artist: 'Arijit Singh',
+      album: 'OK Jaanu',
+      youtube: 'xO7T9NDc4hc',
+      note: 'Because you are. That is the whole reason.'
+    },
+    {
+      title: 'Saiyaara Reprise (Female)',
+      artist: 'Shreya Ghoshal',
+      album: 'Saiyaara',
+      youtube: 'ZOQaMp4ef14',
+      note: 'The same song, softer. The way you say things.'
     }
   ],
 

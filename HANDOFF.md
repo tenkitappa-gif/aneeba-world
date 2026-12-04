@@ -5,7 +5,7 @@ Read this first, then open `README.md`.
 
 ## What this is
 
-A clean, soft personal website for **Aneeba** — photos, one song (YouTube), letters, an A–Z, a
+A clean, soft personal website for **Aneeba** — photos, songs (YouTube), letters, an A–Z, a
 wishlist, a guestbook and a scratch card. Plain HTML, CSS and JavaScript. **No framework, no build
 step, no npm install.** Only Node.js is needed to run the local server.
 
@@ -46,7 +46,7 @@ server is recommended.
 | `index.html` | Home — hero, live stats, photo strip, full index |
 | `about.html` | About you — facts, favourites, little truths |
 | `gallery.html` | Photos, filters, lightbox, slideshow |
-| `music.html` | YouTube player + tracklist (one song for now) |
+| `music.html` | YouTube player + tracklist (eight songs so far) |
 | `story.html` | Timeline, six chapters |
 | `alphabet.html` | A–Z, 26 cards — written around long distance; `Dua` is kept on purpose |
 | `wishlist.html` | 12 things to do, saved in localStorage |
@@ -92,8 +92,11 @@ server is recommended.
 - Adding a photo = drop file in `assets/photos/` + one object in `data.js`.
 - Adding a song = one object with `youtube` in `data.js`. The page reads a full YouTube URL or a
   video id. The first track autoloads in the iframe; the list swaps it on click.
-- Current song: **Barbad — Jubin Nautiyal (Saiyaara)**, video id `0v5eHPfy5Lk`. If the user meant a
-  different "Barbad", just replace the link in `data.js`; nothing else needs to change.
+- Current playlist (8): **Barbad** — Jubin Nautiyal; **Zeher** — Praagya; **Zulfe** — Saahel,
+  Trosk; **Heer** — Ali & Shjr; **Tera Yu Jaana** — badkrazy; **Humsafar** — Sachet & Parampara;
+  **Enna Sona** — Arijit Singh; **Saiyaara Reprise (Female)** — Shreya Ghoshal. All are the
+  official audio/lyric versions on YouTube. To change one, just replace its `youtube` id in
+  `data.js`; nothing else needs to change.
 
 ## Current status
 

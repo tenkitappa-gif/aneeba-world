@@ -1,6 +1,6 @@
 # Aneeba — made for you
 
-A clean, soft personal website for Aneeba. Photos, one song, letters, an A–Z, a wishlist, a
+A clean, soft personal website for Aneeba. Photos, songs, letters, an A–Z, a wishlist, a
 guestbook and a scratch card — all in one place.
 
 The look is calm and editorial: white and cream cards, light yellow and blush pink accents, soft
@@ -55,7 +55,7 @@ browsers fetch the new file.
 | `index.html` | Home — hero, live numbers, photo strip, full index |
 | `about.html` | Aneeba in short — facts, favourites, little truths |
 | `gallery.html` | All photos, filters, lightbox and slideshow |
-| `music.html` | The YouTube player + tracklist (one song for now) |
+| `music.html` | The YouTube player + tracklist (eight songs so far) |
 | `story.html` | The timeline, six chapters |
 | `alphabet.html` | A–Z, rewritten for long distance (keeps `Dua`) |
 | `wishlist.html` | Twelve things to do, saved in the browser |
