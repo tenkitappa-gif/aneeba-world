@@ -956,17 +956,17 @@
 
     function paint() {
       const g = Math.min(count, MAX);
-      const yesSize = 1 + g * 0.18;
-      const yesPadY = 0.95 + g * 0.11;
-      const yesPadX = 1.6 + g * 0.26;
-      const noSize = Math.max(0.5, 1 - g * 0.07);
-      const noPadY = Math.max(0.25, 0.9 - g * 0.06);
-      const noPadX = Math.max(0.35, 1.5 - g * 0.1);
+      const yesSize = 5.5 + g * 0.5;
+      const yesFont = 1 + g * 0.12;
+      const noSize = Math.max(2.75, 5.5 - g * 0.23);
+      const noFont = Math.max(0.5, 1 - g * 0.045);
 
-      yes.style.fontSize = yesSize.toFixed(2) + 'rem';
-      yes.style.padding = yesPadY.toFixed(2) + 'rem ' + yesPadX.toFixed(2) + 'rem';
-      no.style.fontSize = noSize.toFixed(2) + 'rem';
-      no.style.padding = noPadY.toFixed(2) + 'rem ' + noPadX.toFixed(2) + 'rem';
+      yes.style.width = yesSize.toFixed(2) + 'rem';
+      yes.style.height = yesSize.toFixed(2) + 'rem';
+      yes.style.fontSize = yesFont.toFixed(2) + 'rem';
+      no.style.width = noSize.toFixed(2) + 'rem';
+      no.style.height = noSize.toFixed(2) + 'rem';
+      no.style.fontSize = noFont.toFixed(2) + 'rem';
 
       if (status) {
         status.textContent = lines[Math.min(count, lines.length - 1)];
