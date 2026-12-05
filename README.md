@@ -3,7 +3,7 @@
 A clean, soft personal website for Aneeba. Photos, songs, letters, a wishlist, a
 guestbook, a scratch card and one very important question — all in one place.
 
-The look is calm and editorial: white cards, light yellow and honey-gold accents, soft warm shadows,
+The look is **THE ANEEBA PRESS**, a printed-magazine style: white paper, gold ink, hairline rules,
 shadows, rounded corners, no clutter. It is mobile-first, so it feels just as good on a phone as on a
 laptop.
 
@@ -110,11 +110,11 @@ Page-specific static copy lives directly in each `.html` file.
 - `js/pages.js` renders the gallery, the yes/no question (`initLove`), wishlist, letters, guestbook,
   scratch card and the YouTube music player (`initMusic`).
 - `js/lock.js` is the per-page password gate.
-- `css/style.css` holds the base design system (paper, gold accents, type scale) and responsive
-  breakpoints.
-- `css/keepsake.css` is the soft-editorial skin loaded after `style.css`: clean cards, rounded
-  corners, white backgrounds, yellow and honey accents, and the YouTube video/tracklist styles.
-  Remove its `<link>` to fall back to the plain light theme.
+- `css/style.css` holds the base layout and old design tokens.
+- `css/keepsake.css` is the older soft-editorial skin, kept as a base layer.
+- `css/redesign.css` is the current look, loaded last: The Aneeba Press. It overrides the fonts,
+  corners, colours, hero masthead, photos, buttons, cards, footer and animations. Remove its
+  `<link>` to fall back to the older soft skin.
 
 ## Notes on storage
 
@@ -123,6 +123,6 @@ sent to a server. Clearing site data clears them.
 
 ## Fonts
 
-Fraunces, Manrope, IBM Plex Mono and Caveat are loaded from Google Fonts. Caveat is used only for
+Instrument Serif, Space Grotesk, IBM Plex Mono and Caveat are loaded from Google Fonts. Caveat is used only for
 small handwritten accents. Offline, the site falls back to Georgia / system sans / monospace and
 still works.

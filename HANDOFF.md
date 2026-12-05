@@ -13,10 +13,10 @@ step, no npm install.** Only Node.js is needed to run the local server.
 Deliberately **not** a breakup / "come back" site. The tone celebrates her: she is genuinely good,
 and the writing always keeps the promise "no matter what, I will always love you and always stay."
 
-The current theme is **soft editorial in white and gold**: near-white paper, light-yellow and honey
-accents, soft warm shadows, rounded corners and clean spacing. The old scrapbook look (washi tape,
-tilted papers, pressed flowers, scribbles) has been removed. It is mobile-first and intentionally
-pretty on a phone.
+The current theme is **THE ANEEBA PRESS — Issue No. 01**: a sharp, printed-magazine look in white
+paper and gold ink. Big Instrument Serif headlines, Space Grotesk body text, IBM Plex Mono labels,
+hairline rules, hard corners, warm film-toned photos, an ink marquee and an ink footer. The old
+soft/rounded scrapbook look is gone. It is mobile-first and intentionally striking on a phone.
 
 Copy is **normal, chat-style English** — short sentences, contractions, written like a person talking
 to her. Not formal "AI English".
@@ -75,10 +75,12 @@ server is recommended.
   scratch card, and `initMusic()` / `youtubeId()` for the YouTube player + tracklist.
 - `css/style.css` — base design system, responsive breakpoints (≤900px, ≤620px) and reduced-motion
   support.
-- `css/keepsake.css` — the **soft-editorial skin** (loaded after `style.css` on every page): clean
-  white cards, rounded corners, soft gold-tinted shadows, yellow/bee accents, and the new YouTube
-  video-card / tracklist / callout styles. All visual overrides live here; delete its `<link>` to
-  revert to the plain light theme.
+- `css/keepsake.css` — the older soft-editorial skin (loaded after `style.css` on every page). Kept
+  only as a base layer; the new look overrides it.
+- `css/redesign.css` — **the current look** (loaded last on every page): the Aneeba Press design
+  system. Flat paper with hairline columns, sharp corners, rectangular gold buttons, editorial
+  masthead, film-toned photos, ink marquee/footer and wipe-in scroll reveals. Delete its `<link>` to
+  fall back to the older soft skin.
 - `assets/photos/` — 14 photos on disk; the gallery uses 10. `new-1.jpg`, `new-2.jpg` and `new-3.jpg`
   are the newest (home hero uses `new-2`, About uses `new-3`; `new-3.jpg` was replaced with Aneeba's
   newer portrait and is also the gallery "Soft light" card). `hero.jpg` and `photo-1.jpg` are
@@ -103,7 +105,7 @@ server is recommended.
 
 ## Current status
 
-- New soft-editorial skin applied across all pages. No scrapbook tape, rotations, flowers or
+- The Aneeba Press design is applied across all pages. No scrapbook tape, rotations, flowers or
   handwritten-everywhere clutter.
 - All copy rewritten in casual, direct English, addressing Aneeba as "you". The always-love /
   always-stay promise appears naturally on Home, About, the letters and the scratch card.
@@ -119,12 +121,18 @@ server is recommended.
   `--paper`, `--blush`, `--pink`, `--rose` and the shadows in `style.css` now point at cream/white
   and gold, and every hard-coded pink in `keepsake.css`, `chrome.js` (aurora), `pages.js` (confetti)
   and `lock.js` (home gate) was mapped to gold. The Yes/No buttons stay green/red on purpose.
-- Animations were reset at the same time: page reveals now rise from a soft blur (`[data-reveal]`),
-  the loader letters rise with blur/rotation, the page wipe is a staggered gold curtain, buttons have
-  a moving sheen + gold hover, cards lift with a gold glow, and the love/scratch reveals use
-  blur-and-rise. `prefers-reduced-motion` disables all of it.
-- Static assets are versioned (`?v=9`, `js/lock.js?v=6`) so a Pages deploy shows up immediately.
-- Only the home page is locked (`js/lock.js?v=6`, word `AnEeBa`). Every other page opens directly
+- The site was then **fully redesigned** (not just recoloured) as THE ANEEBA PRESS: Instrument Serif
+  + Space Grotesk replace Fraunces + Manrope, the hero is a giant editorial masthead with a new lead
+  photo, corners/shadows are gone, the background is flat paper with hairline columns, the footer and
+  marquee are ink-black, and the home gate is sharp too.
+- Animations are editorial now: the masthead wipes open and the portrait is revealed by a
+  clip-path curtain, `[data-reveal]` sections wipe in from the left, the loader letters mask-rise,
+  the page wipe is four hard ink/gold columns, buttons fill with ink from the bottom, index rows
+  invert to ink on hover, cards get a thin gold rule, and a gold stamp turns slowly. `prefers-
+  reduced-motion` disables all of it.
+- Static assets are versioned (`?v=10`, `css/redesign.css?v=1`, `js/lock.js?v=7`) so a Pages deploy
+  shows up immediately.
+- Only the home page is locked (`js/lock.js?v=7`, word `AnEeBa`). Every other page opens directly
   with no password. The home gate still hides content before paint, re-locks on refresh/back, and
   never persists an unlocked state.
 - The wishlist now holds two long-distance ideas only. `surprise.html` adds a "pick one" block under

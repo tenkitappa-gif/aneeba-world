@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aneeba — made for you</title>
 <meta name="description" content="Photos, our songs, letters and a few things I wanted to say. I made this for you.">
-<meta name="theme-color" content="#fffdf5">
+<meta name="theme-color" content="#fffdf4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aneeba — made for you">
 <meta property="og:title" content="Aneeba — made for you">
@@ -22,50 +22,58 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=9">
-<link rel="stylesheet" href="css/keepsake.css?v=9">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/keepsake.css?v=10">
+<link rel="stylesheet" href="css/redesign.css?v=1">
 </head>
 <body data-page="home">
 <div id="chrome"></div>
-<script src="js/lock.js?v=6"></script>
-<script src="js/chrome.js?v=9"></script>
+<script src="js/lock.js?v=7"></script>
+<script src="js/chrome.js?v=10"></script>
 
 <main id="main" class="page">
   <div class="shell">
-    <section class="hero" aria-label="Introduction">
-      <div class="hero__grid">
-        <div>
-          <p class="hero__kicker">made for you · no occasion</p>
-          <h1><span>Aneeba</span><em>this whole thing is for you</em></h1>
-          <p class="hero__lede">I made this because photos get lost in phones and songs get lost in playlists. So here it is — the photos, our songs, the letters, all in one place. You can come back whenever you want. It is not going anywhere.</p>
+    <section class="masthead" aria-label="Introduction">
+      <div class="masthead__rule">
+        <span>Issue No. 01</span>
+        <span>For Aneeba · always</span>
+        <span>Made by hand · 2026</span>
+      </div>
+
+      <h1 class="masthead__title">
+        <span class="masthead__eyebrow">a whole little website</span>
+        <span class="masthead__big">Aneeba</span>
+        <span class="masthead__sub"><em>everything here is for you.</em><span class="masthead__mark">scroll ↓</span></span>
+      </h1>
+
+      <div class="masthead__grid">
+        <div class="masthead__col">
+          <p class="masthead__lede">I made this because photos get lost in phones and songs get lost in playlists. So here it is — the photos, our songs, the letters, all in one place. You can come back whenever you want. It is not going anywhere.</p>
           <div class="btn-row">
             <a class="btn btn--sage" href="gallery.html">Open the photos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn" href="music.html">Play our songs</a>
           </div>
-          <div class="hero__meta">
+          <div class="masthead__meta">
             <span><i data-total="photos" data-pad="2">10</i> photos</span>
             <span><i data-total="songs" data-pad="2">08</i> songs</span>
             <span><i data-total="notes" data-pad="2">08</i> letters</span>
             <span><i>01</i> person — you</span>
           </div>
         </div>
-        <div class="hero__visual">
-          <div class="hero__frame">
-            <img src="assets/photos/new-2.jpg" alt="Aneeba" fetchpriority="high" decoding="async">
-            <span class="hero__tag">my favourite face</span>
-            <div class="hero__nameplate"><b>Aneeba</b><span>the reason this exists</span></div>
-          </div>
-          <figure class="hero__mini">
+
+        <figure class="masthead__figure">
+          <img src="assets/photos/new-1.jpg" alt="Aneeba" fetchpriority="high" decoding="async">
+          <figcaption><span><b>fig. 01</b> — my favourite face</span><span>2026</span></figcaption>
+          <figure class="masthead__thumb">
             <img src="assets/photos/new-3.jpg" alt="Another photo of Aneeba" loading="eager" decoding="async">
             <figcaption>and this one too</figcaption>
           </figure>
-          <svg class="hero__stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <svg class="masthead__stamp" viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="stampPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
             <text><textPath href="#stampPath">for Aneeba · always · for Aneeba · always · </textPath></text>
           </svg>
-          <div class="hero__float"><span>right now</span><b>still choosing you</b></div>
-        </div>
+        </figure>
       </div>
     </section>
   </div>
@@ -176,7 +184,7 @@
   </div>
 </main>
 
-<script src="js/data.js?v=9"></script>
-<script src="js/pages.js?v=9"></script>
+<script src="js/data.js?v=10"></script>
+<script src="js/pages.js?v=10"></script>
 </body>
 </html>
