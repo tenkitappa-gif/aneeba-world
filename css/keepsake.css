@@ -674,6 +674,40 @@ body {
 
 .about-copy p { font-size: clamp(.97rem, 1.8vw, 1.07rem); }
 
+.about-copy .h2 {
+  margin-bottom: 22px;
+}
+
+.about-copy .eyebrow {
+  margin-bottom: 14px;
+}
+
+.about-copy .poem {
+  max-width: 48ch;
+  margin: 0 0 26px;
+  padding-left: clamp(14px, 2.4vw, 26px);
+  border-left: 1px solid var(--hair-strong);
+}
+
+.about-copy .poem p {
+  margin: 0 0 1.2em;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.04rem, 1.9vw, 1.2rem);
+  line-height: 1.82;
+  letter-spacing: .002em;
+  color: var(--ink);
+}
+
+.about-copy .poem p:first-of-type {
+  font-size: clamp(1.04rem, 1.9vw, 1.2rem);
+  color: var(--ink);
+}
+
+.about-copy .poem p:last-child {
+  margin-bottom: 0;
+}
+
 .facts { border-top: 1px solid var(--hair); }
 .fact { border-bottom: 1px solid var(--hair); }
 

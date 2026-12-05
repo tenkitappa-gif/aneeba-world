@@ -53,10 +53,10 @@ browsers fetch the new file.
 | File | What it is |
 | --- | --- |
 | `index.html` | Home — hero, live numbers, photo strip, full index |
-| `about.html` | Aneeba in short — facts, favourites, little truths |
+| `about.html` | Aneeba in short — one photo and an original poem about the moon |
 | `gallery.html` | All photos, filters, lightbox and slideshow |
 | `music.html` | The YouTube player + tracklist (eight songs so far) |
-| `love.html` | "Do you love me?" — the no button shrinks every time |
+| `love.html` | "Do you love me?" — the no button shrinks away completely |
 | `wishlist.html` | Twelve things to do, saved in the browser |
 | `notes.html` | Letters to open when… plus the guestbook |
 | `surprise.html` | Scratch card |

@@ -947,26 +947,31 @@
       'okay, now it is personal.',
       'the universe is watching. and so am I.',
       'you are running out of no.',
-      'still no? bold.',
-      'the no button is basically a dot now.',
-      'one more and it disappears. probably.'
+      'one more and it is gone.',
+      'gone. only yes left. (you did this.)'
     ];
-    const MAX = 12;
+    const MAX = 10;
     let count = 0;
 
     function paint() {
       const g = Math.min(count, MAX);
       const yesSize = 5.5 + g * 0.5;
       const yesFont = 1 + g * 0.12;
-      const noSize = Math.max(2.75, 5.5 - g * 0.23);
-      const noFont = Math.max(0.5, 1 - g * 0.045);
+      const noSize = Math.max(0, 5.5 - g * 0.55);
+      const noFont = Math.max(0, 1 - g * 0.1);
 
       yes.style.width = yesSize.toFixed(2) + 'rem';
       yes.style.height = yesSize.toFixed(2) + 'rem';
       yes.style.fontSize = yesFont.toFixed(2) + 'rem';
-      no.style.width = noSize.toFixed(2) + 'rem';
-      no.style.height = noSize.toFixed(2) + 'rem';
-      no.style.fontSize = noFont.toFixed(2) + 'rem';
+
+      if (g >= MAX) {
+        no.style.display = 'none';
+      } else {
+        no.style.display = 'inline-flex';
+        no.style.width = noSize.toFixed(2) + 'rem';
+        no.style.height = noSize.toFixed(2) + 'rem';
+        no.style.fontSize = noFont.toFixed(2) + 'rem';
+      }
 
       if (status) {
         status.textContent = lines[Math.min(count, lines.length - 1)];

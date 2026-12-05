@@ -45,10 +45,10 @@ server is recommended.
 | File | Page |
 | --- | --- |
 | `index.html` | Home — hero, live stats, photo strip, full index |
-| `about.html` | About you — facts, favourites, little truths |
+| `about.html` | About you — one photo and an original moon poem (compliments removed) |
 | `gallery.html` | Photos, filters, lightbox, slideshow |
 | `music.html` | YouTube player + tracklist (eight songs so far) |
-| `love.html` | "Do you love me?" — Yes grows and No shrinks on every No click |
+| `love.html` | "Do you love me?" — every No click grows Yes; after 10 clicks No is gone |
 | `wishlist.html` | 12 things to do, saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
 | `surprise.html` | Scratch card |
@@ -79,7 +79,8 @@ server is recommended.
   video-card / tracklist / callout styles. All visual overrides live here; delete its `<link>` to
   revert to the plain light theme.
 - `assets/photos/` — 14 photos on disk; the gallery uses 10. `new-1.jpg`, `new-2.jpg` and `new-3.jpg`
-  are the newest (home hero uses `new-2`, About uses `new-3`). `hero.jpg` and `photo-1.jpg` are
+  are the newest (home hero uses `new-2`, About uses `new-3`; `new-3.jpg` was replaced with Aneeba's
+  newer portrait and is also the gallery "Soft light" card). `hero.jpg` and `photo-1.jpg` are
   identical; `pic1/pic3/pic5` are older flower images no longer used.
 - `assets/favicon.svg`, `README.md`, `serve.js`, `HANDOFF.md` (this file).
 - `assets/songs/` was removed — music is YouTube-only now.
@@ -106,7 +107,11 @@ server is recommended.
 - All copy rewritten in casual, direct English, addressing Aneeba as "you". The always-love /
   always-stay promise appears naturally on Home, About, the letters and the scratch card.
 - "Our story" and the A–Z pages were removed. In their place is `love.html`: one question with Yes
-  and No buttons — every No click makes Yes bigger and No smaller (capped so it never overflows).
+  and No buttons — every No click makes Yes bigger and No smaller; after 10 clicks No disappears
+  completely (`MAX = 10`, `display: none`), and "Ask me again" resets both.
+- The About page was simplified: all compliment copy, facts, favourites and little-things cards were
+  removed. It now shows one portrait (`new-3.jpg`) and an original moon poem, "The moon is a
+  photograph", plus the always-love / always-stay line.
 - Music page is YouTube-only: responsive 16:9 embed, tracklist, now-playing info, "more songs coming
   soon" card. Old persistent player and all MP3s removed.
 - Only the home page is locked (`js/lock.js?v=5`, word `AnEeBa`). Every other page opens directly

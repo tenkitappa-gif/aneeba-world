@@ -62,7 +62,7 @@ window.ARCHIVE = {
   photos: [
     { src: 'assets/photos/new-2.jpg',   title: 'That smile',        tag: 'you',  caption: 'this is my favourite one, honestly' },
     { src: 'assets/photos/new-1.jpg',   title: 'Golden hour',       tag: 'you',  caption: 'you, just being you' },
-    { src: 'assets/photos/new-3.jpg',   title: 'Soft light',        tag: 'you',  caption: 'I could look at this all day' },
+    { src: 'assets/photos/new-3.jpg',   title: 'Soft light',        tag: 'you',  caption: 'a quiet frame, near the moon' },
     { src: 'assets/photos/hero.jpg',    title: 'The first one',     tag: 'us',   caption: 'this is where the whole thing started' },
     { src: 'assets/photos/pic2.jpg',    title: 'Your laugh',        tag: 'you',  caption: 'the best sound in the world' },
     { src: 'assets/photos/photo-2.jpg', title: 'A good day',        tag: 'days', caption: 'nothing special, still perfect' },
