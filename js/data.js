@@ -156,11 +156,8 @@ window.ARCHIVE = {
   ],
 
   wishes: [
-    { title: 'Pick the next movie',         note: 'you choose tonight, I get the next one', tag: 'small' },
-    { title: 'A call with no time limit',   note: 'until one of us falls asleep mid-sentence', tag: 'small' },
-    { title: 'Watch the same sky',          note: 'same moon, two windows, one very long call', tag: 'small' },
-    { title: 'Meet in the middle',          note: 'a city that belongs to neither of us, just for a day', tag: 'big' },
-    { title: 'A photo for the desk',        note: 'one proper picture of us, printed, not just saved', tag: 'big' }
+    { title: 'Pick the next movie',       note: 'you choose tonight, I get the next one', tag: 'small' },
+    { title: 'A call with no time limit', note: 'until one of us falls asleep mid-sentence', tag: 'small' }
   ],
 
   alphabet: [

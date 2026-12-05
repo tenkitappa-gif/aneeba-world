@@ -57,7 +57,7 @@ browsers fetch the new file.
 | `gallery.html` | All photos, filters, lightbox and slideshow |
 | `music.html` | The YouTube player + tracklist (eight songs so far) |
 | `love.html` | "Do you love me?" — the no button shrinks away completely |
-| `wishlist.html` | Five things to do, saved in the browser |
+| `wishlist.html` | Two things to do, saved in the browser |
 | `notes.html` | Letters to open when… plus the guestbook |
 | `surprise.html` | Scratch card |
 | `404.html` | Fallback page |

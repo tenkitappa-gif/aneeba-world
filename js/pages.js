@@ -758,33 +758,36 @@
 
     function paintCoat(w, h) {
       const g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, '#f4b6c6');
-      g.addColorStop(.48, '#f9e6ae');
-      g.addColorStop(1, '#fbecef');
+      g.addColorStop(0, '#fffdf4');
+      g.addColorStop(.34, '#ffe9a2');
+      g.addColorStop(.62, '#fffef9');
+      g.addColorStop(1, '#ffd873');
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = 'rgba(120,86,98,.10)';
-      for (let i = 0; i < 220; i++) {
+      const soft = ctx.createRadialGradient(w * .78, h * .26, 0, w * .78, h * .26, Math.min(w, h) * .55);
+      soft.addColorStop(0, 'rgba(255,255,255,.85)');
+      soft.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = soft;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = 'rgba(181,138,38,.13)';
+      for (let i = 0; i < 240; i++) {
         const x = Math.random() * w;
         const y = Math.random() * h;
-        ctx.fillRect(x, y, 1.2, 1.2);
+        const s = Math.random() > .82 ? 1.8 : 1.1;
+        ctx.fillRect(x, y, s, s);
       }
-
-      ctx.fillStyle = 'rgba(255,255,255,.28)';
-      ctx.beginPath();
-      ctx.arc(w * .82, h * .22, Math.min(w, h) * .3, 0, Math.PI * 2);
-      ctx.fill();
 
       ctx.save();
       ctx.translate(w / 2, h / 2);
       ctx.rotate(-.07);
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(90,54,66,.64)';
+      ctx.fillStyle = 'rgba(122,88,16,.68)';
       ctx.font = '600 ' + Math.max(13, Math.round(w * .03)) + 'px "IBM Plex Mono", monospace';
       ctx.fillText('S C R A T C H   T O   R E V E A L', 0, 0);
-      ctx.fillStyle = 'rgba(90,54,66,.42)';
+      ctx.fillStyle = 'rgba(122,88,16,.46)';
       ctx.font = '400 ' + Math.max(9, Math.round(w * .016)) + 'px "IBM Plex Mono", monospace';
       ctx.fillText('drag your finger or cursor across the card', 0, Math.max(18, w * .045));
       ctx.restore();
@@ -847,6 +850,8 @@
       if (revealed) return;
       revealed = true;
       wrap.classList.add('is-revealed');
+      const card = wrap.closest('.scratch-wrap');
+      if (card) card.classList.add('is-revealed');
       if (actions) actions.classList.add('is-on');
       const r = wrap.getBoundingClientRect();
       confetti(56, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
@@ -882,6 +887,63 @@
     });
 
     fit();
+  }
+
+  /* ---------- pick one ---------- */
+
+  function initPick() {
+    const grid = document.getElementById('pickOptions');
+    if (!grid) return;
+
+    const status = document.getElementById('pickStatus');
+    const wishes = (A.wishes || []).slice(0, 2);
+    if (!wishes.length) {
+      const box = document.getElementById('pickOne');
+      if (box) box.hidden = true;
+      return;
+    }
+
+    let picked = parseInt(store.get('pick', '-1'), 10);
+    if (!Number.isInteger(picked) || picked < 0 || picked >= wishes.length) picked = -1;
+
+    grid.innerHTML = wishes.map((w, i) => `
+      <button class="pick-option" type="button" data-pick="${i}" aria-pressed="false">
+        <span class="pick-option__num">0${i + 1}</span>
+        <span class="pick-option__title">${w.title}</span>
+        <span class="pick-option__note">${w.note}</span>
+      </button>`).join('');
+
+    const buttons = $$('.pick-option', grid);
+
+    function paint() {
+      buttons.forEach((b, i) => {
+        const on = i === picked;
+        b.classList.toggle('is-picked', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (!status) return;
+      status.classList.toggle('is-on', picked !== -1);
+      status.textContent = picked === -1
+        ? 'nothing picked yet · choose one'
+        : 'picked: ' + wishes[picked].title + ' · saved for later';
+    }
+
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => {
+        if (picked === i) {
+          toast('already picked. still a good choice.');
+          return;
+        }
+        picked = i;
+        store.set('pick', String(i));
+        paint();
+        const r = b.getBoundingClientRect();
+        confetti(18, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+        toast('picked. good choice.');
+      });
+    });
+
+    paint();
   }
 
   /* ---------- story ---------- */
@@ -1017,6 +1079,7 @@
     initMusic();
     initGuestbook();
     initScratch();
+    initPick();
     initTotals();
     initCounters();
     initHeroTilt();

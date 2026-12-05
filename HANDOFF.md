@@ -49,7 +49,7 @@ server is recommended.
 | `gallery.html` | Photos, filters, lightbox, slideshow |
 | `music.html` | YouTube player + tracklist (eight songs so far) |
 | `love.html` | "Do you love me?" — every No click grows Yes; after 10 clicks No is gone |
-| `wishlist.html` | 5 things to do, saved in localStorage |
+| `wishlist.html` | 2 things to do, saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
 | `surprise.html` | Scratch card |
 | `404.html` | Fallback |
@@ -117,6 +117,10 @@ server is recommended.
 - Only the home page is locked (`js/lock.js?v=5`, word `AnEeBa`). Every other page opens directly
   with no password. The home gate still hides content before paint, re-locks on refresh/back, and
   never persists an unlocked state.
+- The wishlist now holds two long-distance ideas only. `surprise.html` adds a "pick one" block under
+  the scratch card built from those same two wishes; the choice is saved in the browser
+  (`archive.pick`). The scratch card was restyled white + yellow with a light sweep and a soft
+  dissolve/rise reveal.
 - Wishlist, guestbook, gallery lightbox, letters and scratch card JS are unchanged and still driven
   by `js/data.js`.
 - Local check URL: `http://127.0.0.1:8093` (start with `node serve.js 8093`). On Windows prefer
