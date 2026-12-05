@@ -156,18 +156,11 @@ window.ARCHIVE = {
   ],
 
   wishes: [
-    { title: 'Meet soon',                         note: 'proper hug, no screen in the way', tag: 'big' },
-    { title: 'A call with no time limit',          note: 'until one of us falls asleep', tag: 'small' },
-    { title: 'Chai together',                      note: 'extra sugar, like you like it', tag: 'small' },
-    { title: 'Watch a movie in the same room',     note: 'you pick, I will pretend to agree', tag: 'big' },
-    { title: 'See the sea',                        note: 'even if it is cold and we forget jackets', tag: 'big' },
-    { title: 'A road trip with no plan',           note: 'one playlist, one wrong turn at a time', tag: 'big' },
-    { title: 'Cook something together',            note: 'and pretend we knew what we were doing', tag: 'small' },
-    { title: 'A concert of a song we love',        note: 'and lose our voices on the way home', tag: 'big' },
-    { title: 'Watch the stars',                    note: 'and make up our own constellations', tag: 'small' },
-    { title: 'Take a proper photo of us',          note: 'one where neither of us is hiding', tag: 'small' },
-    { title: 'A whole day of doing nothing',       note: 'no plans, no guilt, just us', tag: 'small' },
-    { title: 'Grow old together',                  note: 'still choosing each other, every day', tag: 'big' }
+    { title: 'Pick the next movie',         note: 'you choose tonight, I get the next one', tag: 'small' },
+    { title: 'A call with no time limit',   note: 'until one of us falls asleep mid-sentence', tag: 'small' },
+    { title: 'Watch the same sky',          note: 'same moon, two windows, one very long call', tag: 'small' },
+    { title: 'Meet in the middle',          note: 'a city that belongs to neither of us, just for a day', tag: 'big' },
+    { title: 'A photo for the desk',        note: 'one proper picture of us, printed, not just saved', tag: 'big' }
   ],
 
   alphabet: [

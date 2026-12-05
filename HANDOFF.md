@@ -49,7 +49,7 @@ server is recommended.
 | `gallery.html` | Photos, filters, lightbox, slideshow |
 | `music.html` | YouTube player + tracklist (eight songs so far) |
 | `love.html` | "Do you love me?" — every No click grows Yes; after 10 clicks No is gone |
-| `wishlist.html` | 12 things to do, saved in localStorage |
+| `wishlist.html` | 5 things to do, saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
 | `surprise.html` | Scratch card |
 | `404.html` | Fallback |
@@ -110,8 +110,8 @@ server is recommended.
   and No buttons — every No click makes Yes bigger and No smaller; after 10 clicks No disappears
   completely (`MAX = 10`, `display: none`), and "Ask me again" resets both.
 - The About page was simplified: all compliment copy, facts, favourites and little-things cards were
-  removed. It now shows one portrait (`new-3.jpg`) and an original moon poem, "The moon is a
-  photograph", plus the always-love / always-stay line.
+  removed. It now shows one portrait (`new-3.jpg`) and an original moon poem, "The moon is you",
+  written as if she is the moon, plus the always-love / always-stay line.
 - Music page is YouTube-only: responsive 16:9 embed, tracklist, now-playing info, "more songs coming
   soon" card. Old persistent player and all MP3s removed.
 - Only the home page is locked (`js/lock.js?v=5`, word `AnEeBa`). Every other page opens directly
