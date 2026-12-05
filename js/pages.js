@@ -37,7 +37,7 @@
 
   function confetti(count, origin) {
     if (reduce) return;
-    const colors = ['#f4b6c6', '#f7e2a8', '#ffffff', '#e9a5b7'];
+    const colors = ['#f7d24f', '#ffe9a8', '#ffffff', '#e9b52a'];
     const o = origin || { x: innerWidth / 2, y: innerHeight / 2 };
     for (let i = 0; i < (count || 34); i++) {
       const el = document.createElement('span');

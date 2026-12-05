@@ -3,7 +3,7 @@
 A clean, soft personal website for Aneeba. Photos, songs, letters, a wishlist, a
 guestbook, a scratch card and one very important question — all in one place.
 
-The look is calm and editorial: white and cream cards, light yellow and blush pink accents, soft
+The look is calm and editorial: white cards, light yellow and honey-gold accents, soft warm shadows,
 shadows, rounded corners, no clutter. It is mobile-first, so it feels just as good on a phone as on a
 laptop.
 
@@ -110,9 +110,10 @@ Page-specific static copy lives directly in each `.html` file.
 - `js/pages.js` renders the gallery, the yes/no question (`initLove`), wishlist, letters, guestbook,
   scratch card and the YouTube music player (`initMusic`).
 - `js/lock.js` is the per-page password gate.
-- `css/style.css` holds the base design system (paper, blush, type scale) and responsive breakpoints.
+- `css/style.css` holds the base design system (paper, gold accents, type scale) and responsive
+  breakpoints.
 - `css/keepsake.css` is the soft-editorial skin loaded after `style.css`: clean cards, rounded
-  corners, white/cream backgrounds, pink and butter accents, and the YouTube video/tracklist styles.
+  corners, white backgrounds, yellow and honey accents, and the YouTube video/tracklist styles.
   Remove its `<link>` to fall back to the plain light theme.
 
 ## Notes on storage

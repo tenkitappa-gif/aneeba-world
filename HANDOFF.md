@@ -13,9 +13,10 @@ step, no npm install.** Only Node.js is needed to run the local server.
 Deliberately **not** a breakup / "come back" site. The tone celebrates her: she is genuinely good,
 and the writing always keeps the promise "no matter what, I will always love you and always stay."
 
-The current theme is **soft editorial**: white and cream cards, light yellow and blush pink accents,
-soft shadows, rounded corners and clean spacing. The old scrapbook look (washi tape, tilted papers,
-pressed flowers, scribbles) has been removed. It is mobile-first and intentionally pretty on a phone.
+The current theme is **soft editorial in white and gold**: near-white paper, light-yellow and honey
+accents, soft warm shadows, rounded corners and clean spacing. The old scrapbook look (washi tape,
+tilted papers, pressed flowers, scribbles) has been removed. It is mobile-first and intentionally
+pretty on a phone.
 
 Copy is **normal, chat-style English** — short sentences, contractions, written like a person talking
 to her. Not formal "AI English".
@@ -75,7 +76,7 @@ server is recommended.
 - `css/style.css` — base design system, responsive breakpoints (≤900px, ≤620px) and reduced-motion
   support.
 - `css/keepsake.css` — the **soft-editorial skin** (loaded after `style.css` on every page): clean
-  white/cream cards, rounded corners, soft shadows, pink/butter accents, and the new YouTube
+  white cards, rounded corners, soft gold-tinted shadows, yellow/bee accents, and the new YouTube
   video-card / tracklist / callout styles. All visual overrides live here; delete its `<link>` to
   revert to the plain light theme.
 - `assets/photos/` — 14 photos on disk; the gallery uses 10. `new-1.jpg`, `new-2.jpg` and `new-3.jpg`
@@ -114,7 +115,16 @@ server is recommended.
   written as if she is the moon, plus the always-love / always-stay line.
 - Music page is YouTube-only: responsive 16:9 embed, tracklist, now-playing info, "more songs coming
   soon" card. Old persistent player and all MP3s removed.
-- Only the home page is locked (`js/lock.js?v=5`, word `AnEeBa`). Every other page opens directly
+- The whole site was recoloured to a **white + light-yellow + honey-gold** palette (no pink left):
+  `--paper`, `--blush`, `--pink`, `--rose` and the shadows in `style.css` now point at cream/white
+  and gold, and every hard-coded pink in `keepsake.css`, `chrome.js` (aurora), `pages.js` (confetti)
+  and `lock.js` (home gate) was mapped to gold. The Yes/No buttons stay green/red on purpose.
+- Animations were reset at the same time: page reveals now rise from a soft blur (`[data-reveal]`),
+  the loader letters rise with blur/rotation, the page wipe is a staggered gold curtain, buttons have
+  a moving sheen + gold hover, cards lift with a gold glow, and the love/scratch reveals use
+  blur-and-rise. `prefers-reduced-motion` disables all of it.
+- Static assets are versioned (`?v=9`, `js/lock.js?v=6`) so a Pages deploy shows up immediately.
+- Only the home page is locked (`js/lock.js?v=6`, word `AnEeBa`). Every other page opens directly
   with no password. The home gate still hides content before paint, re-locks on refresh/back, and
   never persists an unlocked state.
 - The wishlist now holds two long-distance ideas only. `surprise.html` adds a "pick one" block under

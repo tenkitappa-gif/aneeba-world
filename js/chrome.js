@@ -178,10 +178,10 @@
     const ctx = canvas.getContext('2d');
     let w = 0, h = 0, raf = null;
     const blobs = [
-      { x: .22, y: .28, r: .48, c: '244,182,198', a: .22, sx: .00007, sy: .00005, p: .2 },
-      { x: .78, y: .18, r: .42, c: '247,226,168', a: .24, sx: .00006, sy: .00007, p: 2.1 },
-      { x: .62, y: .78, r: .50, c: '251,220,229', a: .18, sx: .00005, sy: .00006, p: 4.0 },
-      { x: .14, y: .82, r: .40, c: '233,165,183', a: .16, sx: .00008, sy: .00004, p: 1.2 }
+      { x: .22, y: .28, r: .48, c: '247,205,80', a: .22, sx: .00007, sy: .00005, p: .2 },
+      { x: .78, y: .18, r: .42, c: '255,233,155', a: .24, sx: .00006, sy: .00007, p: 2.1 },
+      { x: .62, y: .78, r: .50, c: '255,244,207', a: .18, sx: .00005, sy: .00006, p: 4.0 },
+      { x: .14, y: .82, r: .40, c: '240,196,58', a: .16, sx: .00008, sy: .00004, p: 1.2 }
     ];
     let dust = [];
 
@@ -217,7 +217,7 @@
       }
       for (const d of dust) {
         const a = d.a * (reduce ? 1 : .55 + .45 * Math.sin(t * d.s + d.p));
-        ctx.fillStyle = `rgba(214,127,150,${a * .7})`;
+        ctx.fillStyle = `rgba(217,165,22,${a * .7})`;
         ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalCompositeOperation = 'source-over';
