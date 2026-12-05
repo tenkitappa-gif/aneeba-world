@@ -761,6 +761,19 @@ body:not(.is-loading) .masthead__figure { clip-path: inset(0 0 0 0); }
   text-transform: uppercase;
   color: var(--gold-deep);
 }
+.statement--solo {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+}
+.statement--solo .statement__side {
+  max-width: 62ch;
+  border-top: 0;
+  border-left: 3px solid var(--gold-2);
+  padding: 2px 0 2px 20px;
+  font-size: .94rem;
+  line-height: 1.8;
+}
+.statement--solo .statement__side b { margin-bottom: 10px; }
 
 .random-note {
   border: 1px solid var(--ink);
