@@ -1294,6 +1294,7 @@ body:not(.is-loading) .masthead__figure { clip-path: inset(0 0 0 0); }
   opacity: 1;
   transform: none;
   clip-path: none;
+  filter: none;
 }
 @keyframes revealWipe {
   from {
@@ -1565,6 +1566,7 @@ body:not(.is-loading) .masthead__figure { clip-path: inset(0 0 0 0); }
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+    filter: none !important;
     transition: none !important;
   }
   .masthead__stamp { animation: none; }

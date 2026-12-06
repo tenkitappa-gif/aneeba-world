@@ -11,7 +11,7 @@
     { file: 'index.html',    label: 'Home',       note: 'made for you',         num: '00' },
     { file: 'about.html',    label: 'About you',  note: 'the short version',    num: '01' },
     { file: 'gallery.html',  label: 'Photos',     note: 'the ones I love',      num: '02' },
-    { file: 'music.html',    label: 'Music',      note: 'our song',             num: '03' },
+    { file: 'music.html',    label: 'Music',      note: 'songs',                num: '03' },
     { file: 'love.html',     label: 'One question', note: 'do you love me?',    num: '04' },
     { file: 'wishlist.html', label: 'Wishes',     note: 'things we will do',    num: '05' },
     { file: 'notes.html',    label: 'Letters',    note: 'open when…',           num: '06' },
