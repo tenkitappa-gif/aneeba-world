@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=10">
 <link rel="stylesheet" href="css/keepsake.css?v=10">
-<link rel="stylesheet" href="css/redesign.css?v=4">
+<link rel="stylesheet" href="css/redesign.css?v=6">
 </head>
 <body data-page="music">
 <div id="chrome"></div>
@@ -31,19 +31,24 @@
     </header>
 
     <section class="section music-hero">
-      <div class="player" data-reveal>
-        <div class="player__cover" id="playerCover">
-          <div class="player__disc" aria-hidden="true"></div>
-          <span class="player__side">Side A · no ads</span>
-          <span class="player__initial" id="playerInitial">B</span>
-          <div class="player__cover-foot">
-            <span class="player__cover-title" id="playerCoverTitle">Barbad</span>
-            <span class="player__cover-artist" id="playerCoverArtist">Jubin Nautiyal</span>
+      <div class="record" data-reveal>
+        <div class="record__screen">
+          <video class="record__video" id="songVideo" muted playsinline preload="metadata"
+            poster="assets/video/0v5eHPfy5Lk.jpg" aria-label="Music video for Barbad"></video>
+          <div class="record__cover" id="playerCover">
+            <div class="record__disc" aria-hidden="true"></div>
+            <span class="record__side">Side A · no ads</span>
+            <span class="record__initial" id="playerInitial">B</span>
+            <div class="record__cover-foot">
+              <span class="record__cover-title" id="playerCoverTitle">Barbad</span>
+              <span class="record__cover-artist" id="playerCoverArtist">Jubin Nautiyal</span>
+            </div>
           </div>
+          <span class="record__screen-tag">the video plays with the song</span>
         </div>
-        <div class="player__bar">
+        <div class="record__bar">
           <span>press play, it stays right here</span>
-          <a class="player__watch" id="watchVideo" href="https://www.youtube.com/watch?v=0v5eHPfy5Lk" target="_blank" rel="noopener">watch the video ↗</a>
+          <a class="record__watch" id="watchVideo" href="https://www.youtube.com/watch?v=0v5eHPfy5Lk" target="_blank" rel="noopener">open on youtube ↗</a>
         </div>
       </div>
 
@@ -53,20 +58,20 @@
         <p class="music-info__artist" id="musicArtist">Jubin Nautiyal</p>
         <p class="lede lede--sm" id="musicNote">This one is ours now. Headphones on, lights low.</p>
 
-        <div class="player__controls">
-          <button class="player__btn" id="audioPrev" type="button" aria-label="Previous song">
+        <div class="record__controls">
+          <button class="record__btn" id="audioPrev" type="button" aria-label="Previous song">
             <svg aria-hidden="true"><use href="#i-prev"/></svg>
           </button>
-          <button class="player__btn player__btn--main" id="audioToggle" type="button" aria-label="Play" aria-pressed="false">
-            <svg class="player__icon player__icon--play" aria-hidden="true"><use href="#i-play"/></svg>
-            <svg class="player__icon player__icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <button class="record__btn record__btn--main" id="audioToggle" type="button" aria-label="Play" aria-pressed="false">
+            <svg class="record__icon record__icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+            <svg class="record__icon record__icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
           </button>
-          <button class="player__btn" id="audioNext" type="button" aria-label="Next song">
+          <button class="record__btn" id="audioNext" type="button" aria-label="Next song">
             <svg aria-hidden="true"><use href="#i-next"/></svg>
           </button>
-          <div class="player__timeline">
-            <input class="player__seek" id="audioSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through the song">
-            <div class="player__time"><span id="audioCur">0:00</span><span id="audioDur">0:00</span></div>
+          <div class="record__timeline">
+            <input class="record__seek" id="audioSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through the song">
+            <div class="record__time"><span id="audioCur">0:00</span><span id="audioDur">0:00</span></div>
           </div>
         </div>
         <audio id="audioPlayer" preload="metadata"></audio>
@@ -111,7 +116,7 @@
   </div>
 </main>
 
-<script src="js/data.js?v=11"></script>
-<script src="js/pages.js?v=12"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/pages.js?v=14"></script>
 </body>
 </html>

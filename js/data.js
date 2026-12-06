@@ -2,9 +2,11 @@
 
 window.ARCHIVE = {
 
-  /* Music: the songs are hosted in assets/audio/<youtube-id>.m4a, so they play
-     with no ads and no YouTube player. Add a new song by dropping its audio in
-     assets/audio and putting the same id in `youtube` below. */
+  /* Music: each song has three local files named after its YouTube id:
+     assets/audio/<id>.m4a (sound), assets/video/<id>.mp4 (muted video) and
+     assets/video/<id>.jpg (poster). They play together with no ads and no
+     YouTube player. Add a new song by dropping those files in and putting the
+     same id in `youtube` below. */
   tracks: [
     {
       title: 'Barbad',

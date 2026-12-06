@@ -60,23 +60,42 @@
   /* ---------- reveals ---------- */
 
   let revealIO = null;
-  if ('IntersectionObserver' in window) {
-    revealIO = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        revealIO.unobserve(entry.target);
-      });
-    }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+
+  function animateReveal(el) {
+    if (el.dataset.revealed) return;
+    el.dataset.revealed = '1';
+    if (reduce || typeof el.animate !== 'function') return;
+    const raw = el.getAttribute('data-delay') || '0';
+    const delay = parseFloat(raw) * (raw.indexOf('ms') > -1 ? 1 : 1000);
+    el.animate(
+      [
+        { opacity: 0, transform: 'translateY(16px)', clipPath: 'inset(0 100% 0 0)' },
+        { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)' }
+      ],
+      { duration: 780, delay: isFinite(delay) ? delay : 0, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }
+    );
   }
 
   function observeReveals(root) {
+    if (!('IntersectionObserver' in window)) return;
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          revealIO.unobserve(entry.target);
+          animateReveal(entry.target);
+        });
+      }, { threshold: .08, rootMargin: '0px 0px -7% 0px' });
+    }
     $$('[data-reveal]', root || document).forEach(el => {
-      if (el.classList.contains('is-in')) return;
-      const d = el.getAttribute('data-delay');
-      if (d) el.style.setProperty('--d', d);
-      if (revealIO) revealIO.observe(el);
-      else el.classList.add('is-in');
+      if (el.dataset.revealed) return;
+      const rect = el.getBoundingClientRect();
+      // Already on screen: keep it visible, no flash.
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.dataset.revealed = '1';
+        return;
+      }
+      revealIO.observe(el);
     });
   }
 
@@ -691,7 +710,7 @@
     const artist = document.getElementById('musicArtist');
     const note = document.getElementById('musicNote');
     const count = document.getElementById('musicCount');
-    const player = document.querySelector('.player');
+    const player = document.querySelector('.record');
     const toggle = document.getElementById('audioToggle');
     const prev = document.getElementById('audioPrev');
     const next = document.getElementById('audioNext');
@@ -702,6 +721,8 @@
     const coverTitle = document.getElementById('playerCoverTitle');
     const coverArtist = document.getElementById('playerCoverArtist');
     const watch = document.getElementById('watchVideo');
+    const video = document.getElementById('songVideo');
+    const screen = document.querySelector('.record__screen');
 
     if (count) count.textContent = String(tracks.length).padStart(2, '0');
 
@@ -713,7 +734,34 @@
     tracks.forEach(t => {
       t._id = youtubeId(t.youtube || t.src);
       t._src = t.audio || (t._id ? 'assets/audio/' + t._id + '.m4a' : '');
+      t._video = t.video || (t._id ? 'assets/video/' + t._id + '.mp4' : '');
+      t._poster = t.poster || (t._id ? 'assets/video/' + t._id + '.jpg' : '');
     });
+
+    function syncVideo() {
+      if (!video) return;
+      const t = tracks[index];
+      if (!t || !t._video || audio.paused || video.readyState < 2) return;
+      if (Math.abs(video.currentTime - audio.currentTime) > .45) {
+        video.currentTime = audio.currentTime;
+      }
+    }
+
+    function startVideo() {
+      if (!video) return;
+      const t = tracks[index];
+      if (!t || !t._video) return;
+      if (player) player.classList.add('is-started');
+      if (video.readyState >= 1 && Math.abs(video.currentTime - audio.currentTime) > .45) {
+        video.currentTime = audio.currentTime;
+      }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+
+    function stopVideo() {
+      if (video) video.pause();
+    }
 
     let index = 0;
 
@@ -769,6 +817,22 @@
       if (coverTitle) coverTitle.textContent = t.title;
       if (coverArtist) coverArtist.textContent = t.artist || '';
       if (watch && t._id) watch.href = 'https://www.youtube.com/watch?v=' + t._id;
+      if (video) {
+        video.pause();
+        video.style.display = '';
+        if (t._video) {
+          if (video.getAttribute('src') !== t._video) {
+            video.src = t._video;
+            video.load();
+          }
+        } else {
+          video.removeAttribute('src');
+          video.load();
+        }
+        if (t._poster) video.setAttribute('poster', t._poster);
+        else video.removeAttribute('poster');
+      }
+      if (player) player.classList.remove('is-started');
       if (cur) cur.textContent = '0:00';
       if (dur) dur.textContent = '0:00';
       if (seek) {
@@ -786,7 +850,7 @@
 
     list.innerHTML = tracks.map((t, i) => `
       <button class="music-row${i === 0 ? ' is-active' : ''}" type="button" data-song="${i}" aria-pressed="${i === 0}">
-        <span class="music-row__thumb"><span class="music-row__note">${String(i + 1).padStart(2, '0')}</span></span>
+        <span class="music-row__thumb">${t._id ? `<img src="assets/video/${t._id}.jpg" alt="" loading="lazy" decoding="async">` : '<span class="music-row__note">♪</span>'}</span>
         <span class="music-row__text"><b>${t.title}</b><span>${t.artist || ''}${t.album ? ' · ' + t.album : ''}</span></span>
         <span class="music-row__action">${i === 0 ? 'paused' : 'play'}</span>
       </button>`).join('');
@@ -828,18 +892,150 @@
     if (seek) {
       seek.addEventListener('input', () => {
         if (audio.duration) audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+        if (video && video.readyState >= 1) video.currentTime = audio.currentTime;
         paintTime();
       });
     }
 
-    audio.addEventListener('play', () => { setPlaying(true); paintRows(); });
-    audio.addEventListener('pause', () => { setPlaying(false); paintRows(); });
-    audio.addEventListener('timeupdate', paintTime);
+    function togglePlayback() {
+      if (!audio.src) {
+        load(index, true);
+        return;
+      }
+      if (audio.paused) {
+        const p = audio.play();
+        if (p && p.catch) p.catch(() => setPlaying(false));
+      } else {
+        audio.pause();
+      }
+    }
+
+    if (screen) {
+      screen.addEventListener('click', togglePlayback);
+      screen.style.cursor = 'pointer';
+    }
+
+    if (video) {
+      video.addEventListener('error', () => { video.style.display = 'none'; });
+      video.addEventListener('playing', () => {
+        if (player) player.classList.add('is-started');
+      });
+    }
+
+    audio.addEventListener('play', () => { setPlaying(true); startVideo(); paintRows(); });
+    audio.addEventListener('pause', () => { setPlaying(false); stopVideo(); paintRows(); });
+    audio.addEventListener('timeupdate', () => { paintTime(); syncVideo(); });
     audio.addEventListener('loadedmetadata', paintTime);
     audio.addEventListener('ended', () => load(index + 1, true));
     audio.addEventListener('error', () => setPlaying(false));
 
     load(0, false);
+  }
+
+  /* ---------- today's edition + the compliment press ---------- */
+
+  function initEdition() {
+    const dateEl = document.getElementById('editionDate');
+    const pressDate = document.getElementById('pressDate');
+    if (!dateEl && !pressDate) return;
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-GB', {
+      day: '2-digit', month: 'short', year: 'numeric'
+    }).toUpperCase();
+    if (dateEl) dateEl.textContent = dateStr;
+    if (pressDate) pressDate.textContent = dateStr;
+
+    const fortunes = [
+      'Someone is thinking about you right now. This is not a metaphor. It is a full-time job.',
+      'A small good thing is heading your way. It looks like a message you will read twice.',
+      'You will be right about something today. You will be gracious about it. Annoyingly.',
+      'The moon has been asked to keep an eye on you. It said yes before I finished the sentence.',
+      'A song will find you at exactly the wrong-right moment. Let it.',
+      'Today rewards the person who texts first. Consider this your sign. (It is me. I am the sign.)',
+      'You are about to be missed more than usual. This is not new information.',
+      'Somebody is keeping a screenshot of a conversation with you. It is me. It is this one.',
+      'A quiet hour will turn into a good one. No plans required.',
+      'You will make someone laugh today without trying. It will be the best part of their day.'
+    ];
+
+    const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    const horoscope = document.getElementById('dailyHoroscope');
+    if (horoscope) horoscope.textContent = fortunes[day % fortunes.length];
+
+    const number = document.getElementById('dailyNumber');
+    if (number) number.textContent = String((day % 9) + 1).padStart(2, '0');
+
+    const song = document.getElementById('dailySong');
+    const tracks = A.tracks || [];
+    if (song && tracks.length) song.textContent = tracks[day % tracks.length].title;
+  }
+
+  function initPress() {
+    const lever = document.getElementById('pressLever');
+    const ticket = document.getElementById('pressTicket');
+    if (!lever || !ticket) return;
+
+    const headline = document.getElementById('pressHeadline');
+    const deck = document.getElementById('pressDeck');
+    const number = document.getElementById('pressNo');
+    if (!document.getElementById('pressDate')) {
+      const d = document.createElement('span');
+      d.id = 'pressDate';
+      ticket.querySelector('.press__ticket-top').appendChild(d);
+      d.textContent = new Date().toLocaleDateString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      }).toUpperCase();
+    }
+
+    const stories = [
+      ['Local man still not over her', 'Sources confirm he has no plans to be, and that the photos on his phone are mostly of her.'],
+      ['Experts agree: her laugh should be studied', '“We have never heard anything like it,” says a panel of one very biased researcher.'],
+      ['Area woman accidentally becomes someone’s whole personality', 'He is not seeking help. He has, however, made a website about it.'],
+      ['Weather warning: incoming message from her', 'Expect sudden smiling. Schools may close early. Bring a jacket, just in case.'],
+      ['Man reads old chat for the third time', '“It holds up,” he says. “Every single time.”'],
+      ['Her name ranked number one for the fifth year running', 'The competition was described by organisers as “not really a competition.”'],
+      ['Local photo of her causes unprecedented calm', 'Doctors recommend looking at it twice a day. Side effects include saying “aww” out loud.'],
+      ['Late-night call lasts four hours, both parties call it “quick”', 'Scientists are baffled. The moon is not. The moon has seen this before.'],
+      ['She says “I’m not even that nice”', 'Investigation finds no evidence for this claim. The claim has been sent back for correction.'],
+      ['Man builds entire website instead of saying one sentence', 'The site reportedly says it forty-seven times. He denies none of this.'],
+      ['Distance still losing to her', 'A rematch is scheduled for every single day until it gives up.'],
+      ['“She is the best part,” says local man, again', 'Editor’s note: this is the ninth time this week. It is Tuesday.']
+    ];
+
+    let count = parseInt(store.get('press.count', '0'), 10) || 0;
+    const paint = () => {
+      if (number) number.textContent = String(count).padStart(3, '0');
+    };
+    paint();
+
+    lever.addEventListener('click', () => {
+      count += 1;
+      store.set('press.count', String(count));
+
+      let pick = stories[Math.floor(Math.random() * stories.length)];
+      if (headline && stories.length > 1) {
+        let guard = 0;
+        while (pick[0] === headline.textContent && guard < 8) {
+          pick = stories[Math.floor(Math.random() * stories.length)];
+          guard += 1;
+        }
+      }
+
+      if (headline) headline.textContent = pick[0];
+      if (deck) deck.textContent = pick[1];
+      paint();
+
+      ticket.classList.remove('is-new');
+      void ticket.offsetWidth;
+      ticket.classList.add('is-new');
+
+      lever.classList.add('is-pulled');
+      setTimeout(() => lever.classList.remove('is-pulled'), 520);
+
+      const r = lever.getBoundingClientRect();
+      confetti(26, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    });
   }
 
   /* ---------- scratch card ---------- */
@@ -1183,6 +1379,8 @@
     initGuestbook();
     initScratch();
     initPick();
+    initEdition();
+    initPress();
     initTotals();
     initCounters();
     initHeroTilt();

@@ -5,10 +5,10 @@ Read this first, then open `README.md`.
 
 ## What this is
 
-A clean, editorial personal website for **Aneeba** — photos, songs (local audio, no ads), letters, a
-wishlist, a guestbook, a scratch card and one very important question. Plain HTML, CSS and
-JavaScript. **No framework, no build
-step, no npm install.** Only Node.js is needed to run the local server.
+A clean, editorial personal website for **Aneeba** — photos, songs with their videos (local audio and
+video, no ads), letters, a wishlist, a guestbook, a scratch card and one very important question.
+Plain HTML, CSS and JavaScript. **No framework, no build step, no npm install.** Only Node.js is
+needed to run the local server.
 
 Deliberately **not** a breakup / "come back" site. The tone celebrates her: she is genuinely good,
 and the writing always keeps the promise "no matter what, I will always love you and always stay."
@@ -45,10 +45,10 @@ server is recommended.
 
 | File | Page |
 | --- | --- |
-| `index.html` | Home — hero, live stats, photo strip, full index |
+| `index.html` | Home — hero, live stats, today's edition, photo strip, compliment press, full index |
 | `about.html` | About you — one photo and an original moon poem (compliments removed) |
 | `gallery.html` | Photos, filters, lightbox, slideshow |
-| `music.html` | Ad-free audio player + tracklist (eight songs so far) |
+| `music.html` | Ad-free audio + video player + tracklist (eight songs so far) |
 | `love.html` | "Do you love me?" — every No click grows Yes; after 10 clicks No is gone |
 | `wishlist.html` | 2 things to do, saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
@@ -66,13 +66,15 @@ server is recommended.
   covers the page immediately. It is a **soft front-end lock**, not real security — anyone reading
   the public source can find the word.
 - `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`. Each track keeps
-  its `youtube` id; the player turns that into `assets/audio/<id>.m4a` (or an explicit `audio` path).
+  its `youtube` id; the player turns that into `assets/audio/<id>.m4a`, `assets/video/<id>.mp4` and
+  `assets/video/<id>.jpg` (or explicit `audio` / `video` / `poster` paths).
   (`alphabet` and `story` data may remain but their pages were removed.)
 - `js/chrome.js` — injected shell on every page: loader, aurora canvas, header, menu, cursor, page
   transitions, footer, toast. **No audio player.**
 - `js/pages.js` — page behaviors: reveals, count-up, totals, home strip, hero tilt, gallery +
   lightbox + slideshow, `initLove()` for the yes/no page, wishlist + confetti, notes modal, guestbook,
-  scratch card, and `initMusic()` / `youtubeId()` for the local audio player + tracklist.
+  scratch card, `initEdition()` / `initPress()` for the Home fun bits, and `initMusic()` /
+  `youtubeId()` for the local audio + video player and tracklist.
 - `css/style.css` — base design system, responsive breakpoints (≤900px, ≤620px) and reduced-motion
   support.
 - `css/keepsake.css` — the older soft-editorial skin (loaded after `style.css` on every page). Kept
@@ -86,6 +88,8 @@ server is recommended.
   deleted.
 - `assets/audio/` — the eight songs as `.m4a`, named by YouTube id. Self-hosted so playback has no
   ads and no YouTube chrome. Total ~27 MB.
+- `assets/video/` — one muted `.mp4` and one `.jpg` poster per song, named by the same YouTube id.
+  The video plays inside the record-sleeve screen, in sync with the local audio. Total ~20 MB.
 - `assets/favicon.svg`, `README.md`, `serve.js`, `HANDOFF.md` (this file).
 
 ## Data-driven bits (important if editing)
@@ -95,9 +99,10 @@ server is recommended.
 - `data-count` accepts a token: `photos`, `songs`, `notes`, `wishes` (resolved by `initCounters`);
   `data-total="photos"` prints a total as plain text.
 - Adding a photo = drop file in `assets/photos/` + one object in `data.js`.
-- Adding a song = drop `<youtube-id>.m4a` into `assets/audio/` and add one object with the same
-  `youtube` id to `data.js`. The player loads `assets/audio/<id>.m4a`; clicking a row plays it with
-  play/pause, seek, previous and next. No iframe, no ads.
+- Adding a song = drop `<youtube-id>.m4a` into `assets/audio/`, `<youtube-id>.mp4` and
+  `<youtube-id>.jpg` into `assets/video/`, then add one object with the same `youtube` id to
+  `data.js`. Clicking a row plays the local audio with play/pause, seek, previous and next; the muted
+  video plays alongside it and is nudged back into sync if it drifts. No iframe, no ads.
 - Current playlist (8): **Barbad** — Jubin Nautiyal; **Zeher** — Praagya; **Zulfe** — Saahel,
   Trosk; **Heer** — Ali & Shjr; **Tera Yu Jaana** — badkrazy; **Humsafar** — Sachet & Parampara;
   **Enna Sona** — Arijit Singh; **Saiyaara Reprise (Female)** — Shreya Ghoshal. The audio files are
@@ -117,8 +122,13 @@ server is recommended.
   written as if she is the moon, plus the always-love / always-stay line.
 - The gallery now uses only the five supplied photos (`aneeba-1.jpg` … `aneeba-5.jpg`); every older
   photo file was deleted.
-- Music is self-hosted audio, not YouTube: a sharp record-sleeve player with play/pause, seek,
-  previous/next, a spinning disc while playing, and the tracklist. No ads and no video iframe.
+- Music is self-hosted audio and video, not YouTube: a sharp record-sleeve player with play/pause,
+  seek, previous/next, a spinning disc while playing, a 16:9 video screen and the tracklist with
+  thumbnails. The sound comes from the local `.m4a`; the muted `.mp4` is kept in sync with it. The
+  cover fades away on the first play. No ads and no video iframe.
+- Home also has **Today's edition** (date, weather joke, daily horoscope, lucky number/song and
+  classified ads) and **The compliment press** (a lever prints a random headline with a serial
+  number saved in `localStorage` as `archive.press.count`, plus confetti).
 - The whole site was recoloured to a **white + light-yellow + honey-gold** palette (no pink left):
   `--paper`, `--blush`, `--pink`, `--rose` and the shadows in `style.css` now point at cream/white
   and gold, and every hard-coded pink in `keepsake.css`, `chrome.js` (aurora), `pages.js` (confetti)
@@ -128,13 +138,15 @@ server is recommended.
   photo, corners/shadows are gone, the background is flat paper with hairline columns, the footer and
   marquee are ink-black, and the home gate is sharp too.
 - Animations are editorial now: the masthead wipes open and the portrait is revealed by a
-  clip-path curtain, `[data-reveal]` sections wipe in from the left, the loader letters mask-rise,
-  the page wipe is four hard ink/gold columns, buttons fill with ink from the bottom, index rows
-  invert to ink on hover, cards get a thin gold rule, and a gold stamp turns slowly. `prefers-
-  reduced-motion` disables all of it.
-- Static assets are versioned (`js/data.js?v=11`, `js/pages.js?v=12`, `css/redesign.css?v=4`,
-  `js/lock.js?v=7`) so a Pages deploy
-  shows up immediately.
+  clip-path curtain, below-the-fold `[data-reveal]` blocks wipe in from the left, the loader letters
+  mask-rise, the page wipe is four hard ink/gold columns, buttons fill with ink from the bottom,
+  index rows invert to ink on hover, cards get a thin gold rule, and a gold stamp turns slowly.
+  `prefers-reduced-motion` disables all of it. Reveals use the Web Animations API and are
+  progressive-enhancement only: content is **visible by default**, so an observer error, a blocked
+  script or a background tab can never leave a page blank. This was the cause of the earlier
+  "site looks empty" report.
+- Static assets are versioned (`js/data.js?v=12`, `js/pages.js?v=14`, `css/redesign.css?v=6`,
+  `js/lock.js?v=7`) so a Pages deploy shows up immediately.
 - Only the home page is locked (`js/lock.js?v=7`, word `AnEeBa`). Every other page opens directly
   with no password. The home gate still hides content before paint, re-locks on refresh/back, and
   never persists an unlocked state.

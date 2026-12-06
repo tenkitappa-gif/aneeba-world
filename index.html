@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=10">
 <link rel="stylesheet" href="css/keepsake.css?v=10">
-<link rel="stylesheet" href="css/redesign.css?v=4">
+<link rel="stylesheet" href="css/redesign.css?v=6">
 </head>
 <body data-page="home">
 <div id="chrome"></div>
@@ -101,6 +101,33 @@
       </div>
     </section>
 
+    <section class="section" aria-label="Today's edition">
+      <div class="edition" data-reveal>
+        <div class="edition__mast">
+          <span>Today’s edition</span>
+          <span id="editionDate">—</span>
+          <span>price: one smile</span>
+        </div>
+        <div class="edition__grid">
+          <div class="edition__col">
+            <span class="edition__label">weather</span>
+            <p class="edition__lead">Warm, with a<br><em>chance of you.</em></p>
+            <p class="edition__body">High of 24°, low of 19°. Visibility: excellent. Chance of a late-night call: very high. Carry an umbrella in case I say something soft.</p>
+          </div>
+          <div class="edition__col">
+            <span class="edition__label">your horoscope</span>
+            <p class="edition__body" id="dailyHoroscope">Someone is thinking about you right now. This is not a metaphor. It is a full-time job.</p>
+            <p class="edition__meta">lucky number <b id="dailyNumber">01</b> · lucky song <b id="dailySong">Barbad</b></p>
+          </div>
+          <div class="edition__col">
+            <span class="edition__label">classifieds</span>
+            <p class="edition__ad"><b>WANTED</b> — one person to watch bad films with. Payment: snacks, blanket, my full attention.</p>
+            <p class="edition__ad"><b>FOUND</b> — my favourite conversation. Claim it at any hour. No ID required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="section-head">
         <div>
@@ -167,6 +194,30 @@
       </div>
     </section>
 
+    <section class="section" aria-label="The compliment press">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">the fun bit</p>
+          <h2 class="h2">The <em>compliment press.</em></h2>
+        </div>
+        <p class="section-head__note">One pull, one headline about you. Not a real newspaper. A very real opinion.</p>
+      </div>
+      <div class="press" data-reveal>
+        <div class="press__slot">
+          <article class="press__ticket" id="pressTicket" aria-live="polite">
+            <div class="press__ticket-top"><span>The Aneeba Press</span><span id="pressDate">—</span></div>
+            <h3 class="press__headline" id="pressHeadline">Local man still not over her</h3>
+            <p class="press__deck" id="pressDeck">Sources confirm he has no plans to be, and that the photos on his phone are mostly of her.</p>
+            <div class="press__ticket-foot"><span>Vol. 01 · No. <b id="pressNo">001</b></span><span>free, forever</span></div>
+          </article>
+        </div>
+        <button class="press__lever" id="pressLever" type="button" aria-label="Print a new headline">
+          <span class="press__lever-text">pull for a headline</span>
+          <span class="press__lever-arm" aria-hidden="true"><i></i></span>
+        </button>
+      </div>
+    </section>
+
     <section class="section">
       <div class="quote" data-reveal>
         <p class="quote__text">“If I had to keep one thing from this year, it would be the <em>normal afternoons</em> that somehow felt like everything.”</p>
@@ -183,7 +234,7 @@
   </div>
 </main>
 
-<script src="js/data.js?v=11"></script>
-<script src="js/pages.js?v=12"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/pages.js?v=14"></script>
 </body>
 </html>
