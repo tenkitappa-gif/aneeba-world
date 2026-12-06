@@ -427,101 +427,54 @@
       </article>`).join('');
   }
 
-  /* ---------- wishlist ---------- */
+  /* ---------- one plan (not a wishlist) ---------- */
 
   function initWishlist() {
-    const list = document.getElementById('wishList');
-    if (!list) return;
+    const card = document.getElementById('onePlan');
+    if (!card) return;
 
-    const wishes = A.wishes || [];
-    let done = parseJSON(store.get('wishes', '[]'), []);
-    if (!Array.isArray(done)) done = [];
-    done = done.filter(n => Number.isInteger(n) && n >= 0 && n < wishes.length);
+    const plan = (A.wishes || [])[0];
+    if (!plan) { card.hidden = true; return; }
 
-    const ring = document.getElementById('wishRing');
-    const ringNum = document.getElementById('wishPercent');
-    const ringSub = document.getElementById('wishSub');
-    const totalEl = document.getElementById('wishTotal');
+    const title = document.getElementById('planTitle');
+    const note = document.getElementById('planNote');
+    const toggle = document.getElementById('planToggle');
+    const status = document.getElementById('planStatus');
 
-    const circle = ring ? ring.querySelector('.ring__fg') : null;
-    let circumference = 0;
-    if (circle) {
-      const r = parseFloat(circle.getAttribute('r')) || 64;
-      circumference = 2 * Math.PI * r;
-      circle.style.strokeDasharray = circumference.toFixed(2);
-    }
+    if (title) title.textContent = plan.title;
+    if (note) note.textContent = plan.note;
 
-    function paintRing() {
-      const ratio = wishes.length ? done.length / wishes.length : 0;
-      if (circle) circle.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(2);
-      if (ringNum) ringNum.innerHTML = Math.round(ratio * 100) + '<small>%</small>';
-      if (ringSub) {
-        ringSub.textContent = done.length === wishes.length && wishes.length
-          ? 'all of them. now the hard part.'
-          : done.length + ' of ' + wishes.length + ' tomorrows planned';
+    let saved = store.get('plan', '') === '1';
+
+    function paint() {
+      card.classList.toggle('is-saved', saved);
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(saved));
+        toggle.textContent = saved ? 'Saved for us · tap to undo' : 'Save this one for us';
       }
-      if (totalEl) totalEl.textContent = String(wishes.length).padStart(2, '0');
-    }
-
-    list.innerHTML = wishes.map((w, i) => `
-      <div class="wish${done.indexOf(i) > -1 ? ' is-done' : ''}" data-wish="${i}" role="button" tabindex="0"
-        aria-pressed="${done.indexOf(i) > -1}" aria-label="${w.title}">
-        <span class="wish__check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-        <span class="wish__text">
-          <b>${w.title}</b>
-          <span>${w.note}</span>
-        </span>
-        <span class="wish__tag"><span class="wish__done-note">done</span><span class="wish__tag-note">${w.tag}</span></span>
-      </div>`).join('');
-
-    paintRing();
-
-    function toggle(i, el, ev) {
-      const pos = done.indexOf(i);
-      if (pos > -1) done.splice(pos, 1);
-      else {
-        done.push(i);
-        const r = el.getBoundingClientRect();
-        confetti(24, { x: r.left + 30, y: r.top + r.height / 2 });
-      }
-      el.classList.toggle('is-done', pos === -1);
-      el.setAttribute('aria-pressed', String(pos === -1));
-      store.set('wishes', JSON.stringify(done));
-      paintRing();
-      if (done.length === wishes.length && wishes.length) {
-        const rect = ring ? ring.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
-        confetti(60, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-        toast('every tomorrow, ticked');
+      if (status) {
+        status.textContent = saved
+          ? 'saved · this one is ours now, no expiry date'
+          : 'not saved yet · it is right here whenever you are ready';
       }
     }
 
-    list.addEventListener('click', e => {
-      const el = e.target.closest('[data-wish]');
-      if (!el) return;
-      toggle(parseInt(el.getAttribute('data-wish'), 10), el, e);
-    });
-
-    list.addEventListener('keydown', e => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const el = e.target.closest('[data-wish]');
-      if (!el) return;
-      e.preventDefault();
-      toggle(parseInt(el.getAttribute('data-wish'), 10), el, e);
-    });
-
-    const reset = document.querySelector('[data-wishes-reset]');
-    if (reset) {
-      reset.addEventListener('click', () => {
-        done = [];
-        store.set('wishes', '[]');
-        $$('.wish', list).forEach(w => {
-          w.classList.remove('is-done');
-          w.setAttribute('aria-pressed', 'false');
-        });
-        paintRing();
-        toast('list cleared');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        saved = !saved;
+        store.set('plan', saved ? '1' : '0');
+        paint();
+        if (saved) {
+          const r = toggle.getBoundingClientRect();
+          confetti(46, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+          toast('saved for us');
+        } else {
+          toast('unsaved. it is still here.');
+        }
       });
     }
+
+    paint();
   }
 
   /* ---------- notes ---------- */
@@ -722,6 +675,8 @@
     const coverArtist = document.getElementById('playerCoverArtist');
     const watch = document.getElementById('watchVideo');
     const video = document.getElementById('songVideo');
+    const poster = document.getElementById('songPoster');
+    const screenTag = document.getElementById('screenTag');
     const screen = document.querySelector('.record__screen');
 
     if (count) count.textContent = String(tracks.length).padStart(2, '0');
@@ -734,7 +689,7 @@
     tracks.forEach(t => {
       t._id = youtubeId(t.youtube || t.src);
       t._src = t.audio || (t._id ? 'assets/audio/' + t._id + '.m4a' : '');
-      t._video = t.video || (t._id ? 'assets/video/' + t._id + '.mp4' : '');
+      t._video = t.video || '';
       t._poster = t.poster || (t._id ? 'assets/video/' + t._id + '.jpg' : '');
     });
 
@@ -748,10 +703,10 @@
     }
 
     function startVideo() {
-      if (!video) return;
-      const t = tracks[index];
-      if (!t || !t._video) return;
+      // The cover lifts on every song; only Barbad also shows a moving picture.
       if (player) player.classList.add('is-started');
+      const t = tracks[index];
+      if (!video || !t || !t._video) return;
       if (video.readyState >= 1 && Math.abs(video.currentTime - audio.currentTime) > .45) {
         video.currentTime = audio.currentTime;
       }
@@ -819,8 +774,8 @@
       if (watch && t._id) watch.href = 'https://www.youtube.com/watch?v=' + t._id;
       if (video) {
         video.pause();
-        video.style.display = '';
         if (t._video) {
+          video.style.display = '';
           if (video.getAttribute('src') !== t._video) {
             video.src = t._video;
             video.load();
@@ -828,9 +783,22 @@
         } else {
           video.removeAttribute('src');
           video.load();
+          video.style.display = 'none';
         }
         if (t._poster) video.setAttribute('poster', t._poster);
         else video.removeAttribute('poster');
+      }
+      if (poster) {
+        if (!t._video && t._poster) {
+          poster.src = t._poster;
+          poster.hidden = false;
+        } else {
+          poster.hidden = true;
+          poster.removeAttribute('src');
+        }
+      }
+      if (screenTag) {
+        screenTag.textContent = t._video ? 'the video plays with the song' : 'playing from here, no ads';
       }
       if (player) player.classList.remove('is-started');
       if (cur) cur.textContent = '0:00';
@@ -916,7 +884,14 @@
     }
 
     if (video) {
-      video.addEventListener('error', () => { video.style.display = 'none'; });
+      video.addEventListener('error', () => {
+        video.style.display = 'none';
+        const t = tracks[index];
+        if (poster && t && t._poster) {
+          poster.src = t._poster;
+          poster.hidden = false;
+        }
+      });
       video.addEventListener('playing', () => {
         if (player) player.classList.add('is-started');
       });
@@ -1195,15 +1170,14 @@
     if (!grid) return;
 
     const status = document.getElementById('pickStatus');
-    const wishes = (A.wishes || []).slice(0, 2);
+    const wishes = (A.wishes || []).slice(0, 1);
     if (!wishes.length) {
       const box = document.getElementById('pickOne');
       if (box) box.hidden = true;
       return;
     }
 
-    let picked = parseInt(store.get('pick', '-1'), 10);
-    if (!Number.isInteger(picked) || picked < 0 || picked >= wishes.length) picked = -1;
+    let picked = store.get('plan', '') === '1' ? 0 : -1;
 
     grid.innerHTML = wishes.map((w, i) => `
       <button class="pick-option" type="button" data-pick="${i}" aria-pressed="false">
@@ -1223,22 +1197,25 @@
       if (!status) return;
       status.classList.toggle('is-on', picked !== -1);
       status.textContent = picked === -1
-        ? 'nothing picked yet · choose one'
+        ? 'not picked yet · tap when you are in'
         : 'picked: ' + wishes[picked].title + ' · saved for later';
     }
 
     buttons.forEach((b, i) => {
       b.addEventListener('click', () => {
         if (picked === i) {
-          toast('already picked. still a good choice.');
+          picked = -1;
+          store.set('plan', '0');
+          paint();
+          toast('unsaved. it is still here.');
           return;
         }
         picked = i;
-        store.set('pick', String(i));
+        store.set('plan', '1');
         paint();
         const r = b.getBoundingClientRect();
-        confetti(18, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
-        toast('picked. good choice.');
+        confetti(24, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+        toast('picked. it is ours.');
       });
     });
 

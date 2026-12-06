@@ -3,58 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our tomorrows — Aneeba</title>
-<meta name="description" content="Two small things I want to do with you, ticked off slowly in this browser.">
+<title>One plan — Aneeba</title>
+<meta name="description" content="One thing I want to do with you. Not a list, just this one plan.">
 <meta name="theme-color" content="#fffdf4">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=10">
 <link rel="stylesheet" href="css/keepsake.css?v=10">
-<link rel="stylesheet" href="css/redesign.css?v=7">
+<link rel="stylesheet" href="css/redesign.css?v=8">
 </head>
 <body data-page="wishlist">
 <div id="chrome"></div>
-<script src="js/chrome.js?v=11"></script>
+<script src="js/chrome.js?v=12"></script>
 
 <main id="main" class="page">
   <div class="shell">
     <header class="page-head">
       <div>
-        <p class="eyebrow">05 — our tomorrows</p>
-        <h1 class="display">Things I want<br><em>to do with you.</em></h1>
+        <p class="eyebrow">05 — one plan</p>
+        <h1 class="display">One thing<br><em>to do with you.</em></h1>
       </div>
       <div class="page-head__aside">
-        <p><strong>items</strong> two, kept small<br><strong>saved</strong> in this browser<br><strong>rule</strong> no pressure, just ideas<br><strong>reward</strong> confetti, obviously</p>
+        <p><strong>the plan</strong> just one<br><strong>saved</strong> in this browser<br><strong>rule</strong> no pressure, ever<br><strong>reward</strong> confetti, obviously</p>
       </div>
     </header>
 
     <section class="section">
-      <div class="wish-layout">
-        <div>
-          <div class="section-head" style="margin-bottom:18px">
-            <div>
-              <p class="eyebrow">the list</p>
-              <h2 class="h2">Things worth <em>doing.</em></h2>
-            </div>
-          </div>
-          <div class="wish-list" id="wishList"></div>
+      <div class="one-plan" id="onePlan" data-reveal>
+        <div class="one-plan__top">
+          <span class="one-plan__label">the plan</span>
+          <span class="one-plan__num">01</span>
         </div>
-
-        <aside class="wish-card" data-reveal>
-          <div class="ring" id="wishRing">
-            <svg viewBox="0 0 150 150" aria-hidden="true">
-              <circle class="ring__bg" cx="75" cy="75" r="64"></circle>
-              <circle class="ring__fg" cx="75" cy="75" r="64"></circle>
-            </svg>
-            <div class="ring__num" id="wishPercent">0<small>%</small></div>
-          </div>
-          <p id="wishSub">0 of 2 done</p>
-          <span class="mono" id="wishTotal">02</span>
-          <p class="mono" style="margin-top:16px">ticked things stay ticked on this device</p>
-          <button class="btn" type="button" data-wishes-reset style="margin-top:18px">Start over</button>
-        </aside>
+        <h2 class="one-plan__title" id="planTitle">One evening, no time limit</h2>
+        <p class="one-plan__note" id="planNote">You pick the movie, I get the next one, then we stay on the call until one of us falls asleep mid-sentence.</p>
+        <div class="one-plan__actions">
+          <button class="btn btn--sage one-plan__toggle" type="button" id="planToggle" aria-pressed="false">Save this one for us</button>
+        </div>
+        <p class="one-plan__status" id="planStatus" role="status" aria-live="polite">not saved yet · it is right here whenever you are ready</p>
       </div>
     </section>
 
@@ -66,9 +53,9 @@
         </div>
       </div>
       <div class="grid grid--3">
-        <article class="card" data-reveal><span class="card__num">01 — tick</span><p class="card__text">Tap a wish when it happens, or when you decide it will. The ring fills up and confetti happens. That is the whole system.</p></article>
-        <article class="card" data-reveal data-delay=".05s"><span class="card__num">02 — keep</span><p class="card__text">Your ticks are saved in this browser only. They will still be here tomorrow. And the day after. And the one after that.</p></article>
-        <article class="card" data-reveal data-delay=".1s"><span class="card__num">03 — add</span><p class="card__text">The list lives in <span class="serif-i">js/data.js</span>. Add a wish, change a note, make it yours. No build step, no fuss.</p></article>
+        <article class="card" data-reveal><span class="card__num">01 — one</span><p class="card__text">Not a wishlist, not a checklist. Just one plan, kept small enough to actually happen.</p></article>
+        <article class="card" data-reveal data-delay=".05s"><span class="card__num">02 — save</span><p class="card__text">Tap the button and it is saved in this browser only. It will still be here tomorrow, and the day after.</p></article>
+        <article class="card" data-reveal data-delay=".1s"><span class="card__num">03 — change</span><p class="card__text">The plan lives in <span class="serif-i">js/data.js</span>. One line, one evening. Make it ours.</p></article>
       </div>
       <div class="btn-row">
         <a class="btn btn--sage" href="surprise.html">One more thing <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -78,7 +65,7 @@
   </div>
 </main>
 
-<script src="js/data.js?v=12"></script>
-<script src="js/pages.js?v=14"></script>
+<script src="js/data.js?v=13"></script>
+<script src="js/pages.js?v=15"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@ Read this first, then open `README.md`.
 
 ## What this is
 
-A clean, editorial personal website for **Aneeba** — photos, songs with their videos (local audio and
-video, no ads), letters, a wishlist, a guestbook, a scratch card and one very important question.
+A clean, editorial personal website for **Aneeba** — photos, songs (local audio, no ads; video only
+for Barbad), letters, one plan, a guestbook, a scratch card and one very important question.
 Plain HTML, CSS and JavaScript. **No framework, no build step, no npm install.** Only Node.js is
 needed to run the local server.
 
@@ -48,9 +48,9 @@ server is recommended.
 | `index.html` | Home — hero, live stats, today's edition, photo strip, compliment press, full index |
 | `about.html` | About you — one photo and an original moon poem (compliments removed) |
 | `gallery.html` | Photos, filters, lightbox, slideshow |
-| `music.html` | Ad-free audio + video player + tracklist (eight songs so far) |
+| `music.html` | Ad-free audio player + tracklist (eight songs; video only for Barbad) |
 | `love.html` | "Do you love me?" — every No click grows Yes; after 10 clicks No is gone |
-| `wishlist.html` | 2 things to do, saved in localStorage |
+| `wishlist.html` | One plan (not a list), saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
 | `surprise.html` | Scratch card |
 | `404.html` | Fallback |
@@ -66,15 +66,16 @@ server is recommended.
   covers the page immediately. It is a **soft front-end lock**, not real security — anyone reading
   the public source can find the word.
 - `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`. Each track keeps
-  its `youtube` id; the player turns that into `assets/audio/<id>.m4a`, `assets/video/<id>.mp4` and
-  `assets/video/<id>.jpg` (or explicit `audio` / `video` / `poster` paths).
+  its `youtube` id; the player turns that into `assets/audio/<id>.m4a` and `assets/video/<id>.jpg`
+  (or explicit `audio` / `poster` paths). A video is opt-in: only Barbad has
+  `video: 'assets/video/<id>.mp4'`, and only that track shows moving pictures; the rest show a still.
   (`alphabet` and `story` data may remain but their pages were removed.)
 - `js/chrome.js` — injected shell on every page: loader, aurora canvas, header, menu, cursor, page
   transitions, footer, toast. **No audio player.**
 - `js/pages.js` — page behaviors: reveals, count-up, totals, home strip, hero tilt, gallery +
-  lightbox + slideshow, `initLove()` for the yes/no page, wishlist + confetti, notes modal, guestbook,
-  scratch card, `initEdition()` / `initPress()` for the Home fun bits, and `initMusic()` /
-  `youtubeId()` for the local audio + video player and tracklist.
+  lightbox + slideshow, `initLove()` for the yes/no page, the one plan (`initWishlist`) + confetti,
+  notes modal, guestbook, scratch card, `initEdition()` / `initPress()` for the Home fun bits, and
+  `initMusic()` / `youtubeId()` for the local audio player and tracklist.
 - `css/style.css` — base design system, responsive breakpoints (≤900px, ≤620px) and reduced-motion
   support.
 - `css/keepsake.css` — the older soft-editorial skin (loaded after `style.css` on every page). Kept
@@ -88,8 +89,9 @@ server is recommended.
   deleted.
 - `assets/audio/` — the eight songs as `.m4a`, named by YouTube id. Self-hosted so playback has no
   ads and no YouTube chrome. Total ~27 MB.
-- `assets/video/` — one muted `.mp4` and one `.jpg` poster per song, named by the same YouTube id.
-  The video plays inside the record-sleeve screen, in sync with the local audio. Total ~20 MB.
+- `assets/video/` — one `.jpg` poster per song named by the same YouTube id, plus **one** muted
+  `.mp4` (Barbad) that plays inside the record-sleeve screen in sync with the audio. Every other
+  song shows its poster still. Total ~4.3 MB.
 - `assets/favicon.svg`, `README.md`, `serve.js`, `HANDOFF.md` (this file).
 
 ## Data-driven bits (important if editing)
@@ -99,10 +101,11 @@ server is recommended.
 - `data-count` accepts a token: `photos`, `songs`, `notes`, `wishes` (resolved by `initCounters`);
   `data-total="photos"` prints a total as plain text.
 - Adding a photo = drop file in `assets/photos/` + one object in `data.js`.
-- Adding a song = drop `<youtube-id>.m4a` into `assets/audio/`, `<youtube-id>.mp4` and
-  `<youtube-id>.jpg` into `assets/video/`, then add one object with the same `youtube` id to
-  `data.js`. Clicking a row plays the local audio with play/pause, seek, previous and next; the muted
-  video plays alongside it and is nudged back into sync if it drifts. No iframe, no ads.
+- Adding a song = drop `<youtube-id>.m4a` into `assets/audio/` and `<youtube-id>.jpg` into
+  `assets/video/`, then add one object with the same `youtube` id to `data.js`. Clicking a row plays
+  the local audio with play/pause, seek, previous and next. Add `video: 'assets/video/<id>.mp4'`
+  only if that song should also show a muted video; it is nudged back into sync if it drifts. No
+  iframe, no ads.
 - Current playlist (8): **Barbad** — Jubin Nautiyal; **Zeher** — Praagya; **Zulfe** — Saahel,
   Trosk; **Heer** — Ali & Shjr; **Tera Yu Jaana** — badkrazy; **Humsafar** — Sachet & Parampara;
   **Enna Sona** — Arijit Singh; **Saiyaara Reprise (Female)** — Shreya Ghoshal. The audio files are
@@ -122,10 +125,11 @@ server is recommended.
   written as if she is the moon, plus the always-love / always-stay line.
 - The gallery now uses only the five supplied photos (`aneeba-1.jpg` … `aneeba-5.jpg`); every older
   photo file was deleted.
-- Music is self-hosted audio and video, not YouTube: a sharp record-sleeve player with play/pause,
-  seek, previous/next, a spinning disc while playing, a 16:9 video screen and the tracklist with
-  thumbnails. The sound comes from the local `.m4a`; the muted `.mp4` is kept in sync with it. The
-  cover fades away on the first play. No ads and no video iframe.
+- Music is self-hosted audio, not YouTube: a sharp record-sleeve player with play/pause, seek,
+  previous/next, a spinning disc while playing, a 16:9 screen and the tracklist with thumbnails. The
+  sound comes from the local `.m4a`. Video is opt-in and only **Barbad** has it: that track plays its
+  muted `.mp4` in sync with the audio, while every other track shows a still poster. The cover fades
+  away on the first play. No ads and no video iframe.
 - Home also has **Today's edition** (date, weather joke, daily horoscope, lucky number/song and
   classified ads) and **The compliment press** (a lever prints a random headline with a serial
   number saved in `localStorage` as `archive.press.count`, plus confetti).
@@ -145,23 +149,25 @@ server is recommended.
   progressive-enhancement only: content is **visible by default**, so an observer error, a blocked
   script or a background tab can never leave a page blank. This was the cause of the earlier
   "site looks empty" report.
-- Static assets are versioned (`js/data.js?v=12`, `js/pages.js?v=14`, `css/redesign.css?v=6`,
-  `js/lock.js?v=7`) so a Pages deploy shows up immediately.
+- Static assets are versioned (`js/data.js?v=13`, `js/pages.js?v=15`, `js/chrome.js?v=12`,
+  `css/redesign.css?v=8`, `js/lock.js?v=7`) so a Pages deploy shows up immediately.
 - Only the home page is locked (`js/lock.js?v=7`, word `AnEeBa`). Every other page opens directly
   with no password. The home gate still hides content before paint, re-locks on refresh/back, and
   never persists an unlocked state.
-- The wishlist now holds two long-distance ideas only. `surprise.html` adds a "pick one" block under
-  the scratch card built from those same two wishes; the choice is saved in the browser
-  (`archive.pick`). The scratch card was restyled white + yellow with a light sweep and a soft
-  dissolve/rise reveal.
-- Wishlist, guestbook, gallery lightbox, letters and scratch card JS are unchanged and still driven
-  by `js/data.js`.
+- The wishlist is now **one plan, not a list**: a single featured card rendered from `A.wishes[0]`,
+  with one save/undo button, confetti and a saved state (`archive.plan`). The old list, ring and
+  checklist UI were removed. `surprise.html` shows the same single plan under the scratch card and
+  shares the `archive.plan` key, so saving in one place updates the other.
+- The logo is a circular ink-and-gold monogram: the header mark is a gold-ringed ink circle with a
+  small gold dot, and `assets/favicon.svg` matches it.
+- Guestbook, gallery lightbox, letters and scratch card JS are unchanged, still driven by
+  `js/data.js`.
 - Local check URL: `http://127.0.0.1:8093` (start with `node serve.js 8093`). On Windows prefer
   `127.0.0.1` over `localhost`.
 
 ## Notes
 
-- Nothing is sent to a server. Wishlist ticks and guestbook notes live in the browser's
+- Nothing is sent to a server. The saved plan and guestbook notes live in the browser's
   `localStorage` (`archive.*` keys). Clearing site data clears them.
 - Fonts load from Google Fonts; offline it falls back to Georgia / system sans / monospace.
 - Working copies may contain test localStorage data in a dev browser — clear site data to reset.

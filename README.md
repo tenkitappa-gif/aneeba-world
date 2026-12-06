@@ -1,6 +1,6 @@
 # Aneeba — made for you
 
-A clean, editorial personal website for Aneeba. Photos, songs and their videos, letters, a wishlist,
+A clean, editorial personal website for Aneeba. Photos, songs (with one video), letters, one plan,
 a guestbook, a scratch card and one very important question — all in one place.
 
 The look is **THE ANEEBA PRESS**, a printed-magazine style: white paper, gold ink, hairline rules,
@@ -54,9 +54,9 @@ browsers fetch the new file.
 | `index.html` | Home — hero, live numbers, today's edition, photo strip, press machine, full index |
 | `about.html` | Aneeba in short — one photo and an original poem about the moon |
 | `gallery.html` | All photos, filters, lightbox and slideshow |
-| `music.html` | The ad-free audio + video player + tracklist (eight songs so far) |
+| `music.html` | The ad-free audio player + tracklist (eight songs; video only for Barbad) |
 | `love.html` | "Do you love me?" — the no button shrinks away completely |
-| `wishlist.html` | Two things to do, saved in the browser |
+| `wishlist.html` | One plan (not a list), saved in the browser |
 | `notes.html` | Letters to open when… plus the guestbook |
 | `surprise.html` | Scratch card |
 | `404.html` | Fallback page |
@@ -73,18 +73,17 @@ browsers fetch the new file.
 The gallery, filters, counters and home strip all update automatically (the strip shows the first
 five photos). Tags become filter buttons.
 
-## Add a song (local audio + video, no ads)
+## Add a song (local audio, no ads)
 
-Songs and their videos live inside the site, so there are no YouTube ads, no ad overlay and nothing
-to load from YouTube. Each track has three files named after its YouTube id:
+Songs live inside the site, so there are no YouTube ads, no ad overlay and nothing to load from
+YouTube. Every track needs two files named after its YouTube id:
 
 ```
 assets/audio/<youtube-id>.m4a   the sound (the main audio)
-assets/video/<youtube-id>.mp4   the muted video, played in sync with the sound
-assets/video/<youtube-id>.jpg   the poster shown before play
+assets/video/<youtube-id>.jpg   the still poster shown while it plays
 ```
 
-1. Put those three files in `assets/audio/` and `assets/video/`.
+1. Put those two files in `assets/audio/` and `assets/video/`.
 2. Add one object to the `tracks` array in `js/data.js`:
 
 ```js
@@ -97,12 +96,12 @@ assets/video/<youtube-id>.jpg   the poster shown before play
 }
 ```
 
-The player builds all three paths from `youtube` automatically. You can also set
-`audio: 'assets/audio/my-file.m4a'`, `video: 'assets/video/my-file.mp4'` and
-`poster: 'assets/video/my-file.jpg'` to point at different files. The first song loads when the page
-opens; clicking any row plays that song with play/pause, seek and next/previous controls. The video
-plays muted and stays in sync with the sound, so the audio is always the clean local track. Add as
-many as you like — the tracklist, thumbnails and count update on their own.
+The player builds both paths from `youtube` automatically. A video is **optional and off by
+default**: add `video: 'assets/video/<youtube-id>.mp4'` to a track to show it playing muted and in
+sync with the sound. Only **Barbad** has a video right now; every other song shows its poster still.
+You can also set `audio:` or `poster:` to point at different files. The first song loads when the
+page opens; clicking any row plays that song with play/pause, seek and next/previous controls. Add as
+many songs as you like — the tracklist, thumbnails and count update on their own.
 
 ## The fun bits
 
@@ -118,7 +117,7 @@ Home has two extra interactive pieces:
 All copy lives in `js/data.js`:
 
 - `notes` — the letters (opened on the Letters page)
-- `wishes` — the tomorrow list
+- `wishes` — the single plan (the first item is the one shown)
 
 Page-specific static copy lives directly in each `.html` file.
 
@@ -126,9 +125,9 @@ Page-specific static copy lives directly in each `.html` file.
 
 - `js/chrome.js` injects the shared shell on every page: loader, live aurora background, header,
   menu, custom cursor, page transitions, footer and toasts.
-- `js/pages.js` renders the gallery, the yes/no question (`initLove`), wishlist, letters, guestbook,
-  scratch card, today's edition (`initEdition`), the compliment press (`initPress`) and the local
-  audio + video player (`initMusic`). Scroll reveals are progressive: all content is visible by
+- `js/pages.js` renders the gallery, the yes/no question (`initLove`), the one plan (`initWishlist`),
+  letters, guestbook, scratch card, today's edition (`initEdition`), the compliment press (`initPress`)
+  and the local audio player (`initMusic`). Scroll reveals are progressive: all content is visible by
   default and only below-the-fold blocks get a wipe-in animation, so nothing can stay hidden.
 - `js/lock.js` is the per-page password gate.
 - `css/style.css` holds the base layout and old design tokens.
@@ -139,7 +138,7 @@ Page-specific static copy lives directly in each `.html` file.
 
 ## Notes on storage
 
-The wishlist ticks and guestbook notes are stored in this browser only (`localStorage`). Nothing is
+The saved plan and guestbook notes are stored in this browser only (`localStorage`). Nothing is
 sent to a server. Clearing site data clears them.
 
 ## Fonts

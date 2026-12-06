@@ -13,7 +13,7 @@
     { file: 'gallery.html',  label: 'Photos',     note: 'the ones I love',      num: '02' },
     { file: 'music.html',    label: 'Music',      note: 'songs',                num: '03' },
     { file: 'love.html',     label: 'One question', note: 'do you love me?',    num: '04' },
-    { file: 'wishlist.html', label: 'Wishes',     note: 'things we will do',    num: '05' },
+    { file: 'wishlist.html', label: 'One plan',   note: 'just this one',        num: '05' },
     { file: 'notes.html',    label: 'Letters',    note: 'open when…',           num: '06' },
     { file: 'surprise.html', label: 'Surprise',   note: 'one more thing',       num: '07' }
   ];

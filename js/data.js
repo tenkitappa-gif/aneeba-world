@@ -2,17 +2,18 @@
 
 window.ARCHIVE = {
 
-  /* Music: each song has three local files named after its YouTube id:
-     assets/audio/<id>.m4a (sound), assets/video/<id>.mp4 (muted video) and
-     assets/video/<id>.jpg (poster). They play together with no ads and no
-     YouTube player. Add a new song by dropping those files in and putting the
-     same id in `youtube` below. */
+  /* Music: each song has a local audio file and a poster named after its
+     YouTube id: assets/audio/<id>.m4a and assets/video/<id>.jpg. A local muted
+     video is optional — add `video: 'assets/video/<id>.mp4'` to a track to show
+     it playing with the song. No ads and no YouTube player. Add a new song by
+     dropping the files in and putting the same id in `youtube` below. */
   tracks: [
     {
       title: 'Barbad',
       artist: 'Jubin Nautiyal',
       album: 'Saiyaara',
       youtube: '0v5eHPfy5Lk',
+      video: 'assets/video/0v5eHPfy5Lk.mp4',
       note: 'This one is ours now. Headphones on, lights low.'
     },
     {
@@ -154,8 +155,11 @@ window.ARCHIVE = {
   ],
 
   wishes: [
-    { title: 'Pick the next movie',       note: 'you choose tonight, I get the next one', tag: 'small' },
-    { title: 'A call with no time limit', note: 'until one of us falls asleep mid-sentence', tag: 'small' }
+    {
+      title: 'One evening, no time limit',
+      note: 'You pick the movie, I get the next one, then we stay on the call until one of us falls asleep mid-sentence.',
+      tag: 'ours'
+    }
   ],
 
   alphabet: [
