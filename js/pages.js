@@ -671,7 +671,7 @@
     });
   }
 
-  /* ---------- music (YouTube) ---------- */
+  /* ---------- music (local audio, no ads) ---------- */
 
   function youtubeId(value) {
     const str = String(value || '').trim();
@@ -682,15 +682,26 @@
   }
 
   function initMusic() {
-    const frame = document.getElementById('ytFrame');
+    const audio = document.getElementById('audioPlayer');
     const list = document.getElementById('musicList');
-    if (!frame || !list) return;
+    if (!audio || !list) return;
 
     const tracks = A.tracks || [];
     const title = document.getElementById('musicTitle');
     const artist = document.getElementById('musicArtist');
     const note = document.getElementById('musicNote');
     const count = document.getElementById('musicCount');
+    const player = document.querySelector('.player');
+    const toggle = document.getElementById('audioToggle');
+    const prev = document.getElementById('audioPrev');
+    const next = document.getElementById('audioNext');
+    const seek = document.getElementById('audioSeek');
+    const cur = document.getElementById('audioCur');
+    const dur = document.getElementById('audioDur');
+    const initial = document.getElementById('playerInitial');
+    const coverTitle = document.getElementById('playerCoverTitle');
+    const coverArtist = document.getElementById('playerCoverArtist');
+    const watch = document.getElementById('watchVideo');
 
     if (count) count.textContent = String(tracks.length).padStart(2, '0');
 
@@ -699,44 +710,136 @@
       return;
     }
 
-    tracks.forEach(t => { t._id = youtubeId(t.youtube || t.src); });
+    tracks.forEach(t => {
+      t._id = youtubeId(t.youtube || t.src);
+      t._src = t.audio || (t._id ? 'assets/audio/' + t._id + '.m4a' : '');
+    });
 
-    function play(i, autoplay) {
-      const t = tracks[i];
-      if (!t) return;
-      if (t._id) {
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + t._id +
-          '?rel=0&modestbranding=1' + (autoplay ? '&autoplay=1' : '');
+    let index = 0;
+
+    const fmt = seconds => {
+      if (!isFinite(seconds) || seconds < 0) return '0:00';
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return m + ':' + String(s).padStart(2, '0');
+    };
+
+    function paintTime() {
+      const total = audio.duration || 0;
+      const pct = total ? (audio.currentTime / total) * 100 : 0;
+      if (seek) {
+        seek.value = String(Math.round(pct * 10));
+        seek.style.setProperty('--progress', pct.toFixed(2) + '%');
+      }
+      if (cur) cur.textContent = fmt(audio.currentTime);
+      if (dur) dur.textContent = fmt(total);
+    }
+
+    function setPlaying(on) {
+      if (player) player.classList.toggle('is-playing', on);
+      if (toggle) {
+        toggle.setAttribute('aria-label', on ? 'Pause' : 'Play');
+        toggle.setAttribute('aria-pressed', String(on));
+      }
+    }
+
+    function paintRows() {
+      $$('.music-row', list).forEach((row, i) => {
+        const active = i === index;
+        row.classList.toggle('is-active', active);
+        row.setAttribute('aria-pressed', String(active));
+        const action = row.querySelector('.music-row__action');
+        if (action) action.textContent = active && !audio.paused ? 'playing' : (active ? 'paused' : 'play');
+      });
+    }
+
+    function load(i, autoplay) {
+      index = (i + tracks.length) % tracks.length;
+      const t = tracks[index];
+      if (t._src) {
+        audio.src = t._src;
+        audio.load();
       } else {
-        frame.removeAttribute('src');
+        audio.removeAttribute('src');
       }
       if (title) title.textContent = t.title;
       if (artist) artist.textContent = t.artist || 'Aneeba';
       if (note) note.textContent = t.note || 'A song that feels like us.';
-      $$('.music-row', list).forEach((row, idx) => {
-        row.classList.toggle('is-active', idx === i);
-        row.setAttribute('aria-pressed', String(idx === i));
-      });
+      if (initial) initial.textContent = String(t.title || 'A').trim().charAt(0).toUpperCase();
+      if (coverTitle) coverTitle.textContent = t.title;
+      if (coverArtist) coverArtist.textContent = t.artist || '';
+      if (watch && t._id) watch.href = 'https://www.youtube.com/watch?v=' + t._id;
+      if (cur) cur.textContent = '0:00';
+      if (dur) dur.textContent = '0:00';
+      if (seek) {
+        seek.value = '0';
+        seek.style.setProperty('--progress', '0%');
+      }
+      paintRows();
+      if (autoplay && t._src) {
+        const p = audio.play();
+        if (p && p.catch) p.catch(() => setPlaying(false));
+      } else {
+        setPlaying(false);
+      }
     }
 
-    list.innerHTML = tracks.map((t, i) => {
-      const id = t._id;
-      const thumb = id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
-      return `
-        <button class="music-row${i === 0 ? ' is-active' : ''}" type="button" data-song="${i}" aria-pressed="${i === 0}">
-          <span class="music-row__thumb">${thumb ? `<img src="${thumb}" alt="" loading="lazy" decoding="async">` : '<span class="music-row__note">♪</span>'}</span>
-          <span class="music-row__text"><b>${t.title}</b><span>${t.artist || ''}${t.album ? ' · ' + t.album : ''}</span></span>
-          <span class="music-row__action"><svg aria-hidden="true"><use href="#i-play"/></svg> play</span>
-        </button>`;
-    }).join('');
+    list.innerHTML = tracks.map((t, i) => `
+      <button class="music-row${i === 0 ? ' is-active' : ''}" type="button" data-song="${i}" aria-pressed="${i === 0}">
+        <span class="music-row__thumb"><span class="music-row__note">${String(i + 1).padStart(2, '0')}</span></span>
+        <span class="music-row__text"><b>${t.title}</b><span>${t.artist || ''}${t.album ? ' · ' + t.album : ''}</span></span>
+        <span class="music-row__action">${i === 0 ? 'paused' : 'play'}</span>
+      </button>`).join('');
 
     list.addEventListener('click', e => {
       const row = e.target.closest('[data-song]');
       if (!row) return;
-      play(parseInt(row.getAttribute('data-song'), 10), true);
+      const i = parseInt(row.getAttribute('data-song'), 10);
+      if (i === index && audio.src) {
+        if (audio.paused) {
+          const p = audio.play();
+          if (p && p.catch) p.catch(() => setPlaying(false));
+        } else {
+          audio.pause();
+        }
+        return;
+      }
+      load(i, true);
     });
 
-    play(0, false);
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        if (!audio.src) {
+          load(index, true);
+          return;
+        }
+        if (audio.paused) {
+          const p = audio.play();
+          if (p && p.catch) p.catch(() => setPlaying(false));
+        } else {
+          audio.pause();
+        }
+      });
+    }
+
+    if (prev) prev.addEventListener('click', () => load(index - 1, true));
+    if (next) next.addEventListener('click', () => load(index + 1, true));
+
+    if (seek) {
+      seek.addEventListener('input', () => {
+        if (audio.duration) audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+        paintTime();
+      });
+    }
+
+    audio.addEventListener('play', () => { setPlaying(true); paintRows(); });
+    audio.addEventListener('pause', () => { setPlaying(false); paintRows(); });
+    audio.addEventListener('timeupdate', paintTime);
+    audio.addEventListener('loadedmetadata', paintTime);
+    audio.addEventListener('ended', () => load(index + 1, true));
+    audio.addEventListener('error', () => setPlaying(false));
+
+    load(0, false);
   }
 
   /* ---------- scratch card ---------- */

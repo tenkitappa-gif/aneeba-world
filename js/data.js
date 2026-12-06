@@ -2,8 +2,9 @@
 
 window.ARCHIVE = {
 
-  /* Music: paste a YouTube link (or just the video id) into `youtube`.
-     The music page plays it directly. Add another { ... } for a new song. */
+  /* Music: the songs are hosted in assets/audio/<youtube-id>.m4a, so they play
+     with no ads and no YouTube player. Add a new song by dropping its audio in
+     assets/audio and putting the same id in `youtube` below. */
   tracks: [
     {
       title: 'Barbad',
@@ -60,16 +61,11 @@ window.ARCHIVE = {
   ],
 
   photos: [
-    { src: 'assets/photos/new-2.jpg',   title: 'That smile',        tag: 'you',  caption: 'this is my favourite one, honestly' },
-    { src: 'assets/photos/new-1.jpg',   title: 'Golden hour',       tag: 'you',  caption: 'you, just being you' },
-    { src: 'assets/photos/new-3.jpg',   title: 'Soft light',        tag: 'you',  caption: 'a quiet frame, near the moon' },
-    { src: 'assets/photos/hero.jpg',    title: 'The first one',     tag: 'us',   caption: 'this is where the whole thing started' },
-    { src: 'assets/photos/pic2.jpg',    title: 'Your laugh',        tag: 'you',  caption: 'the best sound in the world' },
-    { src: 'assets/photos/photo-2.jpg', title: 'A good day',        tag: 'days', caption: 'nothing special, still perfect' },
-    { src: 'assets/photos/photo-4.jpg', title: 'Somewhere with you', tag: 'us',  caption: 'anywhere is fine if you are there' },
-    { src: 'assets/photos/photo-3.jpg', title: 'Late night',        tag: 'days', caption: 'we talked until it got light' },
-    { src: 'assets/photos/pic4.jpg',    title: 'The sky',           tag: 'days', caption: 'even the sky was showing off' },
-    { src: 'assets/photos/pic6.jpg',    title: 'One more',          tag: 'you',  caption: 'saved the best for last' }
+    { src: 'assets/photos/aneeba-1.jpg', title: 'This one',   tag: 'you', caption: 'the one I keep coming back to' },
+    { src: 'assets/photos/aneeba-2.jpg', title: 'You',        tag: 'you', caption: 'honestly, my favourite' },
+    { src: 'assets/photos/aneeba-3.jpg', title: 'That day',   tag: 'you', caption: 'a good frame of a good day' },
+    { src: 'assets/photos/aneeba-4.jpg', title: 'Soft light', tag: 'you', caption: 'you, just being you' },
+    { src: 'assets/photos/aneeba-5.jpg', title: 'One more',   tag: 'you', caption: 'saved this one too' }
   ],
 
   notes: [
@@ -202,7 +198,7 @@ window.ARCHIVE = {
       label: 'the first late night',
       title: 'We said we would hang up in ten minutes.',
       text: 'We did not. Somewhere between the jokes and the serious stuff, the time disappeared. That is still my favourite kind of night.',
-      img: 'assets/photos/photo-2.jpg'
+      img: 'assets/photos/aneeba-5.jpg'
     },
     {
       index: '03',
@@ -216,14 +212,14 @@ window.ARCHIVE = {
       label: 'the ordinary calls',
       title: 'Doing nothing with you is still better.',
       text: 'We do not need plans. Sometimes we just sit on call, both doing our own thing, and it still feels like the best part of the day. That is how I knew.',
-      img: 'assets/photos/new-1.jpg'
+      img: 'assets/photos/aneeba-4.jpg'
     },
     {
       index: '05',
       label: 'the hard days',
       title: 'We have had them. We will have more.',
       text: 'We argue. We get tired. Sometimes the distance gets loud. But every time, we come back to each other. That is the part I am proud of.',
-      img: 'assets/photos/photo-4.jpg'
+      img: 'assets/photos/aneeba-3.jpg'
     },
     {
       index: '06',

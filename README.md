@@ -29,8 +29,8 @@ node serve.js
 
 Then open `http://127.0.0.1:8080` (or `node serve.js 3000` for a different port).
 
-You can also open `index.html` directly in a browser. A local server is recommended so the YouTube
-embed and page paths behave exactly like the live site.
+You can also open `index.html` directly in a browser, but a local server is recommended so audio
+files and page paths behave exactly like the live site.
 
 ## Page locks
 
@@ -45,7 +45,7 @@ forces a fresh load so the gate cannot be skipped from the bfcache. This is a so
 for privacy — it is **not** real security, because the page source is still public. Use server-side
 or host-level auth if you ever need the real thing.
 
-When you edit `js/lock.js`, bump the version on the home page (`js/lock.js?v=5` → `v=6`, etc.) so
+When you edit `js/lock.js`, bump the version on the home page (`js/lock.js?v=7` → `v=8`, etc.) so
 browsers fetch the new file.
 
 ## Pages
@@ -55,7 +55,7 @@ browsers fetch the new file.
 | `index.html` | Home — hero, live numbers, photo strip, full index |
 | `about.html` | Aneeba in short — one photo and an original poem about the moon |
 | `gallery.html` | All photos, filters, lightbox and slideshow |
-| `music.html` | The YouTube player + tracklist (eight songs so far) |
+| `music.html` | The ad-free audio player + tracklist (eight songs so far) |
 | `love.html` | "Do you love me?" — the no button shrinks away completely |
 | `wishlist.html` | Two things to do, saved in the browser |
 | `notes.html` | Letters to open when… plus the guestbook |
@@ -74,25 +74,29 @@ browsers fetch the new file.
 The gallery, filters, counters and home strip all update automatically (the strip shows the first
 five photos). Tags become filter buttons.
 
-## Add a song (YouTube)
+## Add a song (local audio, no ads)
 
-The music page plays YouTube directly — no MP3 files needed.
+Songs live in `assets/audio/` and play through the page's own player, so there are no YouTube ads,
+no video overlay, and nothing to load from YouTube. Each file is named after the YouTube id it came
+from, for example `assets/audio/0v5eHPfy5Lk.m4a`.
 
-1. Copy the YouTube link, or just the 11-character video id.
+1. Put the audio file in `assets/audio/` as `<youtube-id>.m4a`.
 2. Add one object to the `tracks` array in `js/data.js`:
 
 ```js
 {
   title: 'Song name',
   artist: 'Artist',
-  youtube: 'https://www.youtube.com/watch?v=XXXXXXXXXXX',
+  album: 'Album',
+  youtube: 'XXXXXXXXXXX',
   note: 'One line about why this song is here.'
 }
 ```
 
-`youtube` can be a full link (`youtu.be/...`, `youtube.com/watch?v=...`, `/shorts/...`) or just the
-video id. The first song in the list loads when the page opens; clicking any track swaps the player.
-Add as many as you like — the tracklist and count update on their own.
+The player builds the path `assets/audio/<id>.m4a` from `youtube` automatically. You can also set
+`audio: 'assets/audio/my-file.m4a'` to point at a different file. The first song loads when the page
+opens; clicking any row plays that song, with play/pause, seek and next/previous controls. Add as
+many as you like — the tracklist and count update on their own.
 
 ## Edit everything else
 
@@ -108,7 +112,7 @@ Page-specific static copy lives directly in each `.html` file.
 - `js/chrome.js` injects the shared shell on every page: loader, live aurora background, header,
   menu, custom cursor, page transitions, footer and toasts.
 - `js/pages.js` renders the gallery, the yes/no question (`initLove`), wishlist, letters, guestbook,
-  scratch card and the YouTube music player (`initMusic`).
+  scratch card and the local audio player (`initMusic`).
 - `js/lock.js` is the per-page password gate.
 - `css/style.css` holds the base layout and old design tokens.
 - `css/keepsake.css` is the older soft-editorial skin, kept as a base layer.

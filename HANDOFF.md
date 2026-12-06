@@ -5,7 +5,7 @@ Read this first, then open `README.md`.
 
 ## What this is
 
-A clean, soft personal website for **Aneeba** — photos, songs (YouTube), letters, a
+A clean, editorial personal website for **Aneeba** — photos, songs (local audio, no ads), letters, a
 wishlist, a guestbook, a scratch card and one very important question. Plain HTML, CSS and
 JavaScript. **No framework, no build
 step, no npm install.** Only Node.js is needed to run the local server.
@@ -48,7 +48,7 @@ server is recommended.
 | `index.html` | Home — hero, live stats, photo strip, full index |
 | `about.html` | About you — one photo and an original moon poem (compliments removed) |
 | `gallery.html` | Photos, filters, lightbox, slideshow |
-| `music.html` | YouTube player + tracklist (eight songs so far) |
+| `music.html` | Ad-free audio player + tracklist (eight songs so far) |
 | `love.html` | "Do you love me?" — every No click grows Yes; after 10 clicks No is gone |
 | `wishlist.html` | 2 things to do, saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
@@ -61,18 +61,18 @@ server is recommended.
   (case-sensitive). Every other page has no entry, so the script returns early and those pages are
   open. Nothing is stored — every reload or new tab locks the home page again. The real page is
   hidden (`.is-page-locked`) until the gate opens, and a `pageshow` + `persisted` check reloads
-  bfcache restores. The script is loaded only on `index.html` as `js/lock.js?v=5` — bump that query
+  bfcache restores. The script is loaded only on `index.html` as `js/lock.js?v=7` — bump that query
   string after editing `lock.js` so browsers fetch the new file. Loaded before `chrome.js` so the gate
   covers the page immediately. It is a **soft front-end lock**, not real security — anyone reading
   the public source can find the word.
-- `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`. `tracks` uses
-  `youtube` (link or 11-char id), not MP3 paths. (`alphabet` and `story` data may remain but their
-  pages were removed.)
+- `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`. Each track keeps
+  its `youtube` id; the player turns that into `assets/audio/<id>.m4a` (or an explicit `audio` path).
+  (`alphabet` and `story` data may remain but their pages were removed.)
 - `js/chrome.js` — injected shell on every page: loader, aurora canvas, header, menu, cursor, page
   transitions, footer, toast. **No audio player.**
 - `js/pages.js` — page behaviors: reveals, count-up, totals, home strip, hero tilt, gallery +
   lightbox + slideshow, `initLove()` for the yes/no page, wishlist + confetti, notes modal, guestbook,
-  scratch card, and `initMusic()` / `youtubeId()` for the YouTube player + tracklist.
+  scratch card, and `initMusic()` / `youtubeId()` for the local audio player + tracklist.
 - `css/style.css` — base design system, responsive breakpoints (≤900px, ≤620px) and reduced-motion
   support.
 - `css/keepsake.css` — the older soft-editorial skin (loaded after `style.css` on every page). Kept
@@ -81,12 +81,12 @@ server is recommended.
   system. Flat paper with hairline columns, sharp corners, rectangular gold buttons, editorial
   masthead, film-toned photos, ink marquee/footer and wipe-in scroll reveals. Delete its `<link>` to
   fall back to the older soft skin.
-- `assets/photos/` — 14 photos on disk; the gallery uses 10. `new-1.jpg`, `new-2.jpg` and `new-3.jpg`
-  are the newest (home hero uses `new-2`, About uses `new-3`; `new-3.jpg` was replaced with Aneeba's
-  newer portrait and is also the gallery "Soft light" card). `hero.jpg` and `photo-1.jpg` are
-  identical; `pic1/pic3/pic5` are older flower images no longer used.
+- `assets/photos/` — **only five photos now**: `aneeba-1.jpg` … `aneeba-5.jpg`. The gallery uses all
+  five; home hero uses `aneeba-2.jpg`, its thumb and About use `aneeba-1.jpg`. Old photos were
+  deleted.
+- `assets/audio/` — the eight songs as `.m4a`, named by YouTube id. Self-hosted so playback has no
+  ads and no YouTube chrome. Total ~27 MB.
 - `assets/favicon.svg`, `README.md`, `serve.js`, `HANDOFF.md` (this file).
-- `assets/songs/` was removed — music is YouTube-only now.
 
 ## Data-driven bits (important if editing)
 
@@ -95,13 +95,13 @@ server is recommended.
 - `data-count` accepts a token: `photos`, `songs`, `notes`, `wishes` (resolved by `initCounters`);
   `data-total="photos"` prints a total as plain text.
 - Adding a photo = drop file in `assets/photos/` + one object in `data.js`.
-- Adding a song = one object with `youtube` in `data.js`. The page reads a full YouTube URL or a
-  video id. The first track autoloads in the iframe; the list swaps it on click.
+- Adding a song = drop `<youtube-id>.m4a` into `assets/audio/` and add one object with the same
+  `youtube` id to `data.js`. The player loads `assets/audio/<id>.m4a`; clicking a row plays it with
+  play/pause, seek, previous and next. No iframe, no ads.
 - Current playlist (8): **Barbad** — Jubin Nautiyal; **Zeher** — Praagya; **Zulfe** — Saahel,
   Trosk; **Heer** — Ali & Shjr; **Tera Yu Jaana** — badkrazy; **Humsafar** — Sachet & Parampara;
-  **Enna Sona** — Arijit Singh; **Saiyaara Reprise (Female)** — Shreya Ghoshal. All are the
-  official audio/lyric versions on YouTube. To change one, just replace its `youtube` id in
-  `data.js`; nothing else needs to change.
+  **Enna Sona** — Arijit Singh; **Saiyaara Reprise (Female)** — Shreya Ghoshal. The audio files are
+  self-hosted in `assets/audio/` and named after their original YouTube ids.
 
 ## Current status
 
@@ -113,10 +113,12 @@ server is recommended.
   and No buttons — every No click makes Yes bigger and No smaller; after 10 clicks No disappears
   completely (`MAX = 10`, `display: none`), and "Ask me again" resets both.
 - The About page was simplified: all compliment copy, facts, favourites and little-things cards were
-  removed. It now shows one portrait (`new-3.jpg`) and an original moon poem, "The moon is you",
+  removed. It now shows one portrait (`aneeba-1.jpg`) and an original moon poem, "The moon is you",
   written as if she is the moon, plus the always-love / always-stay line.
-- Music page is YouTube-only: responsive 16:9 embed, tracklist, now-playing info, "more songs coming
-  soon" card. Old persistent player and all MP3s removed.
+- The gallery now uses only the five supplied photos (`aneeba-1.jpg` … `aneeba-5.jpg`); every older
+  photo file was deleted.
+- Music is self-hosted audio, not YouTube: a sharp record-sleeve player with play/pause, seek,
+  previous/next, a spinning disc while playing, and the tracklist. No ads and no video iframe.
 - The whole site was recoloured to a **white + light-yellow + honey-gold** palette (no pink left):
   `--paper`, `--blush`, `--pink`, `--rose` and the shadows in `style.css` now point at cream/white
   and gold, and every hard-coded pink in `keepsake.css`, `chrome.js` (aurora), `pages.js` (confetti)
@@ -130,7 +132,8 @@ server is recommended.
   the page wipe is four hard ink/gold columns, buttons fill with ink from the bottom, index rows
   invert to ink on hover, cards get a thin gold rule, and a gold stamp turns slowly. `prefers-
   reduced-motion` disables all of it.
-- Static assets are versioned (`?v=10`, `css/redesign.css?v=1`, `js/lock.js?v=7`) so a Pages deploy
+- Static assets are versioned (`js/data.js?v=11`, `js/pages.js?v=12`, `css/redesign.css?v=4`,
+  `js/lock.js?v=7`) so a Pages deploy
   shows up immediately.
 - Only the home page is locked (`js/lock.js?v=7`, word `AnEeBa`). Every other page opens directly
   with no password. The home gate still hides content before paint, re-locks on refresh/back, and
