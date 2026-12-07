@@ -591,11 +591,12 @@
     let entries = parseJSON(store.get('guestbook', 'null'), null);
     if (!Array.isArray(entries)) {
       entries = [
-        { name: 'a friend', text: 'this whole thing is unreasonably lovely. do not delete it.', ts: Date.now() - 1000 * 60 * 60 * 52 },
         { name: 'M', text: 'the gallery made me smile. keep adding to it.', ts: Date.now() - 1000 * 60 * 60 * 9 }
       ];
-      store.set('guestbook', JSON.stringify(entries));
     }
+    // Drop the old seeded note if it is still sitting in someone's browser.
+    entries = entries.filter(e => !(e && /unreasonably lovely/i.test(String(e.text || ''))));
+    store.set('guestbook', JSON.stringify(entries));
 
     function render() {
       wall.innerHTML = '';
@@ -688,7 +689,7 @@
 
     tracks.forEach(t => {
       t._id = youtubeId(t.youtube || t.src);
-      t._src = t.audio || (t._id ? 'assets/audio/' + t._id + '.m4a' : '');
+      t._src = t.audio || (t._id ? 'assets/audio/' + t._id + '.m4a?v=2' : '');
       t._video = t.video || '';
       t._poster = t.poster || (t._id ? 'assets/video/' + t._id + '.jpg' : '');
     });
@@ -703,7 +704,7 @@
     }
 
     function startVideo() {
-      // The cover lifts on every song; only Barbad also shows a moving picture.
+      // The cover lifts on every song; Barbad and Enna Sona also show a moving picture.
       if (player) player.classList.add('is-started');
       const t = tracks[index];
       if (!video || !t || !t._video) return;
@@ -939,7 +940,7 @@
     if (horoscope) horoscope.textContent = fortunes[day % fortunes.length];
 
     const number = document.getElementById('dailyNumber');
-    if (number) number.textContent = String((day % 9) + 1).padStart(2, '0');
+    if (number) number.textContent = '06';
 
     const song = document.getElementById('dailySong');
     const tracks = A.tracks || [];

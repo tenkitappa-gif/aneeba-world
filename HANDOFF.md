@@ -5,8 +5,8 @@ Read this first, then open `README.md`.
 
 ## What this is
 
-A clean, editorial personal website for **Aneeba** — photos, songs (local audio, no ads; video only
-for Barbad), letters, one plan, a guestbook, a scratch card and one very important question.
+A clean, editorial personal website for **Aneeba** - photos, songs (local audio, no ads; video for
+Barbad and Enna Sona), letters, one plan, a guestbook, a scratch card and one very important question.
 Plain HTML, CSS and JavaScript. **No framework, no build step, no npm install.** Only Node.js is
 needed to run the local server.
 
@@ -15,8 +15,8 @@ and the writing always keeps the promise "no matter what, I will always love you
 
 The current theme is **THE ANEEBA PRESS — Issue No. 01**: a sharp, printed-magazine look in white
 paper and gold ink. Big Instrument Serif headlines, Space Grotesk body text, IBM Plex Mono labels,
-hairline rules, hard corners, warm film-toned photos, an ink marquee and an ink footer. The old
-soft/rounded scrapbook look is gone. It is mobile-first and intentionally striking on a phone.
+hairline rules, hard corners, warm film-toned photos and an ink footer. The old soft/rounded
+scrapbook look is gone. It is mobile-first and intentionally striking on a phone.
 
 Copy is **normal, chat-style English** — short sentences, contractions, written like a person talking
 to her. Not formal "AI English".
@@ -48,7 +48,7 @@ server is recommended.
 | `index.html` | Home — hero, live stats, today's edition, photo strip, compliment press, full index |
 | `about.html` | About you — one photo and an original moon poem (compliments removed) |
 | `gallery.html` | Photos, filters, lightbox, slideshow |
-| `music.html` | Ad-free audio player + tracklist (eight songs; video only for Barbad) |
+| `music.html` | Ad-free audio player + tracklist (eight songs; video for Barbad and Enna Sona) |
 | `love.html` | "Do you love me?" — every No click grows Yes; after 10 clicks No is gone |
 | `wishlist.html` | One plan (not a list), saved in localStorage |
 | `notes.html` | Letters to open when… + guestbook |
@@ -67,8 +67,9 @@ server is recommended.
   the public source can find the word.
 - `js/data.js` — **all content lives here**: `photos`, `tracks`, `notes`, `wishes`. Each track keeps
   its `youtube` id; the player turns that into `assets/audio/<id>.m4a` and `assets/video/<id>.jpg`
-  (or explicit `audio` / `poster` paths). A video is opt-in: only Barbad has
-  `video: 'assets/video/<id>.mp4'`, and only that track shows moving pictures; the rest show a still.
+  (or explicit `audio` / `poster` paths). A video is opt-in: Barbad and Enna Sona have
+  `video: 'assets/video/<id>.mp4'`, and only those two tracks show moving pictures; the rest show a
+  still.
   (`alphabet` and `story` data may remain but their pages were removed.)
 - `js/chrome.js` — injected shell on every page: loader, aurora canvas, header, menu, cursor, page
   transitions, footer, toast. **No audio player.**
@@ -82,16 +83,17 @@ server is recommended.
   only as a base layer; the new look overrides it.
 - `css/redesign.css` — **the current look** (loaded last on every page): the Aneeba Press design
   system. Flat paper with hairline columns, sharp corners, rectangular gold buttons, editorial
-  masthead, film-toned photos, ink marquee/footer and wipe-in scroll reveals. Delete its `<link>` to
-  fall back to the older soft skin.
+  masthead, film-toned photos, ink footer and wipe-in scroll reveals. Delete its `<link>` to fall
+  back to the older soft skin.
 - `assets/photos/` — **only five photos now**: `aneeba-1.jpg` … `aneeba-5.jpg`. The gallery uses all
   five; home hero uses `aneeba-2.jpg`, its thumb and About use `aneeba-1.jpg`. Old photos were
   deleted.
 - `assets/audio/` — the eight songs as `.m4a`, named by YouTube id. Self-hosted so playback has no
-  ads and no YouTube chrome. Total ~27 MB.
-- `assets/video/` — one `.jpg` poster per song named by the same YouTube id, plus **one** muted
-  `.mp4` (Barbad) that plays inside the record-sleeve screen in sync with the audio. Every other
-  song shows its poster still. Total ~4.3 MB.
+  ads and no YouTube chrome. Total ~26 MB. Heer was quiet on purpose-mastered audio; it was
+  loudness-normalized with ffmpeg (`loudnorm=I=-9:TP=-1:LRA=11`) so it now plays at normal volume.
+- `assets/video/` — one `.jpg` poster per song named by the same YouTube id, plus **two** muted
+  `.mp4` files (Barbad and Enna Sona) that play inside the record-sleeve screen in sync with the
+  audio. Every other song shows its poster still. Total ~5.4 MB.
 - `assets/favicon.svg`, `README.md`, `serve.js`, `HANDOFF.md` (this file).
 
 ## Data-driven bits (important if editing)
@@ -127,20 +129,23 @@ server is recommended.
   photo file was deleted.
 - Music is self-hosted audio, not YouTube: a sharp record-sleeve player with play/pause, seek,
   previous/next, a spinning disc while playing, a 16:9 screen and the tracklist with thumbnails. The
-  sound comes from the local `.m4a`. Video is opt-in and only **Barbad** has it: that track plays its
-  muted `.mp4` in sync with the audio, while every other track shows a still poster. The cover fades
-  away on the first play. No ads and no video iframe.
+  sound comes from the local `.m4a`. Video is opt-in and only **Barbad** and **Enna Sona** have it:
+  those tracks play their muted `.mp4` in sync with the audio, while every other track shows a still
+  poster. The cover fades away on the first play. No ads and no video iframe.
 - Home also has **Today's edition** (date, weather joke, daily horoscope, lucky number/song and
   classified ads) and **The compliment press** (a lever prints a random headline with a serial
-  number saved in `localStorage` as `archive.press.count`, plus confetti).
+  number saved in `localStorage` as `archive.press.count`, plus confetti). The lucky number is fixed
+  at **06**; the lucky song still changes with the day. The old ink marquee line (songs / long routes
+  home / chai at two) was removed from Home. To keep the phone and laptop versions identical, every
+  page also sends no-cache meta tags so a stale copy is not served after a deploy.
 - The whole site was recoloured to a **white + light-yellow + honey-gold** palette (no pink left):
   `--paper`, `--blush`, `--pink`, `--rose` and the shadows in `style.css` now point at cream/white
   and gold, and every hard-coded pink in `keepsake.css`, `chrome.js` (aurora), `pages.js` (confetti)
   and `lock.js` (home gate) was mapped to gold. The Yes/No buttons stay green/red on purpose.
 - The site was then **fully redesigned** (not just recoloured) as THE ANEEBA PRESS: Instrument Serif
   + Space Grotesk replace Fraunces + Manrope, the hero is a giant editorial masthead with a new lead
-  photo, corners/shadows are gone, the background is flat paper with hairline columns, the footer and
-  marquee are ink-black, and the home gate is sharp too.
+  photo, corners/shadows are gone, the background is flat paper with hairline columns, the footer is
+  ink-black, and the home gate is sharp too.
 - Animations are editorial now: the masthead wipes open and the portrait is revealed by a
   clip-path curtain, below-the-fold `[data-reveal]` blocks wipe in from the left, the loader letters
   mask-rise, the page wipe is four hard ink/gold columns, buttons fill with ink from the bottom,
@@ -149,8 +154,8 @@ server is recommended.
   progressive-enhancement only: content is **visible by default**, so an observer error, a blocked
   script or a background tab can never leave a page blank. This was the cause of the earlier
   "site looks empty" report.
-- Static assets are versioned (`js/data.js?v=13`, `js/pages.js?v=15`, `js/chrome.js?v=12`,
-  `css/redesign.css?v=8`, `js/lock.js?v=7`) so a Pages deploy shows up immediately.
+- Static assets are versioned (`js/data.js?v=14`, `js/pages.js?v=16`, `js/chrome.js?v=12`,
+  `css/redesign.css?v=8`, `js/lock.js?v=7`, audio `?v=2`) so a Pages deploy shows up immediately.
 - Only the home page is locked (`js/lock.js?v=7`, word `AnEeBa`). Every other page opens directly
   with no password. The home gate still hides content before paint, re-locks on refresh/back, and
   never persists an unlocked state.
@@ -161,7 +166,11 @@ server is recommended.
 - The logo is a circular ink-and-gold monogram: the header mark is a gold-ringed ink circle with a
   small gold dot, and `assets/favicon.svg` matches it.
 - Guestbook, gallery lightbox, letters and scratch card JS are unchanged, still driven by
-  `js/data.js`.
+  `js/data.js`. The letters now number six: "when it rains" and "when you want to run away" were
+  removed, and the photo references were taken out of "when you miss me" and "when you are happy".
+  The old seeded guestbook note ("a friend" / "unreasonably lovely") is gone, and `initGuestbook`
+  filters it out of browsers that still have it saved. The scratch page's heading is now
+  "One more thing."
 - Local check URL: `http://127.0.0.1:8093` (start with `node serve.js 8093`). On Windows prefer
   `127.0.0.1` over `localhost`.
 

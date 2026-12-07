@@ -52,6 +52,7 @@ window.ARCHIVE = {
       artist: 'Arijit Singh',
       album: 'OK Jaanu',
       youtube: 'xO7T9NDc4hc',
+      video: 'assets/video/xO7T9NDc4hc.mp4',
       note: 'Because you are. That is the whole reason.'
     },
     {
@@ -76,7 +77,7 @@ window.ARCHIVE = {
       when: 'when you miss me',
       title: 'I miss you too.',
       body: [
-        'Look at our photos for a minute. Not the perfect ones — the silly ones.',
+        'Think of the last time we laughed at nothing. Not the big moments — the silly ones.',
         'Missing someone is okay. It just means they matter. You matter to me too, a lot.',
         'And I am not going anywhere. You know that, right?'
       ],
@@ -106,7 +107,7 @@ window.ARCHIVE = {
       when: 'when you are happy',
       title: 'Stay in it a little longer.',
       body: [
-        'Do not rush to the next thing. Take a photo. Tell me everything.',
+        'Do not rush to the next thing. Stay in it a while. Tell me everything.',
         'I want the whole story, even the boring parts. Especially the boring parts.',
         'I hope there are lots more days like this one.'
       ],
@@ -121,26 +122,6 @@ window.ARCHIVE = {
         'No matter what happens, I will always love you. I will always stay.'
       ],
       sign: 'always'
-    },
-    {
-      when: 'when it rains',
-      title: 'Good. Stay inside.',
-      body: [
-        'Make something warm. Open the window just enough to hear it.',
-        'Rain is a good excuse for a slow day. You never needed an excuse anyway.',
-        'Put a song on and do nothing for a while. You have earned it.'
-      ],
-      sign: 'listen'
-    },
-    {
-      when: 'when you want to run away',
-      title: 'Take the long road.',
-      body: [
-        'Not away from anything. Just out for a while. Different street, different chai, different song.',
-        'You do not have to figure out your whole life today. Just the next step.',
-        'And if you want company, call me. I will come.'
-      ],
-      sign: 'passenger seat'
     },
     {
       when: 'when you forget how much you matter',

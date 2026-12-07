@@ -1,6 +1,6 @@
 # Aneeba — made for you
 
-A clean, editorial personal website for Aneeba. Photos, songs (with one video), letters, one plan,
+A clean, editorial personal website for Aneeba. Photos, songs (with two videos), letters, one plan,
 a guestbook, a scratch card and one very important question — all in one place.
 
 The look is **THE ANEEBA PRESS**, a printed-magazine style: white paper, gold ink, hairline rules,
@@ -54,7 +54,7 @@ browsers fetch the new file.
 | `index.html` | Home — hero, live numbers, today's edition, photo strip, press machine, full index |
 | `about.html` | Aneeba in short — one photo and an original poem about the moon |
 | `gallery.html` | All photos, filters, lightbox and slideshow |
-| `music.html` | The ad-free audio player + tracklist (eight songs; video only for Barbad) |
+| `music.html` | The ad-free audio player + tracklist (eight songs; video for Barbad and Enna Sona) |
 | `love.html` | "Do you love me?" — the no button shrinks away completely |
 | `wishlist.html` | One plan (not a list), saved in the browser |
 | `notes.html` | Letters to open when… plus the guestbook |
@@ -98,7 +98,8 @@ assets/video/<youtube-id>.jpg   the still poster shown while it plays
 
 The player builds both paths from `youtube` automatically. A video is **optional and off by
 default**: add `video: 'assets/video/<youtube-id>.mp4'` to a track to show it playing muted and in
-sync with the sound. Only **Barbad** has a video right now; every other song shows its poster still.
+sync with the sound. **Barbad** and **Enna Sona** have a video right now; every other song shows its
+poster still.
 You can also set `audio:` or `poster:` to point at different files. The first song loads when the
 page opens; clicking any row plays that song with play/pause, seek and next/previous controls. Add as
 many songs as you like — the tracklist, thumbnails and count update on their own.
@@ -108,7 +109,7 @@ many songs as you like — the tracklist, thumbnails and count update on their o
 Home has two extra interactive pieces:
 
 - **Today's edition** — a tiny newspaper strip with the date, a weather joke, a daily horoscope and
-  classified ads. The horoscope, lucky number and lucky song change with the day.
+  classified ads. The horoscope and lucky song change with the day; the lucky number stays 06.
 - **The compliment press** — pull the lever and it prints a new headline about Aneeba, with a serial
   number saved in the browser (`archive.press.count`) and a little confetti. It is just for fun.
 
